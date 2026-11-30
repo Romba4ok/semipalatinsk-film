@@ -1,0 +1,113 @@
+<!-- 05:58–06:06 «Это ещё здоровье, право на информацию и ответственность перед будущим»: a steppe village near the test site
+     at the end of dusk; with each named value one more house lights up, and at «будущим» the whole village glows under first dawn.
+     Mounted in index.html at 358.2 s for 8.0 s; times below are local (0 = 358.2 s of the film). Fills what was an empty dark map.
+     The village is an artistic reconstruction (no specific place). To revert: delete the #security host line in index.html
+     (backup: _dl/backup_before_scenes3). Plot: STORYBOARD.md. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #s-all { position: absolute; inset: 0; opacity: 0; background: #0f1013; overflow: hidden; }
+    #s-cam { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); }
+    .w { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.05; border-left: 6px solid #d9482b; padding-left: 24px; }
+    #s-night { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,22,0.3) 0%, rgba(10,12,20,0.1) 60%, rgba(8,8,12,0.35) 100%); }
+    #s-dawn { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 70% 30% at 70% 66%, rgba(236,150,90,0.38) 0%, rgba(236,150,90,0) 100%); mix-blend-mode: screen; }
+    #s-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 78% at 50% 55%, rgba(8,8,9,0) 52%, rgba(8,8,9,0.65) 100%); }
+  </style>
+  <div id="root" data-composition-id="security" data-width="1920" data-height="1080">
+    <div id="s-all">
+      <div id="s-cam">
+        <canvas id="s-sky" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="s-stars" class="lay" width="1920" height="700" style="opacity:0"></canvas>
+        <canvas id="s-gnd" class="lay" width="1920" height="1080"></canvas>
+        <div id="s-night"></div>
+        <div id="s-dawn"></div>
+        <canvas id="s-vil" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="s-l1" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="s-l2" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="s-l3" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+      </div>
+      <canvas id="s-fg" class="lay" width="2200" height="200" style="left:-140px;top:890px"></canvas>
+      <div id="s-vig"></div>
+      <div id="s-head" class="tx" style="left:120px;top:96px;font-size:32px;color:rgba(239,233,220,0.88)">Безопасность — это ещё</div>
+      <div id="s-w1" class="tx w" style="left:120px;top:150px">Здоровье</div>
+      <div id="s-w2" class="tx w" style="left:120px;top:236px">Право на информацию</div>
+      <div id="s-w3" class="tx w" style="left:120px;top:322px">Ответственность <span style="color:#f0775a">перед будущим</span></div>
+      <div id="s-rec" class="tx" style="right:120px;top:104px;font-size:28px;color:rgba(239,233,220,0.8)">Село в степи — художественная реконструкция</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 8.0, HZ = 700;
+      H.sky("#s-sky", 1920, 1080, { seed: 97, hz: HZ, sx: 1350, sy: HZ - 10, warm: 0.8, dark: 0.1, pal: "night" });
+      { const c = $("#s-stars").getContext("2d"), r = H.rng(101);
+        for (let i = 0; i < 420; i++) { const x = r() * 1920, y = Math.pow(r(), 1.6) * 640, a = (0.25 + 0.6 * r()) * (1 - y / 700), s = r() < 0.08 ? 1.8 : 1.0; c.fillStyle = `rgba(235,230,215,${a})`; c.beginPath(); c.arc(x, y, s, 0, 7); c.fill(); }
+      }
+      { const g = $("#s-gnd"); H.ridges(g, 1920, HZ, 103, "night"); H.ground(g, 1920, 1080, HZ, { seed: 107, blades: 6000, cx: 1100, stones: 60, pal: "night" });
+        H.treeLine(g, [[560, 760, 70], [900, 1000, 90], [1180, 1240, 110], [1340, 1520, 80], [1640, 1900, 72]], HZ + 8, { seed: 117, dark: "12,18,22", lit: "60,72,90" }); } // poplars and elms around the village
+      // ---------- the village: [x, base, width, height, group (which value lights it)] ----------
+      const HOUSES = [
+        [1010, 742, 150, 64, 1], [1250, 758, 190, 78, 2], [860, 722, 96, 40, 3], [1440, 730, 120, 48, 3], [1580, 716, 84, 34, 3],
+        [720, 712, 70, 28, 3], [1700, 708, 64, 26, 3], [1130, 716, 80, 32, 3], [1820, 712, 70, 28, 3], [620, 706, 50, 20, 3],
+      ];
+      const v = $("#s-vil").getContext("2d"), L = [null, $("#s-l1"), $("#s-l2"), $("#s-l3")].map((e) => e && e.getContext("2d")), r = H.rng(109);
+      const glow = (c, x, y, rad, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(255,196,120,${a})`); g.addColorStop(1, "rgba(255,196,120,0)"); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+      HOUSES.sort((a, b) => a[1] - b[1]).forEach(([x, b, w, h, grp]) => {
+        const roof = h * 0.45, body = new Path2D(`M${x - w / 2} ${b} V${b - h} H${x + w / 2} V${b} Z`), top = new Path2D(`M${x - w / 2 - w * 0.04} ${b - h} L${x - w * 0.18} ${b - h - roof} H${x + w * 0.18} L${x + w / 2 + w * 0.04} ${b - h} Z`);
+        v.fillStyle = "rgba(0,0,0,0.3)"; v.beginPath(); v.ellipse(x + w * 0.1, b + 1, w * 0.56, h * 0.05, 0, 0, 7); v.fill();
+        // chimney on the roof
+        if (w > 60) { const cx = x + w * 0.22, cy = b - h - roof * 0.55; v.fillStyle = "#1c1916"; v.fillRect(cx - w * 0.035, cy - roof * 0.6, w * 0.07, roof * 0.7); }
+        v.fillStyle = "#24201c"; v.fill(body); v.fillStyle = "#1a1714"; v.fill(top);
+        // plank texture on the walls, a lit eave
+        v.save(); v.clip(body); v.strokeStyle = "rgba(60,50,40,0.5)"; v.lineWidth = 1; for (let yy = b - h + 4; yy < b; yy += Math.max(3, h / 9)) { v.beginPath(); v.moveTo(x - w / 2, yy); v.lineTo(x + w / 2, yy); v.stroke(); } v.restore();
+        v.strokeStyle = "rgba(200,150,100,0.35)"; v.lineWidth = 1.2; v.beginPath(); v.moveTo(x - w / 2 - w * 0.04, b - h); v.lineTo(x + w / 2 + w * 0.04, b - h); v.stroke();
+        H.rim(v, 1920, 1080, [body, top], "rgb(222,170,120)", 0.4, -2, 1.5); // opaque colour: rim() erases with the same fill style
+        // windows: dark now, lit on its group's layer
+        const n = w > 140 ? 3 : w > 80 ? 2 : 1, ww = Math.max(5, w * 0.11), wh = Math.max(5, h * 0.24);
+        for (let i = 0; i < n; i++) {
+          const wx = x - w / 2 + (w / (n + 1)) * (i + 1) - ww / 2, wy = b - h * 0.62;
+          v.fillStyle = "#0e0d0c"; v.fillRect(wx, wy, ww, wh);
+          const c = L[grp]; glow(c, wx + ww / 2, wy + wh / 2, ww * 4.5, 0.32);
+          c.fillStyle = `rgb(255,${200 + r() * 25},${120 + r() * 30})`; c.fillRect(wx, wy, ww, wh);
+          c.fillStyle = "rgba(60,40,20,0.75)"; c.fillRect(wx + ww / 2 - 0.75, wy, 1.5, wh); c.fillRect(wx, wy + wh / 2 - 0.75, ww, 1.5);
+        }
+      });
+      // telegraph poles with a lamp on the near one (lit with the second value)
+      const POLES = [[1390, 808, 170], [1620, 742, 92], [1760, 722, 58], [470, 716, 44]];
+      POLES.forEach(([x, b, h]) => { v.strokeStyle = "#1c1916"; v.lineWidth = Math.max(2, h / 28); v.beginPath(); v.moveTo(x, b); v.lineTo(x, b - h); v.moveTo(x - h * 0.14, b - h * 0.9); v.lineTo(x + h * 0.14, b - h * 0.9); v.stroke(); });
+      v.strokeStyle = "rgba(20,18,16,0.85)"; v.lineWidth = 1.2;
+      for (let i = 0; i < POLES.length - 2; i++) { const [x1, b1, h1] = POLES[i], [x2, b2, h2] = POLES[i + 1]; v.beginPath(); v.moveTo(x1, b1 - h1 * 0.9); v.quadraticCurveTo((x1 + x2) / 2, (b1 - h1 * 0.9 + b2 - h2 * 0.9) / 2 + 18, x2, b2 - h2 * 0.9); v.stroke(); }
+      { const [x, b, h] = POLES[0], c = L[2]; glow(c, x + 16, b - h + 6, 150, 0.3); glow(c, x + 16, b - h + 6, 20, 0.95); c.fillStyle = "rgba(255,200,130,0.08)"; c.beginPath(); c.moveTo(x + 10, b - h + 8); c.lineTo(x + 22, b - h + 8); c.lineTo(x + 120, b + 30); c.lineTo(x - 80, b + 30); c.fill(); }
+      H.fgGrass("#s-fg", 2200, 200, 113, 900, "night");
+
+      // ---------- timeline (local; film = 358.2 + t). Caption «Это ещё здоровье, право на информацию и ответственность перед будущим» 358.14–365.72 ----------
+      const tl = gsap.timeline({ paused: true });
+      const inW = (sel, at) => tl.fromTo(sel, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, at);
+      tl.fromTo("#s-all", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+      tl.fromTo("#s-cam", { scale: 1.0, transformOrigin: "62% 68%" }, { scale: 1.12, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s-stars", { opacity: 0 }, { opacity: 1, duration: 3.0, ease: "power1.inOut" }, 0.2);
+      tl.fromTo("#s-head", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.3);
+      // «здоровье»
+      tl.fromTo("#s-l1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.8);
+      inW("#s-w1", 0.8);
+      // «право на информацию»
+      tl.fromTo("#s-l2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 2.0);
+      inW("#s-w2", 2.0);
+      // «ответственность перед будущим»: the whole village, first dawn on the horizon
+      tl.fromTo("#s-l3", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 3.6);
+      inW("#s-w3", 3.6);
+      tl.fromTo("#s-dawn", { opacity: 0 }, { opacity: 1, duration: 3.0, ease: "power1.inOut" }, 4.2);
+      tl.to("#s-night", { opacity: 0.55, duration: 3.0, ease: "power1.inOut" }, 4.2);
+      tl.to("#s-stars", { opacity: 0.4, duration: 3.0 }, 4.6);
+      tl.fromTo("#s-rec", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
+      tl.fromTo("#s-fg", { skewX: -1 }, { skewX: 1, duration: D, ease: "sine.inOut" }, 0);
+      tl.to("#s-all", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.4);
+      window.__timelines["security"] = tl;
+    })();
+  </script>
+</template>

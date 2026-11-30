@@ -1,0 +1,84 @@
+<!-- 06:23.7–06:31.6 the board returns for the last question: the evidence of the whole story, «безопасность государства»
+     and, pinned beside it, «безопасность человека?» — every thread runs to the person. The camera dives into the satellite
+     photo of the site and dissolves into the real place (site_open.mp4 under it). Words come from the narration.
+     Mounted in index.html at 383.7 s for 7.9 s; local times (0 = 383.7). To revert: delete the #board-final host line. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Caveat"; font-weight: 600; src: url("assets/fonts/caveat-cyrillic-600.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; } /* OFL 1.1 */
+    @font-face { font-family: "Caveat"; font-weight: 600; src: url("assets/fonts/caveat-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #2a241e; pointer-events: none; }
+    #b-all { position: absolute; inset: 0; opacity: 0; background: #2a1c10; overflow: hidden; }
+    #b-cam { position: absolute; inset: 0; }
+    .print { position: absolute; padding: 12px 12px 0; background: linear-gradient(160deg, #e9e2d1, #d6cdb8 70%, #c9bea6); box-shadow: 0 26px 46px rgba(0,0,0,0.6), 0 6px 12px rgba(0,0,0,0.4); opacity: 0; }
+    .print .ph { position: relative; overflow: hidden; background: #111; }
+    .print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) contrast(1.15); }
+    .print .cap { font-size: 28px; line-height: 1.15; padding: 8px 4px 12px; color: #2b2620; }
+    .note { position: absolute; padding: 18px 24px 20px; background: linear-gradient(170deg, #f1e8d2, #e2d6b8); box-shadow: 0 16px 28px rgba(0,0,0,0.5), 0 3px 6px rgba(0,0,0,0.35); opacity: 0; }
+    .date { font-family: "Oswald", sans-serif; font-weight: 700; line-height: 0.95; }
+    .hand { font-family: "Caveat", cursive; font-weight: 600; }
+    .pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; opacity: 0; z-index: 5;
+      background: radial-gradient(circle at 35% 30%, #ff9a86 0%, #e0322a 28%, #9c1410 70%, #5a0806 100%); box-shadow: 3px 6px 7px rgba(0,0,0,0.55); }
+    #b-light { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 75% at 48% 44%, rgba(255,214,160,0.1), rgba(8,8,9,0) 55%, rgba(8,8,9,0.55) 100%); }
+  </style>
+  <div id="root" data-composition-id="board-final" data-width="1920" data-height="1080">
+    <div id="b-all">
+      <div id="b-cam">
+        <canvas id="b-bg" width="960" height="540" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas>
+        <div id="b-site" class="print" style="left:130px;top:110px;width:520px;transform:rotate(-2deg)"><div class="ph" style="height:350px"><img src="assets/img/sat_site.jpg" alt="" /><svg style="position:absolute;inset:0;overflow:visible" width="496" height="350"><ellipse cx="282" cy="170" rx="134" ry="94" transform="rotate(-8 282 170)" fill="none" stroke="#e0322a" stroke-width="6" stroke-linecap="round"/></svg></div><div class="cap">Полигон · спутниковый снимок</div></div>
+        <div id="b-map" class="print" style="left:1460px;top:70px;width:360px;transform:rotate(2.5deg)"><div class="ph" style="height:262px"><img src="assets/img/joe1map.jpg" alt="" /></div><div class="cap">29.08.1949 · карта ВВС США</div></div>
+        <div id="b-meet" class="print" style="left:1400px;top:470px;width:420px;transform:rotate(-1.5deg)"><div class="ph" style="height:236px"><img src="assets/img/still/meet_banner.jpg" alt="" /></div><div class="cap">Алма-Ата, 28.02.1989</div></div>
+        <div id="b-n91" class="note" style="left:760px;top:80px;transform:rotate(1deg)"><div class="date" style="font-size:80px;color:#c0392b">29.08.1991</div><div class="hand" style="font-size:36px;color:#3a3028">Указ № 409</div></div>
+        <div id="b-n29" class="note" style="left:150px;top:640px;transform:rotate(2deg)"><div id="b-2994" class="date" style="font-size:88px">2 994</div><div class="hand" style="font-size:34px;color:#3a3028">участники исследования NCI</div></div>
+        <div id="b-s1" class="note" style="left:640px;top:400px;width:760px;transform:rotate(-1.5deg);background:linear-gradient(170deg,#f6e9a8,#e9d88a)"><div class="hand" style="font-size:60px;line-height:1.05;color:#2a241e;white-space:nowrap">безопасность государства</div></div>
+        <div id="b-s2" class="note" style="left:600px;top:600px;width:760px;transform:rotate(1deg);background:linear-gradient(170deg,#f6e9a8,#e9d88a)"><div class="hand" style="font-size:66px;line-height:1.05;color:#b3241c;white-space:nowrap">безопасность человека?</div></div>
+        <svg id="b-threads" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible;z-index:4"></svg>
+        <div id="b-pins"></div>
+      </div>
+      <div id="b-light"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 6.3;
+      // cork board, the same as the 4:28 chronicle
+      H.paint($("#b-bg").getContext("2d"), 0, 0, 960, 540, 1, (x, y) => {
+        const n = H.fbm(x / 60, y / 60, 7, 4), g = H.vn(x * 3.4, y * 3.4, 9), pit = H.vn(x * 1.8 + 50, y * 1.8, 11) > 0.83 ? 0.55 : 1, l = Math.exp(-(((x - 470) / 420) ** 2 + ((y - 230) / 260) ** 2));
+        const v = (0.55 + 0.35 * n + 0.25 * (g - 0.5)) * pit * (0.45 + 0.75 * l);
+        return [150 * v + 30 * l, 98 * v + 18 * l, 56 * v + 6 * l];
+      });
+      const tl = gsap.timeline({ paused: true });
+      const PINS = { site: [390, 118, 0.35], map: [1640, 76, 0.65], n91: [940, 86, 0.95], meet: [1610, 476, 1.25], n29: [330, 646, 1.55], s1: [1020, 404, 3.9], s1b: [1020, 508, 4.6], s2: [980, 604, 5.2], s2L: [606, 652, 5.3], s2R: [1354, 652, 5.35] }; // pins on the edges keep the threads off the handwriting
+      const NS = "http://www.w3.org/2000/svg", th = $("#b-threads"), pins = $("#b-pins");
+      for (const [k, [x, y, t]] of Object.entries(PINS)) {
+        const d = document.createElement("div"); d.className = "pin"; d.style.left = x + "px"; d.style.top = y + "px"; pins.appendChild(d);
+        tl.fromTo(d, { opacity: 0, scale: 1.8, y: -10 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: "power3.in" }, t);
+      }
+      const thread = (a, b, at, dur = 0.6) => { const [x1, y1] = PINS[a], [x2, y2] = PINS[b], sag = Math.hypot(x2 - x1, y2 - y1) * 0.07;
+        const dd = `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`;
+        [["rgba(0,0,0,0.4)", 6, 4, 7], ["#a81f18", 5, 0, 0], ["rgba(255,140,120,0.55)", 1.6, -1.2, -1.2]].forEach(([col, w, dx, dy]) => {
+          const p = document.createElementNS(NS, "path"); p.setAttribute("d", dd); p.setAttribute("fill", "none"); p.setAttribute("stroke", col); p.setAttribute("stroke-width", w); p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("transform", `translate(${dx} ${dy})`); p.setAttribute("pathLength", "100"); p.setAttribute("stroke-dasharray", "100 120"); p.setAttribute("stroke-dashoffset", "110"); th.appendChild(p);
+          tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: "power1.inOut" }, at); });
+      };
+      const drop = (sel, at, r) => tl.fromTo(sel, { opacity: 0, y: -30, scale: 1.05 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power2.out" }, at - 0.3);
+      tl.fromTo("#b-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#b-cam", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.04, duration: 6.4, ease: "sine.inOut" }, 0);
+      // the whole story is already on the board
+      drop("#b-site", 0.35); drop("#b-map", 0.65); drop("#b-n91", 0.95); H.typeIn(tl, "#b-n91 .date", 0.95, 0.05);
+      drop("#b-meet", 1.25); drop("#b-n29", 1.55); H.countUp(tl, "#b-2994", 1.55, 1.0);
+      thread("site", "n91", 1.0, 0.6); thread("n91", "meet", 1.4, 0.6); thread("site", "n29", 1.8, 0.5);
+      // «…говоря о безопасности государства…» (383.9–391.8), then the question is pinned beside it
+      drop("#b-s1", 3.9); H.wordsIn(tl, "#b-s1 .hand", 3.95, 0.2);
+      drop("#b-s2", 5.2); H.wordsIn(tl, "#b-s2 .hand", 5.25, 0.25);
+      thread("n91", "s1", 4.0, 0.5); thread("s1b", "s2", 5.45, 0.35); thread("site", "s2L", 5.6, 0.6); thread("n29", "s2L", 5.7, 0.5); thread("map", "meet", 5.6, 0.5); thread("meet", "s2R", 5.85, 0.5);
+      // into the satellite photo of the site, which dissolves into the real place (site_open.mp4 underneath)
+      tl.to("#b-cam", { scale: 3.2, transformOrigin: "20.5% 26%", duration: 1.6, ease: "power2.in" }, 6.4);
+      tl.to("#b-all", { opacity: 0, duration: 0.6, ease: "power1.in" }, 7.3);
+      window.__timelines["board-final"] = tl;
+    })();
+  </script>
+</template>

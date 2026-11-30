@@ -1,0 +1,179 @@
+<!-- 05:33–05:42 «1991 → 2009»: Kazakhstan as a raised slab of satellite relief that becomes a window onto the test-site steppe.
+     Mounted in index.html at 333.4 s for 8.4 s; times below are local (0 = 333.4 s of the film).
+     Border: Natural Earth countries50 (same projection as the world map); relief: assets/img/sat_kaz.jpg (lon 44–92°, lat 38–57°).
+     The steppe, towers, wire and sign are an artistic reconstruction. Replaces #o-1991 of tools/world.template.html
+     (backup: _dl/backup_before_scenes2). To revert: delete the #kazakhstan host line in index.html. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #k-all { position: absolute; inset: 0; opacity: 0; background: #131315; overflow: hidden; }
+    .grp { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    #k-stage { position: absolute; inset: 0; perspective: 2200px; }
+    #k-map { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); }
+    .date { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 104px; line-height: 0.95; }
+    .lbl { font-size: 36px; line-height: 1.2; margin-top: 6px; }
+    .acc { color: #f0775a; }
+    #k-read { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,10,0.7) 0%, rgba(9,10,10,0.35) 22%, rgba(9,10,10,0) 34%); }
+    #k-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 78% at 50% 55%, rgba(8,8,9,0) 52%, rgba(8,8,9,0.6) 100%); }
+  </style>
+  <div id="root" data-composition-id="kazakhstan" data-width="1920" data-height="1080">
+    <div id="k-all">
+      <canvas id="k-bg" class="lay" width="1920" height="1080"></canvas>
+      <!-- full-screen steppe for the final shot -->
+      <div id="k-land" class="grp" style="opacity:0">
+        <canvas id="k-sky" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="k-cloud" class="lay" width="2400" height="420" style="left:-240px"></canvas>
+        <canvas id="k-gnd" class="lay" width="1920" height="1080"></canvas>
+      </div>
+      <div id="k-stage">
+        <div id="k-map">
+          <svg id="k-svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+            <defs>
+              <filter id="k-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter>
+              <filter id="k-glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>
+              <clipPath id="k-clip"><path id="k-cp" d=""/></clipPath>
+            </defs>
+            <g id="k-geo">
+              <image href="assets/img/dark_kaz.jpg" x="0" y="0" width="1357.6" height="760" opacity="0.28" preserveAspectRatio="none"/>
+              <path id="k-shadow" d="" fill="rgba(0,0,0,0.75)" filter="url(#k-soft)" transform="translate(10 26)" opacity="0"/>
+              <path id="k-side" d="" fill="#2a2118" transform="translate(0 9)" opacity="0"/>
+              <g clip-path="url(#k-clip)">
+                <g id="k-relief" opacity="0">
+                  <image href="assets/img/sat_kaz.jpg" x="0" y="0" width="1357.6" height="760" preserveAspectRatio="none" style="filter:sepia(0.55) saturate(0.7) brightness(0.72) contrast(1.15)"/>
+                  <rect x="0" y="0" width="1357.6" height="760" fill="rgba(60,40,24,0.25)"/>
+                </g>
+              </g>
+              <path id="k-line-glow" d="" fill="none" stroke="rgba(240,150,80,0.55)" stroke-width="5" filter="url(#k-glow)" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+              <path id="k-line" d="" fill="none" stroke="#e9a56a" stroke-width="1.6" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+              <g id="k-site" opacity="0"><circle cx="956.3" cy="262.4" r="6" fill="#f0775a"/><circle id="k-site-r" cx="956.3" cy="262.4" r="6" fill="none" stroke="#f0775a" stroke-width="2"/></g>
+            </g>
+          </svg>
+          <!-- the window: steppe painted inside the border, revealed from the test site outward -->
+          <canvas id="k-win" class="lay" width="1920" height="1080"></canvas>
+        </div>
+      </div>
+      <!-- foreground of the final shot -->
+      <canvas id="k-wire" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+      <canvas id="k-sign" class="lay" width="360" height="560" style="left:1580px;top:450px;opacity:0"></canvas>
+      <canvas id="k-fg" class="lay" width="2200" height="200" style="left:-140px;top:880px;opacity:0"></canvas>
+      <div id="k-read"></div>
+      <div id="k-vig"></div>
+      <!-- the time line -->
+      <svg class="lay" width="1920" height="200" viewBox="0 0 1920 200">
+        <path id="k-tl" d="M200 100 H1720" stroke="#d9482b" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+        <circle id="k-t1" cx="200" cy="100" r="14" fill="#efe9dc" opacity="0"/>
+        <circle id="k-t2" cx="1720" cy="100" r="16" fill="#d9482b" opacity="0"/>
+        <circle id="k-t2r" cx="1720" cy="100" r="16" fill="none" stroke="#f0775a" stroke-width="3" opacity="0"/>
+      </svg>
+      <div id="k-1991" class="tx" style="left:186px;top:128px"><div class="date">1991</div><div class="lbl">Полигон закрыт</div></div>
+      <div id="k-90s" class="tx" style="left:560px;top:122px;width:800px;text-align:center;font-size:32px;color:#e3c48c">1990-е — отказ от доставшегося ядерного арсенала</div>
+      <div id="k-2009" class="tx" style="right:200px;top:128px;text-align:right"><div class="date acc">2009</div><div class="lbl">Резолюция ГА ООН 64/35</div><div class="lbl" style="font-size:32px;color:rgba(239,233,220,0.88)">по инициативе Казахстана</div></div>
+      <div id="k-rec" class="tx" style="right:200px;top:330px;text-align:right;font-size:28px;color:rgba(239,233,220,0.82)">Пейзаж полигона — художественная реконструкция</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 8.4;
+      const KAZ = "M762.1 590.1L759.7 591.7L757 592.2L755.6 593.3L754.1 595.7L752.7 597.8L751.9 598.6L750.6 598.4L749.2 596.8L747.1 596.9L744.7 598.9L741.7 602.2L738.1 607.2L734.2 609.8L729.4 612.1L725.8 613.1L723.1 614.8L718.4 618.3L717.5 620.4L714.1 621.6L711.4 623L708.9 625.3L708.3 629.4L706.7 631.8L702.9 635L699.6 638.3L697.5 641.5L695.3 644.9L694.6 646.8L694.5 649.4L695.6 651.5L695.8 653.6L695 655.1L692.8 655.7L690.5 655.2L687 653.8L683.3 651.1L682 649.8L680.1 647.6L680.4 645.6L681.3 641.6L682 638.9L680.5 637.5L679.3 636.2L678.5 634.8L677 632.1L675 632.8L673.3 633.4L671.3 632.5L665.4 632.9L661 633.2L656.9 633.5L651.6 633.9L645.2 634.3L643.4 633.7L642.3 632.8L641.1 629.2L640.5 626.1L639.2 620.2L638.4 615.7L637.4 610.3L636.8 604.4L636.3 600.2L631.5 600.1L627.7 600L622.5 599.8L622.5 596.4L622.6 592.2L622.7 587.4L623.6 581.1L624 575.8L624.4 569.3L624.7 565.1L625.1 560.4L622.4 561.8L619.4 563.4L616.6 564.9L614.7 561.1L612.9 557.4L610.1 551.8L608 547.6L604.3 545.1L601.6 543.3L598.8 540.2L596.3 537.1L594 534L591.3 531.4L588.6 532.2L585.6 533.9L582.7 535.5L579.7 537.1L578.2 538L574.6 537.6L571.6 537.4L566 536.9L561.4 536.5L556.6 536.1L549.9 535.5L543.2 534.9L538.7 535.7L533 536.6L527 537.7L522.1 538.5L515.8 539.6L511.1 540.4L508.8 540.3L505.9 536.9L501.3 531.5L498.4 528.2L495.7 524.9L491.7 520.2L488.5 516.7L485.3 513.3L483.5 510.1L482.6 506.1L481 504.2L477.4 501.8L473.5 499.2L469.6 496.5L465.7 493.9L461.8 491.3L457.8 488.6L453.9 486L450 483.4L446.1 480.7L442.2 478.1L438.3 475.5L434.4 472.9L430.5 470.2L426.6 467.6L422.7 465L418.8 462.3L414.9 459.7L411.6 457.8L408.7 458.3L404.2 459.6L399.5 461L394.8 462.4L386.5 464.9L381.2 466.5L377 467.9L372.5 469.3L366.7 471.2L361.8 472.8L356 474.6L350.9 476.2L346.7 477.6L342.2 479.1L338.7 480.2L338.7 489.4L338.7 498.6L338.7 507.7L338.7 516.9L338.7 526.1L338.7 535.3L338.7 544.5L338.7 553.7L338.7 562.8L338.7 572L338.7 581.2L338.7 590.4L338.7 599.6L338.7 608.7L338.7 617.9L338.7 627.1L337.5 627L334.8 627.6L330.3 628.8L326.5 629.5L324.9 629.1L323.4 628.1L322.1 626.1L320.1 623.7L318.2 621.7L315.7 617.6L314 614.5L309.7 607.6L309.2 605.4L308.4 603.2L307 601.4L302 596.9L296.2 592.8L290.5 588.8L288.9 587.8L286.2 586.6L283 586.6L280.7 586.8L273.9 588.1L268.7 589.7L261.6 591.8L256.1 594.1L254.9 594.8L250.9 597.6L245.9 602.2L240.2 608.8L239.5 604.6L239.2 598.1L239.3 596L240.9 590.5L242.5 586.8L243.7 582.9L244.3 577.8L243.1 569.6L241.8 567.8L240.2 567.2L238.5 567L235.4 567.4L234 568L231.4 565.2L228.4 564.8L226.8 565.6L225.1 566L223.4 565.2L221.8 563.6L220.9 561.8L220.2 559.8L217.8 555.8L215.4 553.7L212.5 553.2L207.8 553.3L206.3 553L206.2 550.8L206.8 545.8L206.8 543.2L206.5 540.7L205.7 538.7L204.7 536.9L201.9 534L199.8 530L196.3 521.7L193.2 512.3L191.8 510.9L189 509.4L183 508.2L179 507L177.5 505.8L176.8 503.7L176.8 501.5L177.2 498.9L178.1 496.7L181.3 495L188.1 494.7L194 494.8L199.3 498.8L201.1 499.7L203 499.9L206.7 498.7L208.6 498.4L213.3 498.8L211.9 496.9L210.1 495.9L208.3 496L206.7 495.2L204.1 491.6L199.6 487.5L198.5 485.8L198.2 483.1L199.1 480.8L202.3 478.4L205 475.1L206.3 470.8L207.4 468.8L209.7 465.7L213.2 466.3L218.7 464L227.6 464.5L238.3 463.8L241.3 464.1L248.1 466.3L252 467.2L256.8 467.7L260.2 466.7L256.9 463.7L249.9 460.1L248.1 457.1L251.3 448.8L255.7 441.3L258.3 432.3L257.6 423.4L256.3 421L256.7 418.1L258.3 415.7L259.3 413.2L258.4 410.3L256.5 405.8L255.5 404.3L252.1 401.8L245.4 401.7L239.9 400.4L238.1 401.5L237.1 403.1L235.9 404.2L231.6 406.4L230.1 406.9L228.7 406.4L226.6 403.9L224.7 404.2L219 402.7L216.3 399.3L215.4 398.8L206.2 396.1L203 395.6L195.7 398.4L190.4 401.9L188.9 402.5L186.2 404.7L184.6 405.1L183 404.7L181.5 404.8L178.3 408.2L172.5 412.1L169.7 414.6L166.5 416.2L162.9 417.1L159.2 417.3L157.9 418.2L153.8 418.5L151.2 419.2L151.1 420.6L151.6 423.6L149.5 422.5L147.2 424.6L148 426.5L146.6 426L140.2 422.3L135 419.7L130.4 417.3L128.4 415.8L127.5 414L127.3 412.1L127.8 410.6L128.9 409.7L130.2 409.4L131.4 409.7L132.7 410.5L135.1 411.6L138.1 411.8L140 411L140.2 409L136.6 401.8L133.3 396L130.1 389.5L128.7 387.2L124.8 381.7L120.9 376.4L117.8 371.6L116.2 370.2L111.3 369.6L101.8 368.4L98.4 367.8L95.8 369.3L93.1 370.4L90.5 368.3L88.5 364.9L87.5 362.1L88 359.2L88.2 354.9L86.6 350.7L84.9 348.6L80.7 347.1L75.2 343.5L73.8 337L76.4 327.8L80.7 321.2L83.7 318.5L85.2 316.1L85.7 314L85.3 312L83.5 309.9L80.7 307.8L79.2 305.3L79.8 299.9L81.7 292.1L84.6 285.9L88.5 282.4L91.8 280L93.2 277.7L93.2 274.4L93.2 271.3L94 269.1L95.5 267.3L97 265.7L99.1 263.9L101.8 263.5L104.8 264.9L108.8 268.7L114.8 276.3L118.2 281.2L119.5 282.7L122.6 285.7L125.4 286.9L130.1 285L134.6 282.9L136 281.5L137 279.5L136.2 276L135.3 273.7L134.3 270.9L132.9 265.8L131.9 258L130.8 255.5L133.9 255.7L136 255.9L138.9 254.2L143 251L150.5 245.9L152.1 242.6L153.4 238.9L155.5 236.7L160.2 235.9L164.6 234.7L167.8 232.1L172.6 229.8L176.7 228.4L178.4 227.1L179.7 225.2L184.3 219.8L187.9 216.4L191.1 213L192.1 210.8L194.6 211.2L198.5 212.7L202.6 214.1L205.6 216.2L206.2 218.4L206.5 220.1L207.7 221L209.2 221.1L211.3 220.7L215.2 220.6L219.9 217.8L226.4 213.1L232.4 211.6L235.6 212.7L238.2 216.2L240.3 219.5L242.4 220.7L243.7 220.8L246.8 220.1L249.4 220.2L251.8 221.3L255.6 221.5L261 220.6L264.1 220.7L267.2 222.2L269.6 224L274 229.9L276.5 231.5L281.6 233.6L284 235.4L286.8 238.4L288.2 240.2L291.2 243.4L294.7 248.8L295.3 253L296.1 256.6L297.4 258.4L298.5 258.6L299.7 258L300.8 256.3L301.2 253.6L300.8 248.8L300 244.8L298.8 243.5L298.3 242.2L299 240.4L301 239.5L303.4 240.1L307.4 242.3L311.5 245.2L316.6 250.2L321.3 253.4L326.4 255.9L330.5 256.7L333.7 255.9L337.4 253.8L340.8 251.5L342.3 248.9L343.4 246.2L348.6 242.6L353.3 239.2L355.4 239.8L356.9 240.8L361.7 238.7L363.4 238.2L368 237.4L372.7 238.6L376.5 242.1L380.2 244.4L383.4 244.2L386.2 243L387.9 240.8L389.3 238.1L391.1 236.4L397.2 237.2L400.9 237.1L406.1 237.4L411.4 241.2L414.7 245.3L419 250.5L420.9 252.2L423.8 253L426 253.3L429.1 254.1L437 255.2L438.2 255.8L439 256.7L438.3 259.6L439 260.3L445.5 258.2L447.2 256.7L449.3 252.4L451.2 248L452.7 246.4L454.2 246L455.7 246.6L457.8 249.2L460.7 251.8L464.5 252.8L466.9 253.2L470.6 253.5L479.2 252.2L487.2 249L491.8 245.6L493.9 240.4L495.3 234.5L497.3 230.8L496.5 227L492.4 223.4L491.1 222.3L481.2 220.3L480.6 218.9L470.3 215.3L465.7 214L464.3 211.8L463.5 209.1L460.4 206.6L454.4 204.4L453.4 202.7L454.4 200.9L459.1 199L464.5 195L466.6 194.1L471.5 194L475.9 190.7L479 188.8L480.6 186.5L480.2 184.2L475.7 177.2L474.4 173L475.2 170.2L477.8 167.2L479.2 165.6L481 162.7L482.1 161.1L486.6 160.4L492.1 160.2L495.9 160.9L501.1 161.2L505.9 161.8L508.4 162.2L510.1 161.4L511.4 159.8L511.4 157.7L509.5 155.7L502.5 153L499.5 150.9L497.1 151.1L493.2 150.4L489.6 149L486.4 148.5L485.4 146.5L486.1 143.8L487.3 142.2L489.6 141.4L492.1 141.8L494.9 140.6L495.7 139.9L495.5 137.8L494.2 136.8L492.4 136.5L490.3 137.4L487.8 138L483.6 136.7L480.2 135.1L480.4 133.7L482.9 131.6L484 129.9L484 127.5L484 124.7L484.9 121.4L487.3 119.2L490.2 118L497.7 120.2L507.1 122.1L508.7 121.8L509.1 120.8L510.2 119.9L523.2 119.5L525.7 118.2L527 117.2L539.5 115.8L540.9 114.4L542.8 113.2L545.6 113.2L549.1 112.7L553.8 111.1L557.2 110.3L561.3 110.5L565.8 109.3L566.7 108.8L567.4 107.9L571.3 106.1L578.7 104.6L580.5 105.5L584 105.9L588.5 105.3L591.9 104.1L593.8 105.2L596.4 106.4L598.4 105.4L599.4 102.4L600.6 99.4L602.9 97.9L604.6 97.4L606.2 96.3L607.4 95.1L614 95.3L619.8 92.3L620.9 93.6L628.5 93.3L637.9 91.4L643.6 90.5L653.3 88.5L657.8 86.8L664.2 85.8L670.1 85.1L674 82.3L677.1 81.9L680.9 81.6L683.2 80.9L684.7 79.9L685.7 77.9L685.2 75.4L684.6 73.6L687.3 72.5L691.2 72.2L693.6 71.8L698.9 67.7L702.6 65.7L706.4 64.4L714.1 65.1L721 65.7L728 67.7L731.7 70.2L734.8 72L737.8 72.9L740.5 73.5L743.7 72.7L745.9 71.5L747.2 69.9L749.1 68.7L756.2 67.8L757.7 69.6L761.1 74.9L763.4 82L767.2 91.4L768.9 96L768.1 98.5L768.2 101.8L767.9 105.4L765.1 109.6L766.3 111.5L773.2 113.7L782.8 112.9L788.7 111.1L792 111.8L793.8 110.7L794.9 107.7L797.2 107L799.5 109.1L801.2 112.7L802.9 115.1L802.8 117.9L803.4 121.4L804.6 122.3L806.9 121L808.5 120.2L808.9 119.1L808.2 117.7L807.9 116.4L808.4 115.1L809.5 114.6L812.9 115L817.8 115.7L823.6 120.8L826.7 121.7L828 121.8L831 121.5L834.5 120L836.9 118.2L837.7 117.3L839.1 117.5L840.4 118.3L840.4 120.2L839.4 122.8L835.9 125.3L831.5 127.5L828.9 131.7L828.3 136.1L829.5 138.3L830.4 139.8L830.7 141.8L831.7 142.1L833.5 141.2L838.4 136.9L840.9 135.9L844.5 135.2L850.4 135.5L854.4 136.9L856.3 138.9L858.4 140.5L859.9 139.8L860.6 138L860.7 135.9L861.3 134.1L867.8 129.8L872.1 127L873.6 126.6L876.5 127.2L878.3 126.9L883 124.2L887.4 121.2L887.9 119.1L888 117.3L889.1 116.4L895.4 115.8L896.4 115.4L901.7 113.3L909 109.7L912.6 107.5L919.1 106.6L920.3 106L922.5 104.5L926.5 102.5L928.7 102.3L927.4 107.1L924.9 112.7L923.6 114.2L917 113.9L917 115.5L918 117.8L918.8 119.1L919.6 120.3L921.3 122.3L928.3 127.1L937.1 133.2L946.6 140L953.3 144.8L956 147.3L957.7 149.2L962.6 156.2L967.2 162.8L975.1 174.5L982 185.7L989.7 198.1L994.1 205.3L1003.2 220.3L1005.6 224.9L1010.2 233.6L1014.2 241.8L1017.8 249L1020.1 249.7L1020.2 247.7L1020.6 246.4L1021.8 245.7L1024.4 243.5L1025.8 243L1028 243.2L1030.2 242.1L1031 240.1L1030.5 236.3L1030.1 234.5L1030.9 232.7L1032.1 231.9L1033.8 231.3L1035.3 231L1036.6 228.9L1039 228.3L1041.2 228.7L1043 228.7L1044.6 230.3L1045.5 232.4L1047.2 232.6L1050.1 232.4L1050.5 234.1L1049.7 237.1L1048.7 239.4L1048.5 241.2L1050 242.1L1055.5 241.3L1057.5 241.7L1058.1 243.6L1058.9 245.2L1059.3 247.1L1058.7 249.2L1059.7 250.4L1064.4 250.4L1067.8 249.4L1072.9 249.3L1077.5 251.6L1080.8 251.2L1084 250.3L1088.7 250.9L1092.1 249.1L1094.4 246.9L1095.1 245.2L1096.3 244.3L1100.8 244.3L1103.6 244.1L1105.7 241.6L1107.6 240.4L1110.8 240.2L1113.2 240.2L1119.5 242.6L1123.4 244.5L1127.4 247.3L1129.8 249L1131.4 252.9L1134.1 255.8L1136.3 259.2L1136.8 262.5L1138.6 268.5L1140.5 270.4L1142.7 270.4L1145.4 271.2L1148.5 271.9L1155.1 276.3L1157.5 276.5L1159.3 277.5L1159.6 279.6L1158.9 282L1159.6 284.2L1161.8 287.1L1163.5 290L1165.6 293.4L1166.2 295.4L1167.9 296L1170.1 295L1173.7 295.8L1184.5 297.7L1186 298L1187.2 300L1188.7 299.9L1190.5 299.8L1193 300L1194.8 298.1L1196.2 296.5L1199.7 294.5L1202.7 291.7L1205.2 289.2L1207 288.9L1208.5 290.1L1208.6 292.2L1206.7 293.7L1205.3 295.6L1205.6 297.5L1208.1 297.7L1210.9 300.5L1214.9 307.1L1216.2 308.5L1218.2 309.8L1220.4 310.4L1222.8 311.4L1224.6 314.1L1225.3 316.6L1222.7 315.8L1217.6 315.6L1214.4 316.1L1213 316.4L1210.8 318L1209.2 319.6L1208.5 322.4L1209.3 325.6L1208.2 332.1L1206.7 334.6L1203.4 338.9L1201.6 339.8L1198.4 340.6L1195.4 341.8L1189.5 343.1L1183.1 343.7L1180.8 344.6L1179.2 347.5L1178 350L1177.3 351.8L1175.5 357.9L1174.5 363.4L1175.5 370.1L1176.3 377.7L1176.2 380.3L1177.8 384.1L1178.6 386.5L1178.2 389.8L1175.9 392.5L1174.6 396L1173.3 397.5L1169.7 398.1L1166.2 398.5L1162.7 401.6L1160 403.6L1155.6 406.3L1153.6 406.8L1152.4 405.4L1151.7 402.4L1150.2 401.1L1148.1 401L1146.4 401L1140.9 400.2L1137.4 400.2L1134.8 400.9L1131.8 401.2L1126.6 400.1L1123.2 399.2L1121 398.3L1115.6 395.7L1108.5 392.5L1105.6 391.6L1103.9 392.6L1103.6 394.3L1103.2 398.7L1102.3 401.4L1097.4 415L1094.3 424.5L1090.5 433.7L1089.2 439.8L1086.9 447.5L1084.6 453.1L1083.7 456.2L1083.6 457.5L1084 459.2L1087.5 461.1L1091.2 462.3L1092.1 463L1092.5 465L1092.3 468.3L1091.7 471.4L1090.6 473.8L1089.5 475L1088.3 475.1L1086 473.5L1083.9 471.8L1082.3 471.2L1078.2 472.2L1074.5 473.5L1073.2 473.6L1071 472.7L1068.8 471L1067.9 467.6L1066.1 466L1063.5 467.6L1055.9 470.2L1047.6 473.2L1042.3 474.8L1040.3 474.6L1036.2 474.9L1032.6 475.8L1029.9 477L1024.7 478.6L1019.9 479.7L1016.8 482.2L1014.6 484.6L1016.3 487L1018.1 488.1L1021.8 487.8L1025.4 487.7L1028.4 489.2L1031.1 490.2L1031.8 491.4L1031.1 492.6L1029.5 492.9L1029 493.8L1029.3 494.9L1028.2 497.9L1027.7 502.5L1028.2 506.9L1028.5 511.1L1028.4 513.1L1028.2 516.1L1029.4 518.1L1030.4 521.9L1032.2 524.3L1035 532.6L1036.6 537.4L1038.1 542.9L1037 545.9L1037.1 547.6L1038.8 549L1039.6 551.8L1040.4 553.5L1040.2 555.2L1039.4 555.9L1035.6 554.9L1032.5 556.6L1029.2 558.3L1028.8 559.2L1029 561L1030.9 562.6L1033.6 563.5L1033.4 565.1L1030.2 565.8L1025.3 568.1L1023.9 570.6L1022.9 573.4L1022.8 575L1023.3 579.3L1024 584L1025.4 589L1025.5 590.6L1024.8 591.7L1024.1 592.4L1020.2 587.9L1016 583.5L1012.6 582.5L1006.8 581.7L1003.8 581.7L1002 580.7L1000.3 578.1L998.3 575.8L995.7 573.4L994.6 569.6L993.5 569L991.6 569.4L988.4 569.3L986.7 569L984 568.4L979.8 566.9L976.5 565.4L972.3 565.1L969.8 565.4L962.3 565.7L956 564.2L951 563.9L947.8 564L946.3 563.8L943.8 563.8L940 563.5L935 561.2L933 561.1L931.8 561.1L923.3 562.8L919.5 563.2L911.2 563.1L903.1 562.9L900.5 562.5L899.1 562.7L896.1 566.8L894.8 567.4L887.1 566.5L878.1 563.8L871.6 560.9L866.1 557.8L858.8 552.8L854.4 550.4L853.8 551.8L852.6 552.2L850.9 552.5L847.1 552.2L845.3 554.7L840.5 556.5L837.5 558.1L835.9 559.9L832.9 571.9L832.1 576.3L834.2 583.6L831.8 583.2L829.1 581.3L828.2 579.8L825.6 578.9L816.1 577.6L814.3 575.9L813.2 574.5L810.8 573.6L807.3 572.9L799.7 569.7L796.5 569.6L786.7 567.1L785.2 567.1L780.6 568.9L778.2 569.3L775.6 568.7L770.9 570.7L768.4 573.3L766.3 576.5L764.3 578.6L763.7 581.6L762.3 583.2L760.6 586.4L760.6 588.3L762.1 590.1Z"; // border in sat_kaz.jpg pixels (1357.6 × 760), generated from _dl/geo/countries50.geojson
+      const S = 1.2, OX = 182, OY = 103; // map placement: screen = O + S · image px
+      ["#k-cp", "#k-shadow", "#k-side", "#k-line-glow", "#k-line"].forEach((q) => $(q).setAttribute("d", KAZ));
+      $("#k-geo").setAttribute("transform", `translate(${OX} ${OY}) scale(${S})`);
+      const SITE = [OX + 956.3 * S, OY + 262.4 * S];
+      // table / background
+      H.paint($("#k-bg").getContext("2d"), 0, 0, 1920, 1080, 3, (x, y) => { const n = H.fbm(x / 240, y / 240, 3, 5), v = 17 + 12 * n; return [v + 4, v + 2, v]; });
+      // ---------- the steppe of the test field (used twice: in the window, then full screen) ----------
+      const HZ = 640;
+      H.sky("#k-sky", 1920, 1080, { seed: 17, hz: HZ, sx: 520, sy: HZ - 20, dark: 0.0, pal: "hope" });
+      H.clouds("#k-cloud", 2400, 420, 19, "hope");
+      H.cumulus("#k-sky", [[1380, 330, 520], [760, 250, 360], [260, 360, 300], [1780, 420, 260]], { seed: 21, shade: "176,186,204", lit: "255,246,228", lx: -0.6, ly: -0.8 });
+      { const g = $("#k-gnd"); H.ridges(g, 1920, HZ, 71, "hope");
+        H.towers(g, [[260, 70, 26], [380, 58, 22], [520, 76, 28], [1180, 62, 24], [1330, 52, 20], [1640, 68, 26]], HZ + 2);
+        const c = g.getContext("2d"); c.fillStyle = "rgba(40,36,32,0.95)"; [[720, 90, 14], [860, 50, 10], [1460, 70, 12]].forEach(([x, w, h]) => c.fillRect(x, HZ + 2 - h, w, h));
+        H.ground(g, 1920, 1080, HZ, { seed: 73, blades: 8000, cx: 900, stones: 380, pal: "hope" });
+      }
+      { const w = $("#k-win").getContext("2d");
+        w.save(); w.translate(OX, OY); w.scale(S, S); w.clip(new Path2D(KAZ)); w.setTransform(1, 0, 0, 1, 0, 0);
+        const UP = 252; // lift the landscape so the test site (screen y 418) sits on the ground, not in the sky
+        w.drawImage($("#k-sky"), 0, -UP); w.drawImage($("#k-gnd"), 0, -UP); w.drawImage($("#k-gnd"), 0, 1000, 1920, 80, 0, 1080 - UP - 2, 1920, UP + 2); w.restore();
+        w.save(); w.translate(OX, OY); w.scale(S, S); w.strokeStyle = "rgba(240,170,110,0.6)"; w.lineWidth = 2 / S; w.stroke(new Path2D(KAZ)); w.restore();
+      }
+      // barbed wire on leaning posts, catching the low light
+      { const c = $("#k-wire").getContext("2d"), r = H.rng(29), posts = [[-60, 760, 1060], [560, 790, 1050], [1180, 800, 1040], [1820, 780, 1060]];
+        posts.forEach(([x, top, base]) => { c.save(); c.translate(x, base); c.rotate((r() - 0.5) * 0.08); const g = c.createLinearGradient(-10, 0, 10, 0); g.addColorStop(0, "#2a2119"); g.addColorStop(0.4, "#5a4632"); g.addColorStop(1, "#1a140f"); c.fillStyle = g; c.fillRect(-9, top - base, 18, base - top + 30); c.restore(); });
+        for (let k = 0; k < 3; k++) for (let i = 0; i < posts.length - 1; i++) {
+          const [x1, t1] = posts[i], [x2, t2] = posts[i + 1], y1 = t1 + 30 + k * 70, y2 = t2 + 30 + k * 70, sag = 26 + r() * 14;
+          const at = (u) => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + sag * 4 * u * (1 - u)];
+          [["rgba(18,14,11,0.95)", 3.2, 0], ["rgba(220,180,130,0.55)", 1.1, -1]].forEach(([col, lw, dy]) => {
+            c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
+            for (let u = 0; u <= 1.0001; u += 0.01) { const [x, y] = at(u); u ? c.lineTo(x, y + dy + Math.sin(u * 80) * 1.2) : c.moveTo(x, y + dy); } c.stroke();
+          });
+          for (let u = 0.03; u < 1; u += 0.045) { const [x, y] = at(u); c.strokeStyle = "rgba(18,14,11,0.95)"; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 7, y - 6); c.lineTo(x + 7, y + 6); c.moveTo(x + 7, y - 6); c.lineTo(x - 7, y + 6); c.stroke(); c.strokeStyle = "rgba(220,180,130,0.4)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x - 7, y - 7); c.lineTo(x + 6, y + 5); c.stroke(); }
+        }
+      }
+      // weathered radiation warning sign on a post (symbol only, no invented text)
+      { const c = $("#k-sign").getContext("2d"), r = H.rng(41);
+        c.save(); c.translate(180, 280); c.rotate(-0.07);
+        let g = c.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, "#2a2119"); g.addColorStop(0.4, "#584430"); g.addColorStop(1, "#1a140f"); c.fillStyle = g; c.fillRect(-10, 60, 20, 260);
+        c.fillStyle = "rgba(0,0,0,0.5)"; c.fillRect(-116, -116, 240, 240);
+        g = c.createLinearGradient(-120, -120, 120, 120); g.addColorStop(0, "#8e7634"); g.addColorStop(0.6, "#6c5628"); g.addColorStop(1, "#3e3118"); c.fillStyle = g; c.fillRect(-120, -120, 240, 240);
+        // trefoil
+        c.fillStyle = "#1c1814"; c.beginPath(); c.arc(0, 0, 15, 0, 7); c.fill();
+        for (const a0 of [-90, 30, 150]) { const a = (a0 - 30) * Math.PI / 180, b = (a0 + 30) * Math.PI / 180; c.beginPath(); c.arc(0, 0, 88, a, b); c.arc(0, 0, 24, b, a, true); c.closePath(); c.fill(); }
+        // rust, scratches, a dent in the light
+        c.save(); c.beginPath(); c.rect(-120, -120, 240, 240); c.clip();
+        for (let i = 0; i < 70; i++) { const x = -120 + r() * 240, y = -120 + r() * 240, rr = 4 + r() * 22; g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, `rgba(96,48,22,${0.35 + r() * 0.3})`); g.addColorStop(1, "rgba(96,48,22,0)"); c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+        for (let i = 0; i < 14; i++) { const x = -110 + r() * 220; g = c.createLinearGradient(0, -120, 0, 120); g.addColorStop(0, "rgba(80,40,18,0.4)"); g.addColorStop(1, "rgba(80,40,18,0)"); c.fillStyle = g; c.fillRect(x, -120 + r() * 60, 2 + r() * 4, 80 + r() * 120); }
+        c.restore();
+        H.overTex(c, 360, 560, 0.25);
+        c.strokeStyle = "rgba(255,214,160,0.55)"; c.lineWidth = 2; c.beginPath(); c.moveTo(-120, 120); c.lineTo(-120, -120); c.lineTo(120, -120); c.stroke();
+        c.restore();
+      }
+      H.fgGrass("#k-fg", 2200, 200, 43, 1000, "hope");
+
+      // ---------- per-frame: the window's reveal radius ----------
+      const win = $("#k-win"), rev = { r: 0 };
+      const mask = () => { const m = `radial-gradient(circle ${rev.r}px at ${SITE[0]}px ${SITE[1]}px, #000 70%, transparent 100%)`; win.style.webkitMaskImage = m; win.style.maskImage = m; };
+      mask();
+
+      // ---------- timeline (local; film = 333.4 + t). «Закрытие полигона стало основой…» 333.5–339.08; «В 2009 году…» from 339.16 ----------
+      const tl = gsap.timeline({ paused: true });
+      const inTx = (sel, at, dy = 14) => tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
+      tl.fromTo("#k-all", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+      // 1. the country: border drawn, relief rises, the slab gets its thickness
+      tl.fromTo("#k-map", { rotationX: 22, y: 40, scale: 0.96, transformOrigin: "50% 60%" }, { rotationX: 14, y: 0, scale: 1, duration: 2.4, ease: "power2.out" }, 0);
+      tl.to(["#k-line", "#k-line-glow"], { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power1.inOut" }, 0.2);
+      tl.to("#k-relief", { opacity: 1, duration: 1.2, ease: "power1.inOut" }, 0.8);
+      tl.to(["#k-shadow", "#k-side"], { opacity: 1, duration: 1.0 }, 1.0);
+      // 2. 1991: the site closed; the steppe opens inside the border from the test site
+      tl.fromTo("#k-t1", { opacity: 0, attr: { r: 5 } }, { opacity: 1, attr: { r: 14 }, duration: 0.5, ease: "back.out(2)" }, 0.9);
+      inTx("#k-1991", 1.0); H.typeIn(tl, "#k-1991 .date", 1.0, 0.08);
+      tl.to("#k-site", { opacity: 1, duration: 0.4 }, 1.4);
+      tl.fromTo("#k-site-r", { attr: { r: 6 }, opacity: 1 }, { attr: { r: 40 }, opacity: 0, duration: 1.4, ease: "power1.out", immediateRender: false }, 1.5);
+      tl.to(rev, { r: 1500, duration: 2.6, ease: "power2.inOut", onUpdate: mask }, 2.0);
+      // 3. the line runs toward 2009; the camera leans into the landscape
+      tl.to("#k-tl", { attr: { "stroke-dashoffset": 0 }, duration: 3.2, ease: "sine.inOut" }, 2.6);
+      inTx("#k-90s", 3.4);
+      tl.to("#k-map", { scale: 1.12, rotationX: 8, transformOrigin: `${SITE[0]}px ${SITE[1]}px`, duration: 3.4, ease: "sine.inOut" }, 2.6);
+      // 4. 2009, the main accent
+      tl.fromTo("#k-t2", { opacity: 0, attr: { r: 5 } }, { opacity: 1, attr: { r: 16 }, duration: 0.5, ease: "back.out(2)" }, 5.7);
+      tl.fromTo("#k-t2r", { opacity: 0.9, attr: { r: 16 } }, { opacity: 0, attr: { r: 70 }, duration: 1.4, ease: "power1.out", immediateRender: false }, 5.8);
+      inTx("#k-2009", 5.8); H.typeIn(tl, "#k-2009 .date", 5.8, 0.08);
+      // 5. the map dissolves into the steppe itself; wire and the sign in front
+      tl.to("#k-stage", { opacity: 0, duration: 1.4, ease: "power1.inOut" }, 6.3);
+      tl.fromTo("#k-land", { opacity: 0, scale: 1.12, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1.0, duration: 2.0, ease: "power2.out" }, 6.2);
+      tl.fromTo("#k-cloud", { x: 0 }, { x: -160, duration: D, ease: "none" }, 0);
+      tl.fromTo("#k-wire", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 6.6);
+      tl.fromTo("#k-sign", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 6.9);
+      tl.fromTo("#k-fg", { opacity: 0, skewX: -1 }, { opacity: 1, skewX: 1, duration: 1.4, ease: "sine.inOut" }, 6.6);
+      tl.fromTo("#k-rec", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 6.8);
+      tl.to("#k-all", { opacity: 0, duration: 0.35, ease: "power2.in" }, D - 0.35);
+      window.__timelines["kazakhstan"] = tl;
+    })();
+  </script>
+</template>

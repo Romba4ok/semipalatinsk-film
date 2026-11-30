@@ -1,0 +1,197 @@
+<!-- 02:49–02:58 underground test: steppe surface over a geological cut, painted like compositions/diorama.html (shared painters: assets/js/paint.js).
+     Mounted in index.html at 168.75 s for 9.1 s; times below are local (0 = 168.75 s of the film).
+     Replaces the flat #o-under scheme of tools/world.template.html (backup: _dl/backup_before_scenes2).
+     To revert: delete the #underground host line in index.html and restore tools/world.template.html from the backup. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #u-all { position: absolute; inset: 0; opacity: 0; background: #16171a; overflow: hidden; }
+    .grp { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .scr { mix-blend-mode: screen; }
+    #u-cut { position: absolute; left: 0; top: 450px; width: 1920px; height: 630px; overflow: hidden; clip-path: inset(0% 0% 100% 0%); }
+    #u-edge { position: absolute; left: 0; top: 448px; width: 1920px; height: 3px; opacity: 0; background: linear-gradient(90deg, rgba(240,215,170,0.15), rgba(240,215,170,0.7) 40%, rgba(240,215,170,0.7) 70%, rgba(240,215,170,0.2)); }
+    #u-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 55% 45%, rgba(8,8,9,0) 50%, rgba(8,8,9,0.6) 100%); }
+    #u-dark { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(20,12,8,0.15), rgba(8,8,9,0.55)); }
+    #u-read { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,10,0.55) 0%, rgba(9,10,10,0) 26%); }
+    .tag { position: absolute; left: 120px; top: 96px; opacity: 0; padding: 10px 40px 12px 26px; border-left: 6px solid #d9482b; background: linear-gradient(90deg, rgba(10,12,11,0.72), rgba(10,12,11,0.45) 70%, rgba(10,12,11,0)); }
+    .tag .d { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 62px; line-height: 1.05; letter-spacing: 0.01em; text-shadow: 0 3px 14px rgba(0,0,0,.9); }
+    .tag .s { font-size: 32px; line-height: 1.3; margin-top: 8px; text-shadow: 0 2px 8px #000; max-width: 1100px; }
+    .acc { color: #f0775a; }
+    .note { position: absolute; opacity: 0; font-size: 28px; color: rgba(239,233,220,0.8); text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+  </style>
+  <div id="root" data-composition-id="underground" data-width="1920" data-height="1080">
+    <div id="u-all">
+      <div id="u-cam" class="grp">
+        <canvas id="u-sky" class="lay" width="1920" height="460"></canvas>
+        <canvas id="u-cloud" class="lay" width="2400" height="300" style="left:-240px"></canvas>
+        <div id="u-trem" class="grp">
+          <canvas id="u-hills" class="lay" width="1920" height="460"></canvas>
+          <canvas id="u-ground" class="lay" width="1920" height="1080"></canvas>
+          <canvas id="u-contam" class="lay" width="1920" height="460" style="opacity:0"></canvas>
+          <canvas id="u-rig" class="lay" width="420" height="260" style="left:850px;top:190px"></canvas>
+          <canvas id="u-dust" class="lay" width="1920" height="460" style="opacity:0"></canvas>
+          <canvas id="u-gas" class="lay" width="1920" height="460" style="filter:blur(5px)"></canvas>
+        </div>
+        <!-- geological cut: wipes open top-down -->
+        <div id="u-cut">
+          <canvas id="u-rock" class="lay" width="1920" height="630"></canvas>
+          <canvas id="u-crush" class="lay" width="1920" height="630" style="opacity:0"></canvas>
+          <div id="u-shaft" class="lay" style="left:1054px;top:0;width:12px;height:300px;background:linear-gradient(90deg,#120e0b,#2a221c 40%,#0e0b09);box-shadow:0 0 0 1px rgba(220,200,165,0.25)"></div>
+          <div id="u-stem" class="lay" style="left:1054px;top:0;width:12px;height:282px;background:linear-gradient(90deg,#5c5246,#8a7d6a 45%,#4a4239)"></div>
+          <div id="u-charge" class="lay" style="left:1050px;top:0;width:20px;height:26px;border-radius:5px;background:linear-gradient(90deg,#3a3330,#6e6258 40%,#2a2522);opacity:0"></div>
+          <canvas id="u-glow" class="lay scr" width="1920" height="630" style="opacity:0"></canvas>
+          <canvas id="u-cav" class="lay" width="1920" height="630" style="opacity:0"></canvas>
+          <svg id="u-waves" class="lay" width="1920" height="630" viewBox="0 0 1920 630" fill="none" stroke="rgba(240,214,168,0.8)" stroke-width="2.5" stroke-dasharray="10 12">
+            <circle class="wv" cx="1060" cy="330" r="40" opacity="0"/><circle class="wv" cx="1060" cy="330" r="40" opacity="0"/><circle class="wv" cx="1060" cy="330" r="40" opacity="0"/>
+            <circle class="wv" cx="1060" cy="330" r="40" opacity="0"/><circle class="wv" cx="1060" cy="330" r="40" opacity="0"/>
+          </svg>
+          <svg id="u-cracks" class="lay" width="1920" height="630" viewBox="0 0 1920 630" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </div>
+        <div id="u-edge"></div>
+      </div>
+      <div id="u-dark"></div>
+      <div id="u-vig"></div>
+      <div id="u-read"></div>
+      <div id="us-1" class="tag"><div class="d">1 · Бурят скважину</div><div class="s">или проходят штольню в горе</div></div>
+      <div id="us-2" class="tag"><div class="d">2 · Опускают заряд и запечатывают</div><div class="s">ствол заполняют, чтобы удержать взрыв под землёй</div></div>
+      <div id="us-3" class="tag"><div class="d">3 · Взрыв — под землёй полость</div><div class="s">на поверхности почти ничего не видно</div></div>
+      <div id="us-4" class="tag"><div class="d"><span class="acc">4 · По трещинам могут выйти газы</span></div><div class="s">не всякий взрыв давал выброс</div></div>
+      <div id="u-rec" class="note" style="right:120px;top:384px;text-align:right">Условная схема · художественная реконструкция</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), HZ = 300, D = 9.1;
+      const SX = 1060, CY = 330; // shaft x; cavity centre in cut coordinates (screen y = 450 + CY)
+      // ---------- surface ----------
+      H.sky("#u-sky", 1920, 460, { seed: 11, hz: HZ, sx: 420, sy: HZ - 10, dark: 0.08, pal: "test" });
+      H.clouds("#u-cloud", 2400, 300, 12, "test");
+      H.ridges("#u-hills", 1920, HZ, 61, "test");
+      H.towers("#u-hills", [[230, 46, 18], [300, 38, 15], [372, 52, 20], [1500, 40, 16], [1590, 34, 14], [1700, 44, 17]], HZ + 2);
+      { const c = $("#u-hills").getContext("2d"); c.fillStyle = "rgba(40,36,32,0.95)"; [[560, 60, 10], [640, 34, 8], [1320, 48, 9]].forEach(([x, w, h]) => { c.fillRect(x, HZ + 2 - h, w, h); }); }
+      H.ground("#u-ground", 1920, 1080, HZ, { seed: 63, blades: 7000, cx: SX, stones: 420, pal: "test" });
+      // drill rig, painted: steel lattice headframe with amber-lit edges, crown block and sheave, hoist line to the hole,
+      // guy wires, an operator's cabin with a lit window, a work lamp; back-lit by the low sun on the left
+      { const c = $("#u-rig").getContext("2d"), cx = 210, base = 252, top = 40, DK = "#221e1b", RIM = "rgba(255,196,130,0.75)";
+        const g0 = c.createRadialGradient(cx, base + 4, 0, cx, base + 4, 190); g0.addColorStop(0, "rgba(10,9,8,0.55)"); g0.addColorStop(1, "rgba(10,9,8,0)"); c.fillStyle = g0; c.fillRect(0, base - 8, 420, 16);
+        c.lineCap = "round";
+        const L = (x1, y1, x2, y2, w, lit) => { c.strokeStyle = DK; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+          if (lit) { c.strokeStyle = RIM; c.lineWidth = Math.max(0.8, w * 0.3); c.beginPath(); c.moveTo(x1 - w * 0.35, y1); c.lineTo(x2 - w * 0.35, y2); c.stroke(); } };
+        // guy wires
+        c.strokeStyle = "rgba(30,26,24,0.8)"; c.lineWidth = 1; [[cx - 4, top + 30, cx - 190, base], [cx + 4, top + 30, cx + 200, base], [cx - 6, top + 90, cx - 150, base], [cx + 6, top + 90, cx + 160, base]].forEach(([a, b2, d, e]) => { c.beginPath(); c.moveTo(a, b2); c.quadraticCurveTo((a + d) / 2, (b2 + e) / 2 + 8, d, e); c.stroke(); });
+        // legs and lattice
+        L(cx - 54, base, cx - 9, top, 6, true); L(cx + 54, base, cx + 9, top, 6, false); L(cx - 32, base, cx - 5, top, 4, true); L(cx + 32, base, cx + 5, top, 4, false);
+        for (let i = 0; i < 8; i++) { const y1 = base - (base - top) * (i / 8), y2 = base - (base - top) * ((i + 1) / 8), w1 = 54 - 45 * (i / 8), w2 = 54 - 45 * ((i + 1) / 8);
+          L(cx - w1, y1, cx + w2, y2, 1.8, false); L(cx + w1, y1, cx - w2, y2, 1.8, true); L(cx - w2, y2, cx + w2, y2, 2.4, true); }
+        // crown block with a sheave wheel; hoist line down to the hole
+        c.fillStyle = DK; c.fillRect(cx - 16, top - 12, 32, 14); c.fillStyle = RIM; c.fillRect(cx - 16, top - 12, 32, 2);
+        c.strokeStyle = DK; c.lineWidth = 3; c.beginPath(); c.arc(cx, top - 16, 9, 0, 7); c.stroke(); c.strokeStyle = RIM; c.lineWidth = 1; c.beginPath(); c.arc(cx, top - 16, 9, 2.4, 4.4); c.stroke();
+        c.strokeStyle = "rgba(40,36,32,0.9)"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(cx, top); c.lineTo(cx, base - 30); c.stroke();
+        c.fillStyle = "#3a3430"; c.fillRect(cx - 6, base - 34, 12, 10); // the hook block
+        // work lamp at the top and its glow
+        let g = c.createRadialGradient(cx + 10, top + 8, 0, cx + 10, top + 8, 46); g.addColorStop(0, "rgba(255,230,180,0.9)"); g.addColorStop(0.2, "rgba(255,200,130,0.35)"); g.addColorStop(1, "rgba(255,200,130,0)"); c.fillStyle = g; c.fillRect(cx - 40, top - 40, 100, 100);
+        // operator's cabin (doghouse) with a lit window, cable drum, pipe rack
+        const cab = new Path2D(`M${cx + 60} ${base} V${base - 34} L${cx + 66} ${base - 40} H${cx + 130} V${base} Z`);
+        c.fillStyle = "#2e2925"; c.fill(cab); c.strokeStyle = RIM; c.lineWidth = 1.2; c.beginPath(); c.moveTo(cx + 60, base); c.lineTo(cx + 60, base - 34); c.lineTo(cx + 66, base - 40); c.lineTo(cx + 130, base - 40); c.stroke();
+        c.fillStyle = "rgba(255,206,130,0.95)"; c.fillRect(cx + 80, base - 28, 16, 10); c.fillRect(cx + 104, base - 28, 14, 10);
+        g = c.createRadialGradient(cx + 96, base - 23, 0, cx + 96, base - 23, 40); g.addColorStop(0, "rgba(255,190,110,0.35)"); g.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = g; c.fillRect(cx + 56, base - 63, 80, 80);
+        c.fillStyle = DK; c.beginPath(); c.ellipse(cx - 92, base - 12, 16, 12, 0, 0, 7); c.fill(); c.strokeStyle = RIM; c.lineWidth = 1; c.beginPath(); c.ellipse(cx - 92, base - 12, 16, 12, 0, 2.6, 4.2); c.stroke();
+        for (let k = 0; k < 4; k++) { c.fillStyle = k % 2 ? "#2a2522" : "#36302b"; c.fillRect(cx - 150 + k * 3, base - 6 - k * 4, 44, 4); }
+      }
+      // dust skirt raised by the ground shock; settled contamination near the outlets
+      { const c = $("#u-dust").getContext("2d"), r = H.rng(71), dl = [];
+        for (let i = 0; i < 260; i++) { const s = r() < 0.5 ? -1 : 1, q = Math.sqrt(r()); dl.push([SX + s * q * 620, 452 - (1 - q) * r() * 60 - r() * 10, 14 + (1 - q) * 26 + r() * 14]); }
+        dl.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad]) => H.puff(c, x, y, rad, "138,114,82", 0.34, "200,176,136", 0.26, -0.5, -0.7));
+        H.overTex(c, 1920, 460, 0.5);
+        const k = $("#u-contam").getContext("2d");
+        H.paint(k, 0, HZ, 1920, 460 - HZ, 2, (x, y) => {
+          const d = y - HZ + 4, u = ((x - SX) / d) * 0.9, v = 170 / d, n = H.fbm(u * 3, v * 3, 81, 4);
+          const near = Math.exp(-(((x - SX) / 380) ** 2));
+          return [150, 74, 44, H.ss(0.4, 0.68, n) * 120 * near * H.ss(0, 40, d)];
+        });
+      }
+      // ---------- the cut ----------
+      H.rock("#u-rock", 1920, 630, 91);
+      // muted glow of the burst; the cavity with a crushed-rock halo
+      { let c = $("#u-glow").getContext("2d"), g = c.createRadialGradient(SX, CY, 0, SX, CY, 300);
+        g.addColorStop(0, "rgba(220,96,52,0.5)"); g.addColorStop(0.45, "rgba(160,62,36,0.2)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 1920, 630);
+        c = $("#u-crush").getContext("2d"); const r = H.rng(93);
+        H.paint(c, SX - 240, CY - 200, 480, 400, 2, (x, y) => {
+          const d = Math.hypot((x - SX) / 1.15, y - CY), n = H.fbm(x / 9, y / 9, 95, 3);
+          const a = H.ss(220, 120, d) * H.ss(60, 90, d) * (n > 0.55 ? 0.75 : 0.25);
+          return [26, 20, 17, a * 255];
+        });
+        for (let i = 0; i < 70; i++) { const a = r() * 7, r0 = 70 + r() * 20; let x = SX + Math.cos(a) * r0 * 1.15, y = CY + Math.sin(a) * r0; c.strokeStyle = `rgba(16,12,10,${0.5 + 0.4 * r()})`; c.lineWidth = 1 + r(); c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 6; k++) { x += Math.cos(a + (r() - 0.5)) * 14; y += Math.sin(a + (r() - 0.5)) * 12; c.lineTo(x, y); } c.stroke(); }
+        c = $("#u-cav").getContext("2d");
+        const P = new Path2D(); for (let k = 0; k <= 72; k++) { const a = (k / 72) * Math.PI * 2, rr = 62 * (0.84 + 0.36 * H.fbm(Math.cos(a) * 1.6 + 5, Math.sin(a) * 1.6 + 5, 97, 3)); k ? P.lineTo(SX + Math.cos(a) * rr * 1.15, CY + Math.sin(a) * rr) : P.moveTo(SX + Math.cos(a) * rr * 1.15, CY + Math.sin(a) * rr); }
+        c.save(); c.shadowColor = "rgba(230,110,60,0.55)"; c.shadowBlur = 22; c.fillStyle = "#130f0d"; c.fill(P); c.restore();
+        g = c.createRadialGradient(SX - 20, CY - 26, 0, SX, CY, 74); g.addColorStop(0, "rgba(44,34,30,1)"); g.addColorStop(1, "rgba(14,11,9,1)"); c.fillStyle = g; c.fill(P);
+        c.save(); c.clip(P); g = c.createLinearGradient(0, CY + 20, 0, CY + 70); g.addColorStop(0, "rgba(120,46,24,0)"); g.addColorStop(1, "rgba(170,70,34,0.75)"); c.fillStyle = g; c.fillRect(SX - 90, CY + 10, 180, 70); c.restore(); // cooling melt at the bottom
+        c.strokeStyle = "rgba(200,96,56,0.5)"; c.lineWidth = 2; c.stroke(P);
+      }
+      // cracks from the cavity toward the surface (jagged, deterministic), drawn by dash offset
+      { const svg = $("#u-cracks"), r = H.rng(99), NS = "http://www.w3.org/2000/svg";
+        [[-0.55, 40], [0.5, 40], [-0.15, 0], [0.9, 120]].forEach(([dir, stop], i) => {
+          let x = SX + dir * 70, y = CY - 50, d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+          while (y > stop) { x += dir * 14 + (r() - 0.5) * 26; y -= 18 + r() * 16; d += `L${x.toFixed(1)} ${Math.max(stop, y).toFixed(1)}`; }
+          [["rgba(12,9,8,0.9)", 5], ["rgba(214,110,66,0.55)", 1.6]].forEach(([col, w]) => {
+            const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("stroke", col); p.setAttribute("stroke-width", w); p.setAttribute("pathLength", "100");
+            p.setAttribute("stroke-dasharray", "100 100"); p.setAttribute("stroke-dashoffset", "100"); p.setAttribute("class", "ck"); svg.appendChild(p);
+          });
+        });
+      }
+
+      // ---------- per-frame: gas wisps at the outlets, tremor (pure functions of t) ----------
+      const gc = $("#u-gas").getContext("2d"), trem = $("#u-trem"), W = [], rw = H.rng(101);
+      for (let i = 0; i < 140; i++) W.push({ x: [SX - 110, SX + 105, SX - 20][i % 3] + (rw() - 0.5) * 40, ts: 7.2 + rw() * 1.7, vy: 18 + rw() * 26, vx: 10 + rw() * 18, r: 6 + rw() * 9 });
+      function frame(t) {
+        gc.clearRect(0, 0, 1920, 460);
+        for (const w of W) { if (t < w.ts) continue; const dt = t - w.ts, a = Math.min(1, dt * 2) * Math.max(0, 1 - dt / 2.2) * 0.16; if (a <= 0) continue;
+          H.puff(gc, w.x + w.vx * dt, 446 - w.vy * dt, w.r * (1 + dt * 0.9), "150,140,124", a, "210,196,170", a * 0.6, -0.6, -0.5); }
+        const k = H.ss(4.75, 4.85, t) * (1 - H.ss(4.9, 6.0, t)), f = Math.floor(t * 30);
+        trem.style.transform = `translate(${((H.hash(f, 3, 9) - 0.5) * 6 * k).toFixed(2)}px, ${((H.hash(f, 4, 9) - 0.5) * 5 * k).toFixed(2)}px)`;
+      }
+      frame(0);
+
+      // ---------- timeline (local seconds; film = 168.75 + t). Subtitle 167.05–175.89: «Подземный взрыв не значит безопасный…» ----------
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => frame(clock.t) }, 0);
+      const tag = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, a); tl.to(sel, { opacity: 0, duration: 0.25, ease: "power1.in" }, b - 0.25); };
+      tl.fromTo("#u-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+      // camera: starts on the surface, pulls back as the cut opens, returns to the surface at the end
+      tl.fromTo("#u-cam", { scale: 1.3, transformOrigin: "55% 30%" }, { scale: 1, duration: 1.8, ease: "power2.inOut" }, 0.1);
+      tl.to("#u-cam", { scale: 1.16, transformOrigin: "55% 34%", duration: 2.2, ease: "power2.inOut" }, 6.9);
+      tl.fromTo("#u-cloud", { x: 0 }, { x: -200, duration: D, ease: "none" }, 0);
+      tl.to("#u-cut", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power2.inOut" }, 0.4);
+      tl.fromTo("#u-edge", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+      tl.fromTo("#u-rec", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.9);
+      // 1. the hole
+      tag("#us-1", 0.2, 2.3);
+      tl.fromTo("#u-shaft", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.4, ease: "power1.inOut" }, 0.6);
+      // 2. the charge goes down, the hole is filled
+      tag("#us-2", 2.4, 4.5);
+      tl.fromTo("#u-charge", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.15 }, 2.5).to("#u-charge", { y: CY - 13, duration: 0.9, ease: "power2.in" }, 2.6);
+      tl.fromTo("#u-stem", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.9, ease: "power2.out" }, 3.5);
+      // 3. the burst: a short muted pulse, seismic waves, the cavity, the ground shudders
+      tag("#us-3", 4.6, 6.7);
+      tl.to("#u-charge", { opacity: 0, duration: 0.05 }, 4.7);
+      tl.fromTo("#u-glow", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 4.7).to("#u-glow", { opacity: 0.35, duration: 2.5, ease: "sine.out" }, 4.85);
+      tl.fromTo("#u-cav", { opacity: 0, scale: 0.3, transformOrigin: `${SX}px ${CY}px` }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 4.75);
+      tl.fromTo("#u-crush", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.out" }, 4.9);
+      document.querySelectorAll("#u-waves .wv").forEach((c, i) => tl.fromTo(c, { attr: { r: 70 }, opacity: 0.85 }, { attr: { r: 900 }, opacity: 0, duration: 2.4, ease: "power1.out", immediateRender: false }, 4.75 + i * 0.4));
+      tl.fromTo("#u-dust", { opacity: 0, scaleX: 0.4, transformOrigin: `${SX}px 452px` }, { opacity: 1, scaleX: 1, duration: 1.8, ease: "power2.out" }, 4.9).to("#u-dust", { opacity: 0.45, duration: 2, ease: "sine.inOut" }, 6.8);
+      // 4. cracks may let gas out; contaminated patches remain; the light turns heavier
+      tag("#us-4", 6.8, D - 0.05);
+      document.querySelectorAll("#u-cracks .ck").forEach((p, i) => tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "power1.inOut" }, 6.85 + Math.floor(i / 2) * 0.15));
+      tl.fromTo("#u-contam", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, 7.5);
+      tl.fromTo("#u-dark", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power1.inOut" }, 7.0);
+      tl.to("#u-all", { opacity: 0, duration: 0.35, ease: "power2.in" }, D - 0.35);
+      window.__timelines["underground"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,23 @@
+# working files, caches and renders (not needed to preview or render the film)
+_dl/
+renders/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+node_modules/
+*.log
+assets/video/transcript.json
+
+# media that the film does not use (earlier takes and variants)
+assets/video/host_02.mp4
+assets/video/host_04.mp4
+assets/video/host_07.mp4
+assets/video/host_08.mp4
+assets/video/*_roman.mp4
+assets/video/*_studio.mp4
+assets/img/sat_base.jpg
+assets/img/crater.jpg
+assets/img/rds1.jpg
+assets/img/suleimenov.jpg
+assets/img/still/meet_hall.jpg

@@ -1,0 +1,67 @@
+<!-- 30.11.2026: places of presenter Б (host_02/04/07/08) now hold Roman Levitsky's clips (*_clean.mp4: his own picture, voice cleaned of room noise; *_studio.mp4 = an unused studio variant);
+     Artur's versions stay in _dl/drive and _dl/backup_before_roman. host_10 stays Artur only.
+     Presenter slots (script: «Ведущий А / Б в кадре»). Each .slot is a placeholder:
+     replace its inner .ph with <video src="assets/video/host_XX.mp4" data-has-audio="true" ...> once filmed. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; font-family: "PT Sans", sans-serif; color: #efe9dc; }
+    .slot { position: absolute; inset: 0; }
+    .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ph { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 40%, #3a3128 0%, #1a1714 70%); }
+    .ph .who { position: absolute; left: 150px; top: 330px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 92px; letter-spacing: 0.04em; }
+    .ph .how { position: absolute; left: 150px; top: 450px; font-size: 36px; color: rgba(239, 233, 220, 0.8); max-width: 1500px; }
+    .ph .file { position: absolute; left: 150px; top: 520px; font-size: 28px; color: rgba(239, 233, 220, 0.55); }
+    .lt { position: absolute; left: 120px; bottom: 230px; padding: 14px 26px 16px; background: rgba(16, 20, 18, 0.82); border-left: 6px solid #d9482b; opacity: 0; }
+    .lt .n { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; }
+    .lt .r { font-size: 30px; color: rgba(239, 233, 220, 0.85); }
+  </style>
+  <div id="root" data-composition-id="presenters" data-width="1920" data-height="1080">
+    <div id="h01" class="slot">
+      <video id="v01" class="vid clip" src="assets/video/host_01.mp4" data-start="30" data-duration="9.55" data-track-index="1" data-has-audio="true" playsinline></video>
+      <div id="lt01" class="lt"><div class="n">Артур Якушенков</div><div class="r">ведущий</div></div>
+    </div>
+    <div id="h02" class="slot">
+      <video id="v02" class="vid clip" src="assets/video/host_02_clean.mp4" data-start="62.55" data-duration="6.6" data-track-index="1" data-has-audio="true" playsinline></video>
+      <div id="lt02" class="lt"><div class="n">Роман Левицкий</div><div class="r">ведущий</div></div>
+    </div>
+    <div id="h03" class="slot">
+      <video id="v03" class="vid clip" src="assets/video/host_03.mp4" data-start="139.4" data-duration="9.1" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+    <div id="h04" class="slot">
+      <video id="v04" class="vid clip" src="assets/video/host_04_clean.mp4" data-start="148.5" data-duration="11.2" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+    <div id="h05" class="slot">
+      <video id="v05" class="vid clip" src="assets/video/host_05.mp4" data-start="224.45" data-duration="10.9" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+    <div id="h06" class="slot">
+      <video id="v06" class="vid clip" src="assets/video/host_06.mp4" data-start="235.35" data-duration="12.9" data-track-index="1" data-has-audio="true" playsinline></video>
+      <div id="lt06" class="lt"><div class="n">19.10.1989</div><div class="r">последнее ядерное испытание на полигоне</div></div>
+    </div>
+    <div id="h07" class="slot">
+      <video id="v07" class="vid clip" src="assets/video/host_07_clean.mp4" data-start="248.25" data-duration="11.8" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+    <div id="h08" class="slot">
+      <video id="v08" class="vid clip" src="assets/video/host_08_clean.mp4" data-start="317.25" data-duration="6.15" data-track-index="1" data-has-audio="true" playsinline></video>
+      <div id="lt08" class="lt"><div class="n">Закрытие ≠ конец</div><div class="r">медицинское наблюдение · радиационный контроль · поддержка людей</div></div>
+    </div>
+    <div id="h09" class="slot">
+      <video id="v09" class="vid clip" src="assets/video/host_09.mp4" data-start="323.4" data-duration="9.8" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+    <div id="h10" class="slot">
+      <video id="v10" class="vid clip" src="assets/video/host_10.mp4" data-start="366.2" data-duration="17.4" data-track-index="1" data-has-audio="true" playsinline></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // lower thirds: in 1 s after the cut, out 1.2 s before it ends
+    [["#lt01", 30, 9.55], ["#lt02", 62.55, 6.6], ["#lt06", 235.35, 12.9], ["#lt08", 317.25, 6.15]].forEach(([id, s, d]) => {
+      tl.fromTo(id, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, s + 1);
+      tl.to(id, { opacity: 0, duration: 0.3, ease: "power2.in" }, s + d - 1.2);
+    });
+    window.__timelines["presenters"] = tl;
+  </script>
+</template>

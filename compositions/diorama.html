@@ -1,0 +1,293 @@
+<!-- 01:32–01:44 «456 испытаний»: steppe diorama + geological cut. Replaces the old 456-dot grid (backup: _dl/backup_before_diorama).
+     Mounted in index.html at 92.3 s for 11.4 s; times below are local (0 = 92.3 s of the film).
+     To revert: delete the #diorama host line in index.html and restore tools/world.template.html from the backup. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-cyrillic-500.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #d-all { position: absolute; inset: 0; opacity: 0; background: #16171a; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .scr { mix-blend-mode: screen; }
+    #d-cut { position: absolute; left: 0; top: 640px; width: 1920px; height: 440px; overflow: hidden; clip-path: inset(0% 0% 100% 0%); }
+    #d-edge { position: absolute; left: 0; top: 638px; width: 1920px; height: 3px; background: linear-gradient(90deg, rgba(240,215,170,0.15), rgba(240,215,170,0.75) 40%, rgba(240,215,170,0.75) 70%, rgba(240,215,170,0.2)); opacity: 0; }
+    #d-read { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,10,10,0.82) 0%, rgba(9,10,10,0.55) 26%, rgba(9,10,10,0) 46%); }
+    #d-flash { position: absolute; inset: 0; background: #fff3dc; opacity: 0; mix-blend-mode: screen; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9); }
+    .big { font-family: "Oswald", sans-serif; font-weight: 700; line-height: 0.95; }
+    .k { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; line-height: 1.1; }
+    .ks { font-size: 28px; color: rgba(239,233,220,0.9); }
+    .note { font-size: 28px; color: rgba(239,233,220,0.78); }
+    .c116 { color: #d8b878; }
+    .c340 { color: #ec6a4a; }
+  </style>
+  <div id="root" data-composition-id="diorama" data-width="1920" data-height="1080">
+    <div id="d-all">
+      <!-- layers back to front; every canvas is painted once by the script below (seeded, deterministic) -->
+      <canvas id="d-sky" class="lay" width="1920" height="620"></canvas>
+      <canvas id="d-hills" class="lay" width="1920" height="620"></canvas>
+      <canvas id="d-ground" class="lay" width="1920" height="1080"></canvas>
+      <!-- air burst (upper left of the scene) -->
+      <div id="air-glow" class="lay scr" style="left:480px;top:-140px;width:1000px;height:800px;opacity:0;background:radial-gradient(circle at 50% 50%, rgba(255,214,160,0.5), rgba(255,170,110,0.16) 34%, rgba(0,0,0,0) 62%)"></div>
+      <div id="air-gl" class="lay scr" style="left:640px;top:560px;width:680px;height:90px;opacity:0;background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,190,130,0.45), rgba(0,0,0,0) 70%)"></div>
+      <svg id="air-alt" class="lay" width="1920" height="1080" style="opacity:0"><line x1="980" y1="372" x2="980" y2="606" stroke="rgba(239,233,220,0.55)" stroke-width="2" stroke-dasharray="7 9"/><line x1="962" y1="606" x2="998" y2="606" stroke="rgba(239,233,220,0.7)" stroke-width="2"/></svg>
+      <canvas id="air-shell" class="lay" width="680" height="620" style="left:640px;top:-40px"></canvas>
+      <canvas id="air-core" class="lay scr" width="320" height="320" style="left:820px;top:100px"></canvas>
+      <!-- surface burst (right) -->
+      <canvas id="gb-cloud" class="lay" width="600" height="620" style="left:1320px;top:0"></canvas>
+      <canvas id="gb-fire" class="lay scr" width="600" height="620" style="left:1320px;top:0"></canvas>
+      <canvas id="gb-dust" class="lay" width="600" height="620" style="left:1320px;top:0"></canvas>
+      <!-- geological cut: wipes open top-down -->
+      <div id="d-cut">
+        <canvas id="d-sec" class="lay" width="1920" height="440"></canvas>
+        <canvas id="ug-glow" class="lay scr" width="1920" height="440" style="opacity:0"></canvas>
+        <svg id="ug-shaft" class="lay" width="1920" height="440"><line x1="1150" y1="0" x2="1150" y2="140" stroke="#17120f" stroke-width="9"/><line x1="1150" y1="0" x2="1150" y2="140" stroke="rgba(220,200,165,0.35)" stroke-width="2"/></svg>
+        <svg id="ug-waves" class="lay" width="1920" height="440" viewBox="0 0 1920 440" fill="none" stroke="rgba(240,214,168,0.85)" stroke-width="2.5" stroke-dasharray="10 12">
+          <circle class="wv" cx="1150" cy="180" r="40" opacity="0"/><circle class="wv" cx="1150" cy="180" r="40" opacity="0"/><circle class="wv" cx="1150" cy="180" r="40" opacity="0"/>
+          <circle class="wv" cx="1150" cy="180" r="40" opacity="0"/><circle class="wv" cx="1150" cy="180" r="40" opacity="0"/><circle class="wv" cx="1150" cy="180" r="40" opacity="0"/>
+        </svg>
+      </div>
+      <div id="d-edge"></div>
+      <div id="d-read"></div>
+
+      <!-- typography -->
+      <div id="d-years" class="tx" style="left:122px;top:92px;font-family:Oswald,sans-serif;font-weight:500;font-size:44px;letter-spacing:0.05em">1949 – 1989</div>
+      <div id="d-456b" class="tx" style="left:116px;top:142px"><div id="d-456" class="big" style="font-size:230px">0</div><div style="font-size:56px;margin-top:-4px;font-family:Oswald,sans-serif;font-weight:500">ядерных испытаний</div></div>
+      <div id="d-sum" class="tx big" style="left:122px;top:452px;font-size:44px;font-weight:500;letter-spacing:0.03em"><span class="c116">116</span> + <span class="c340">340</span> = 456</div>
+
+      <div id="k-air" class="tx" style="left:830px;top:44px;width:300px;text-align:center"><div class="k">ВОЗДУШНЫЕ</div><div class="ks">взрыв в воздухе</div></div>
+      <div id="k-gnd" class="tx" style="left:1470px;top:30px;width:300px;text-align:center"><div class="k">НАЗЕМНЫЕ</div><div class="ks">взрыв у поверхности</div></div>
+      <div id="d-116" class="tx" style="left:1078px;top:376px"><div class="big c116" style="font-size:104px"><span id="n116">0</span></div><div style="font-size:30px">наземных и воздушных</div></div>
+
+      <div id="d-340" class="tx" style="left:120px;top:690px"><div class="big c340" style="font-size:116px"><span id="n340">0</span></div><div style="font-size:32px">подземных</div></div>
+      <div id="k-ug" class="tx" style="left:1236px;top:780px"><div class="k">ПОДЗЕМНЫЕ</div><div class="ks">взрыв под землёй</div></div>
+
+      <div id="d-src" class="tx note" style="left:120px;top:858px">Источники: МАГАТЭ, 1998; ООН, A/79/91 · число испытаний ≠ число зарядов</div>
+      <div id="d-rec" class="tx note" style="left:120px;top:898px">Художественная реконструкция · условная схема, не архивные кадры</div>
+      <div id="d-flash"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // ---------- seeded noise (deterministic) ----------
+      const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 982451653) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+      const vn = (x, y, s) => {
+        const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+        const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+      };
+      const fbm = (x, y, s, o = 4) => { let f = 0, a = 0.5, t = 0; for (let i = 0; i < o; i++) { f += a * vn(x, y, s + i * 17); t += a; x *= 2.03; y *= 2.03; a *= 0.5; } return f / t; };
+      const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+      const $ = (s) => document.querySelector(s);
+      // per-pixel painter: f(x, y) -> [r, g, b, a]; sc > 1 paints at lower resolution and lets drawImage smooth it
+      function paint(ctx, x0, y0, w, h, sc, f) {
+        const cw = Math.ceil(w / sc), ch = Math.ceil(h / sc), c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        const cx = c.getContext("2d"), im = cx.createImageData(cw, ch), d = im.data;
+        for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+          const o = f(x0 + i * sc, y0 + j * sc), k = (j * cw + i) * 4;
+          d[k] = o[0]; d[k + 1] = o[1]; d[k + 2] = o[2]; d[k + 3] = o[3] === undefined ? 255 : o[3];
+        }
+        cx.putImageData(im, 0, 0);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(c, x0, y0, w, h);
+      }
+      // soft volumetric puff: shadow body + a highlight pushed toward the light
+      function puff(ctx, x, y, r, base, ba, lite, la, lx, ly) {
+        let g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${base},${ba})`); g.addColorStop(0.6, `rgba(${base},${ba * 0.7})`); g.addColorStop(1, `rgba(${base},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        const hx = x + lx * r * 0.38, hy = y + ly * r * 0.38, hr = r * 0.62;
+        g = ctx.createRadialGradient(hx, hy, 0, hx, hy, hr);
+        g.addColorStop(0, `rgba(${lite},${la})`); g.addColorStop(1, `rgba(${lite},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, 7); ctx.fill();
+      }
+      // billow texture laid only over what is already painted
+      const tex = document.createElement("canvas"); tex.width = tex.height = 256;
+      paint(tex.getContext("2d"), 0, 0, 256, 256, 1, (x, y) => { const n = fbm(x / 22, y / 22, 91, 4); return [12, 10, 9, Math.max(0, (0.56 - n) * 330)]; });
+      const billow = (ctx, w, h) => { ctx.save(); ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = 0.55; for (let y = 0; y < h; y += 256) for (let x = 0; x < w; x += 256) ctx.drawImage(tex, x, y); ctx.restore(); };
+
+      const HZ = 505, P = window.HFP.PAL.test; // horizon line; colour script: nuclear tests (paint.js PAL)
+      // ---------- sky: overcast dusk over the steppe, low warm light from the left ----------
+      paint($("#d-sky").getContext("2d"), 0, 0, 1920, 620, 2, (x, y) => {
+        const t = y / 560;
+        let c = t < 0.6 ? mix(P.top, P.mid, ss(0, 0.6, t)) : mix(P.mid, P.hz, ss(0.6, 1, t));
+        const n = fbm(x / 720, y / 150, 1, 5), cl = ss(0.5, 0.8, n) * (0.3 + 0.7 * t);
+        c = mix(c, P.cloud, cl * 0.6);
+        c = mix(c, P.dark, ss(0.66, 0.9, fbm(x / 720 + 0.04, y / 150 + 0.09, 1, 5)) * 0.25);
+        const g = Math.exp(-(((x - 360) / 760) ** 2 + ((y - 540) / 210) ** 2));
+        return [c[0] + P.sun[0] * g, c[1] + P.sun[1] * g, c[2] + P.sun[2] * g];
+      });
+      // ---------- two hazy ridges (atmospheric perspective) ----------
+      const hc = $("#d-hills").getContext("2d");
+      [[HZ - 6, 26, 260, 21, P.r1], [HZ + 2, 12, 140, 22, P.r2]].forEach(([b, amp, sc, s, col]) => {
+        hc.beginPath(); hc.moveTo(0, 620);
+        for (let x = 0; x <= 1920; x += 4) hc.lineTo(x, b - amp * fbm(x / sc, 0.5, s, 4));
+        hc.lineTo(1920, 620); hc.closePath(); hc.fillStyle = col; hc.fill();
+      });
+      // ---------- ground plane in perspective + grass ----------
+      const gc = $("#d-ground").getContext("2d");
+      paint(gc, 0, HZ, 1920, 1080 - HZ, 2, (x, y) => {
+        const d = y - HZ + 4, u = ((x - 960) / d) * 0.9, v = 170 / d;
+        const k = ss(0, 380, d), p = fbm(u * 2.2, v * 2.2, 3, 3), fine = fbm(u * 22, v * 22, 4, 2);
+        let c = mix(P.far, P.near, k);
+        c = mix(c, P.patch, ss(0.5, 0.72, p) * 0.5);
+        const m = 0.8 + 0.4 * fine;
+        c = [c[0] * m, c[1] * m, c[2] * m];
+        c = mix(c, P.haze, Math.exp(-d / 32));
+        return c;
+      });
+      { const r = rng(7);
+        for (let i = 0; i < 7000; i++) {
+          const y = HZ + 16 + Math.pow(r(), 0.6) * (1080 - HZ - 16), d = y - HZ, x = r() * 1920, len = d * 0.045 * (0.6 + r()), lean = (r() - 0.5) * len * 0.7;
+          gc.strokeStyle = r() < 0.55 ? `rgba(${P.bd},${0.25 + 0.25 * r()})` : `rgba(${P.bl},${0.2 + 0.25 * r()})`;
+          gc.lineWidth = Math.max(0.6, d / 320); gc.beginPath(); gc.moveTo(x, y); gc.lineTo(x + lean, y - len); gc.stroke();
+        }
+        const vg = gc.createLinearGradient(0, 700, 0, 1080); vg.addColorStop(0, "rgba(10,10,10,0)"); vg.addColorStop(1, "rgba(10,10,10,0.55)");
+        gc.fillStyle = vg; gc.fillRect(0, 700, 1920, 380);
+        window.HFP.blades(gc, 1920, 1080, HZ, { seed: 71, n: 7000, top: HZ + 10, cols: [P.bd, "70,74,50", P.bl], light: 0.4 }); // painted blades over the strokes
+      }
+
+      // painted 2D billow lobe: crisp edge, lit side -> cool shadow side, thin outline (the illustration look)
+      const lobe = (c, x, y, r, dark, mid, lite, lx, ly, a = 1) => {
+        const g = c.createLinearGradient(x + lx * r, y + ly * r, x - lx * r, y - ly * r);
+        g.addColorStop(0, `rgba(${lite},${a})`); g.addColorStop(0.42, `rgba(${mid},${a})`); g.addColorStop(1, `rgba(${dark},${a})`);
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      };
+      // soften a painted layer a little (keeps the forms, loses the "beads")
+      const soften = (c, px) => { const t = document.createElement("canvas"); t.width = c.canvas.width; t.height = c.canvas.height; t.getContext("2d").drawImage(c.canvas, 0, 0); c.clearRect(0, 0, t.width, t.height); c.filter = `blur(${px}px)`; c.drawImage(t, 0, 0); c.filter = "none"; };
+      // ---------- air burst: fireball inside a toroidal shell of condensation, lit from within ----------
+      { const ctx = $("#air-shell").getContext("2d"), r = rng(11), cx = 340, cy = 300, bl = [];
+        for (let i = 0; i < 520; i++) {
+          const a = r() * Math.PI * 2, rr = 70 + r() * 60, x = cx + Math.cos(a) * rr * 1.3, y = cy + Math.sin(a) * rr * 0.82, len = Math.hypot(cx - x, cy - y) || 1;
+          bl.push([x, y, 9 + r() * 15, (cx - x) / len, (cy - y) / len]);
+        }
+        bl.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad, lx, ly]) => lobe(ctx, x, y, rad, "110,100,104", "172,146,124", "240,206,162", lx, ly, 0.9));
+        soften(ctx, 2.2);
+        for (let i = 0; i < 40; i++) { const a = r() * 7, rr = 40 + r() * 40; puff(ctx, cx + Math.cos(a) * rr * 1.2, cy + Math.sin(a) * rr * 0.75, 18 + r() * 16, "236,150,84", 0.32, "255,225,180", 0.3, 0, 0); }
+        billow(ctx, 680, 620);
+        const cc = $("#air-core").getContext("2d"), g = cc.createRadialGradient(160, 160, 0, 160, 160, 150);
+        g.addColorStop(0, "rgba(255,250,236,1)"); g.addColorStop(0.24, "rgba(255,228,176,1)"); g.addColorStop(0.5, "rgba(238,142,74,0.75)"); g.addColorStop(1, "rgba(150,60,30,0)");
+        cc.fillStyle = g; cc.fillRect(0, 0, 320, 320);
+      }
+      // ---------- surface burst: painted mushroom — stem with rings, cauliflower cap lit by the fire inside, rolling skirt; base surge ----------
+      { const cl = $("#gb-cloud").getContext("2d"), r = rng(23), cx = 300, cy = 250, G = 600;
+        const D = "96,84,86", M = "154,128,108", L = "226,190,146";
+        // stem: narrows upward, twists a little; lit from the low sun on the left
+        const stem = [];
+        for (let i = 0; i < 300; i++) { const t = r(), y = 300 + t * (G - 300), w = 30 + 80 * t * t; stem.push([cx + Math.sin(t * 5) * 6 + (r() - 0.5) * w, y, 8 + r() * 11 + t * 8]); }
+        stem.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad]) => lobe(cl, x, y, rad, D, M, "214,184,150", -0.8, -0.5, 0.95));
+        // condensation rings around the stem
+        [[350, 60, 12], [410, 84, 14]].forEach(([y, rx, ry]) => { for (let k = 0; k < 26; k++) { const th = (k / 26) * Math.PI * 2; lobe(cl, cx + Math.cos(th) * rx, y + Math.sin(th) * ry, 6 + r() * 5, "130,122,126", "190,180,170", "232,222,206", -0.6, -0.7, 0.7); } });
+        // cap: dome of lobes, the underside glowing from the fireball, the top lit warm
+        const cap = [];
+        for (let i = 0; i < 700; i++) { const th = r() * Math.PI * 2, q = Math.sqrt(r()); cap.push([cx + Math.cos(th) * q * 170, cy + Math.sin(th) * q * 62 - (1 - q * q) * 40, 11 + r() * 16]); }
+        cap.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad]) => { const under = y > cy + 10; lobe(cl, x, y, rad, under ? "104,64,52" : D, under ? "190,116,74" : M, under ? "244,176,116" : L, under ? 0 : -0.55, under ? 1 : -0.75, 0.97); });
+        // the toroidal roll at the rim of the cap
+        for (let i = 0; i < 140; i++) { const th = r() * Math.PI; lobe(cl, cx + Math.cos(th) * 168, cy + 34 + Math.sin(th) * 22, 10 + r() * 10, "86,64,62", "164,110,82", "236,178,128", -0.3, 0.6, 0.95); }
+        soften(cl, 2);
+        billow(cl, 600, 620);
+        const fc = $("#gb-fire").getContext("2d");
+        fc.save(); fc.translate(cx, cy + 30); fc.scale(1, 0.42);
+        let g = fc.createRadialGradient(0, 0, 0, 0, 0, 150); g.addColorStop(0, "rgba(255,196,120,0.85)"); g.addColorStop(0.45, "rgba(230,110,52,0.45)"); g.addColorStop(1, "rgba(120,40,20,0)");
+        fc.fillStyle = g; fc.beginPath(); fc.arc(0, 0, 150, 0, 7); fc.fill(); fc.restore();
+        g = fc.createRadialGradient(cx, G - 10, 0, cx, G - 10, 120); g.addColorStop(0, "rgba(240,150,80,0.5)"); g.addColorStop(1, "rgba(240,150,80,0)");
+        fc.fillStyle = g; fc.fillRect(cx - 130, G - 130, 260, 140);
+        // base surge: low rolling dust ring on the ground
+        const dc = $("#gb-dust").getContext("2d"), dl = [];
+        for (let i = 0; i < 420; i++) { const s = r() < 0.5 ? -1 : 1, q = Math.sqrt(r()); dl.push([cx + s * q * 265, G - 4 - (1 - q) * r() * 50 - r() * 12, 7 + (1 - q) * 15 + r() * 9]); }
+        dl.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad]) => lobe(dc, x, y, rad, "112,94,72", "168,146,110", "220,196,152", -0.7, -0.6, 0.85));
+        soften(dc, 2);
+        billow(dc, 600, 620);
+      }
+
+      // ---------- geological cut ----------
+      { const sc = $("#d-sec").getContext("2d"), H = 440;
+        const B = [[40, 9, 260, 31], [128, 26, 340, 32], [218, 30, 300, 33], [330, 26, 280, 34]].map(([b, a, s, k]) => Float32Array.from({ length: 1920 }, (_, x) => b + a * (fbm(x / s, 2.5, k, 4) - 0.5) * 2));
+        const COL = [[54, 42, 31], [140, 110, 74], [120, 76, 54], [98, 86, 72], [74, 73, 77]];
+        paint(sc, 0, 0, 1920, H, 1, (x, y) => {
+          let l = 0; while (l < 4 && y > B[l][x]) l++;
+          const bed = fbm(x / 190, y / 5.5, 40 + l, 3), grain = vn(x / 3.1, y / 3.1, 50 + l), mot = fbm(x / 40, y / 30, 60 + l, 2);
+          const m = (0.74 + 0.34 * bed + 0.16 * (grain - 0.5) + 0.12 * (mot - 0.5)) * (1 - (y / H) * 0.38);
+          let edge = 1; for (const b of B) if (Math.abs(y - b[x]) < 2.2) edge = 0.62;
+          const c = COL[l]; return [c[0] * m * edge, c[1] * m * edge, c[2] * m * edge];
+        });
+        const r = rng(31);
+        // roots hanging from the topsoil
+        for (let i = 0; i < 520; i++) { let x = r() * 1920, y = 0; sc.strokeStyle = `rgba(24,17,12,${0.25 + 0.3 * r()})`; sc.lineWidth = 0.8; sc.beginPath(); sc.moveTo(x, y); const n = 3 + r() * 6; for (let k = 0; k < n; k++) { x += (r() - 0.5) * 6; y += 3 + r() * 5; sc.lineTo(x, y); } sc.stroke(); }
+        // stones: mostly in the gravel band, pebbles elsewhere
+        for (let i = 0; i < 300; i++) {
+          const x = r() * 1920 | 0, gravel = r() < 0.72, lo = gravel ? B[2][x] + 8 : B[0][x] + 6, hi = gravel ? B[3][x] - 8 : B[2][x] - 6;
+          const y = lo + r() * (hi - lo), rx = gravel ? 5 + r() * 11 : 2 + r() * 4, ry = rx * (0.55 + r() * 0.35), rot = r() * Math.PI;
+          sc.save(); sc.translate(x, y); sc.rotate(rot);
+          sc.fillStyle = "rgba(20,16,13,0.45)"; sc.beginPath(); sc.ellipse(1.5, 2, rx, ry, 0, 0, 7); sc.fill();
+          const g = sc.createRadialGradient(-rx * 0.35, -ry * 0.4, 0, 0, 0, rx);
+          const t = r(); g.addColorStop(0, `rgb(${178 + t * 30},${166 + t * 24},${148 + t * 18})`); g.addColorStop(0.6, `rgb(${104 + t * 30},${94 + t * 24},${82 + t * 18})`); g.addColorStop(1, "rgb(44,39,34)");
+          sc.fillStyle = g; sc.beginPath(); sc.ellipse(0, 0, rx, ry, 0, 0, 7); sc.fill(); sc.restore();
+        }
+        // cracks in the bedrock
+        for (let i = 0; i < 20; i++) { let x = r() * 1920; let y = B[3][x | 0] + 10 + r() * (H - B[3][x | 0] - 10), a = r() * Math.PI; sc.strokeStyle = "rgba(18,18,20,0.6)"; sc.lineWidth = 1.4; sc.beginPath(); sc.moveTo(x, y); for (let k = 0; k < 18; k++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * 9; y += Math.sin(a) * 6; sc.lineTo(x, y); } sc.stroke(); }
+        const sh = sc.createLinearGradient(0, 0, 0, 10); sh.addColorStop(0, "rgba(0,0,0,0.55)"); sh.addColorStop(1, "rgba(0,0,0,0)"); sc.fillStyle = sh; sc.fillRect(0, 0, 1920, 10);
+        // muted glow of the underground explosion and the heated rock around it
+        const ug = $("#ug-glow").getContext("2d"), cx = 1150, cy = 180;
+        let g = ug.createRadialGradient(cx, cy, 0, cx, cy, 250); g.addColorStop(0, "rgba(220,96,52,0.45)"); g.addColorStop(0.45, "rgba(160,62,36,0.2)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ug.fillStyle = g; ug.fillRect(0, 0, 1920, 440);
+        ug.beginPath(); for (let k = 0; k <= 64; k++) { const a = (k / 64) * Math.PI * 2, rr = 44 * (0.82 + 0.4 * fbm(Math.cos(a) * 1.6 + 5, Math.sin(a) * 1.6 + 5, 71, 3)); ug.lineTo(cx + Math.cos(a) * rr * 1.15, cy + Math.sin(a) * rr); }
+        g = ug.createRadialGradient(cx, cy, 0, cx, cy, 56); g.addColorStop(0, "rgba(255,214,150,1)"); g.addColorStop(0.5, "rgba(232,112,58,0.95)"); g.addColorStop(1, "rgba(110,36,20,0.9)");
+        ug.fillStyle = g; ug.fill();
+      }
+
+      // ---------- timeline (local seconds; film = 92.3 + t) ----------
+      const tl = gsap.timeline({ paused: true });
+      const count = (el, to, at, dur) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "power3.out", onUpdate: () => (el.textContent = Math.round(o.v)) }, at); };
+      const inTx = (sel, at, dy = 14) => tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      const flash = (at, a) => tl.fromTo("#d-flash", { opacity: 0 }, { opacity: a, duration: 0.08, ease: "none", immediateRender: false }, at).to("#d-flash", { opacity: 0, duration: 0.55, ease: "power2.out" }, at + 0.08);
+
+      // 1. steppe; slow parallax push for the whole shot
+      tl.fromTo("#d-all", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+      tl.fromTo("#d-sky", { scale: 1.06, transformOrigin: "30% 90%" }, { scale: 1, duration: 11.4, ease: "none" }, 0);
+      tl.fromTo("#d-hills", { x: 14, scale: 1.04, transformOrigin: "50% 82%" }, { x: -10, scale: 1, duration: 11.4, ease: "none" }, 0);
+      tl.fromTo("#d-ground", { scale: 1.03, transformOrigin: "50% 47%" }, { scale: 1, duration: 11.4, ease: "none" }, 0);
+      // «456 ядерных испытаний» (subtitle 92.0–96.1)
+      inTx("#d-years", 0.25); inTx("#d-456b", 2.4); count($("#d-456"), 456, 2.6, 1.3); // locks on the spoken «456» (96.16)
+      inTx("#d-rec", 0.8, 0);
+      // 2. air burst, then the surface burst
+      flash(4.4, 0.35);
+      tl.fromTo("#air-core", { opacity: 0, scale: 0.25, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 4.4);
+      tl.to("#air-core", { opacity: 0.7, scale: 0.85, duration: 7, ease: "sine.out" }, 4.9);
+      tl.fromTo("#air-glow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.4).to("#air-glow", { opacity: 0.45, duration: 4, ease: "sine.out" }, 4.7);
+      tl.fromTo("#air-gl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.45).to("#air-gl", { opacity: 0.4, duration: 4 }, 4.85);
+      tl.fromTo("#air-shell", { opacity: 0, scale: 0.45, transformOrigin: "50% 48%" }, { opacity: 1, scale: 1, duration: 1.8, ease: "expo.out" }, 4.5);
+      tl.to(["#air-shell", "#air-core", "#air-glow"], { y: -14, duration: 5.4, ease: "none" }, 6);
+      tl.fromTo("#air-alt", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 5.2);
+      inTx("#k-air", 5.1);
+      flash(5.2, 0.28);
+      tl.fromTo("#gb-fire", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.2).to("#gb-fire", { opacity: 0.6, duration: 5, ease: "sine.out" }, 5.9);
+      tl.fromTo("#gb-cloud", { clipPath: "inset(92% 0% 0% 0%)", y: 30, opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, opacity: 1, duration: 2.0, ease: "power2.out" }, 5.25); // hidden until the burst
+      tl.to("#gb-cloud", { y: -8, scale: 1.03, transformOrigin: "50% 97%", duration: 4.1, ease: "none" }, 7.3);
+      tl.fromTo("#gb-dust", { opacity: 0, scaleX: 0.3, transformOrigin: "50% 97%" }, { opacity: 1, scaleX: 1, duration: 2.4, ease: "power3.out" }, 5.3);
+      inTx("#k-gnd", 6.0);
+      // 3. «116 наземных и воздушных» (subtitle from 96.2)
+      inTx("#d-116", 5.0); count($("#n116"), 116, 5.0, 0.8); // «116» @5.86
+      // 4–5. the cut opens, underground burst and seismic waves
+      tl.to("#d-cut", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "power2.inOut" }, 6.3);
+      tl.fromTo("#d-edge", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.3);
+      tl.fromTo("#ug-shaft", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.7);
+      tl.fromTo("#ug-glow", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.95).to("#ug-glow", { opacity: 0.7, duration: 4, ease: "sine.inOut" }, 7.3);
+      document.querySelectorAll("#ug-waves .wv").forEach((c, i) => tl.fromTo(c, { attr: { r: 50 }, opacity: 0.9 }, { attr: { r: 560 }, opacity: 0, duration: 2.6, ease: "power1.out", immediateRender: false }, 7.05 + i * 0.55));
+      // 6. «340 подземных»
+      inTx("#d-340", 7.0); count($("#n340"), 340, 7.0, 0.8); // «340» @7.79
+      inTx("#k-ug", 7.2);
+      // 7. both parts add up to 456 (subtitle «число испытаний ≠ числу зарядов» from 99.3)
+      inTx("#d-sum", 9.0); inTx("#d-src", 8.2, 0); // «Число испытаний…» @9.14
+      tl.to("#d-all", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.05);
+      window.__timelines["diorama"] = tl;
+    })();
+  </script>
+</template>

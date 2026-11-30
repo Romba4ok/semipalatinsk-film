@@ -1,0 +1,14 @@
+<!-- Film grain over the whole film (one layer for every scene, so the texture never jumps between scenes).
+     Mounted in index.html above the pictures and below the subtitles. To drop it: delete the #grain host line in index.html. -->
+<template>
+  <div id="root" data-composition-id="grain" data-width="1920" data-height="1080" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <canvas id="g-grain"></canvas>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      window.HFP.grain("#g-grain", tl, 1000, 0.035); // longer than the film, so a retime never outruns it
+      window.__timelines["grain"] = tl;
+    })();
+  </script>
+</template>

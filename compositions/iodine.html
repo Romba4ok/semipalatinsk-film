@@ -1,0 +1,381 @@
+<!-- 01:51–01:59 «Путь радиоактивного йода»: one steppe shot, painted like compositions/diorama.html (same sky, ground, light, type).
+     Mounted in index.html at 111.2 s for 7.8 s; times below are local (0 = 111.2 s of the film).
+     To revert: delete the #iodine host line in index.html and restore tools/world.template.html from _dl/backup_before_iodine. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-cyrillic-500.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #i-all { position: absolute; inset: 0; opacity: 0; background: #16171a; }
+    .grp { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    #i-focus { position: absolute; inset: 0; }
+    #i-read { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,10,10,0.5) 0%, rgba(9,10,10,0.2) 24%, rgba(9,10,10,0) 40%), linear-gradient(180deg, rgba(9,10,10,0.42) 0%, rgba(9,10,10,0) 20%); }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9); }
+    .k { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; line-height: 1.1; }
+    .k .n { color: #ec6a4a; margin-right: 10px; }
+    .ks { font-size: 28px; color: rgba(239,233,220,0.9); }
+    .note { font-size: 28px; color: rgba(239,233,220,0.8); }
+    .acc { color: #ec6c4c; }
+  </style>
+  <div id="root" data-composition-id="iodine" data-width="1920" data-height="1080">
+    <div id="i-all">
+      <!-- back: sky, distant ridges with a village, the drifting fallout cloud -->
+      <div id="i-cam" class="grp" style="transform-origin:0 0"><!-- the camera: follows the focus keyframes FK, set per frame in draw(t) -->
+      <div id="g-back" class="grp">
+        <canvas id="i-sky" class="lay" width="1920" height="640"></canvas>
+        <canvas id="i-hills" class="lay" width="1920" height="640"></canvas>
+        <canvas id="i-win" class="lay" width="1920" height="640" style="opacity:0"></canvas>
+        <canvas id="i-curtain" class="lay" width="1920" height="640" style="opacity:0"></canvas>
+        <canvas id="i-plume" class="lay" width="1920" height="640" style="opacity:0"></canvas>
+        <canvas id="i-haze" class="lay" width="1920" height="640" style="opacity:0"></canvas>
+        <div id="k1" class="tx" style="left:1180px;top:118px"><div class="k"><span class="n">1</span>ВЫПАДЕНИЯ</div><div class="ks">облако уносит ветер</div></div>
+      </div>
+      <!-- mid: pasture, settled fallout, the cow -->
+      <div id="g-mid" class="grp">
+        <canvas id="i-ground" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="i-dep" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="i-sway" class="lay" width="1960" height="300" style="left:-20px;top:780px"></canvas><!-- near meadow blades that lean with the wind -->
+        <div id="i-cowg" class="lay" style="left:840px;top:404px;width:640px;height:420px"><canvas id="i-cow" class="lay" width="640" height="420"></canvas><canvas id="i-cowtail" class="lay" width="640" height="420"></canvas><canvas id="i-cowhead" class="lay" width="640" height="420"></canvas></div>
+        <canvas id="i-pt" class="lay" width="1920" height="1080"></canvas>
+        <div id="k2" class="tx" style="left:660px;top:738px"><div class="k"><span class="n">2</span>ПАСТБИЩЕ</div><div class="ks">частицы оседают на траве</div></div>
+        <div id="k3" class="tx" style="left:960px;top:452px"><div class="k"><span class="n">3</span>КОРОВА</div><div class="ks">ест загрязнённую траву</div></div>
+      </div>
+      <!-- front: the milk can and out-of-focus grass -->
+      <div id="g-front" class="grp">
+        <canvas id="i-can" class="lay" width="340" height="440" style="left:1490px;top:462px"></canvas>
+        <canvas id="i-milk" class="lay" width="340" height="440" style="left:1490px;top:462px"></canvas>
+        <canvas id="i-fg" class="lay" width="2200" height="200" style="left:-100px;top:890px"></canvas>
+        <div id="k4" class="tx" style="left:1490px;top:440px;width:340px;text-align:center"><div class="k"><span class="n">4</span>МОЛОКО</div><div class="ks">йод попадает в молоко</div></div>
+      </div>
+      </div>
+      <div id="i-focus"></div>
+      <div id="i-read"></div>
+      <div id="i-title" class="tx" style="left:120px;top:92px;padding-left:26px;border-left:6px solid #d9482b"><div style="font-family:Oswald,sans-serif;font-weight:700;font-size:64px;line-height:1.05">Путь радиоактивного йода</div><div style="font-size:30px;margin-top:6px;color:rgba(239,233,220,0.88)">условная схема одного из путей внутреннего облучения</div></div>
+      <div id="k5" class="tx" style="left:120px;top:596px"><div class="k"><span class="n">5</span>ЧЕЛОВЕК</div><div class="ks">йод накапливается в щитовидной железе</div><div class="ks acc">особенно опасно для детей</div></div>
+      <div id="i-rec" class="tx note" style="left:152px;top:214px">Художественная реконструкция · не архивные кадры и не конкретный выброс</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // ---------- seeded noise (same helpers as diorama.html) ----------
+      const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 982451653) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+      const vn = (x, y, s) => {
+        const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+        const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+      };
+      const fbm = (x, y, s, o = 4) => { let f = 0, a = 0.5, t = 0; for (let i = 0; i < o; i++) { f += a * vn(x, y, s + i * 17); t += a; x *= 2.03; y *= 2.03; a *= 0.5; } return f / t; };
+      const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+      const $ = (s) => document.querySelector(s);
+      function paint(ctx, x0, y0, w, h, sc, f) {
+        const cw = Math.ceil(w / sc), ch = Math.ceil(h / sc), c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        const cx = c.getContext("2d"), im = cx.createImageData(cw, ch), d = im.data;
+        for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+          const o = f(x0 + i * sc, y0 + j * sc), k = (j * cw + i) * 4;
+          d[k] = o[0]; d[k + 1] = o[1]; d[k + 2] = o[2]; d[k + 3] = o[3] === undefined ? 255 : o[3];
+        }
+        cx.putImageData(im, 0, 0);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(c, x0, y0, w, h);
+      }
+      function puff(ctx, x, y, r, base, ba, lite, la, lx, ly) {
+        let g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${base},${ba})`); g.addColorStop(0.6, `rgba(${base},${ba * 0.7})`); g.addColorStop(1, `rgba(${base},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        const hx = x + lx * r * 0.38, hy = y + ly * r * 0.38, hr = r * 0.62;
+        g = ctx.createRadialGradient(hx, hy, 0, hx, hy, hr);
+        g.addColorStop(0, `rgba(${lite},${la})`); g.addColorStop(1, `rgba(${lite},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, 7); ctx.fill();
+      }
+      const tex = document.createElement("canvas"); tex.width = tex.height = 256;
+      paint(tex.getContext("2d"), 0, 0, 256, 256, 1, (x, y) => { const n = fbm(x / 22, y / 22, 91, 4); return [12, 10, 9, Math.max(0, (0.56 - n) * 330)]; });
+      const overTex = (ctx, w, h, a) => { ctx.save(); ctx.globalCompositeOperation = "source-atop"; ctx.globalAlpha = a; for (let y = 0; y < h; y += 256) for (let x = 0; x < w; x += 256) ctx.drawImage(tex, x, y); ctx.restore(); };
+
+      const HZ = 560, PL = window.HFP.PAL.meadow; // horizon line; colour script: natural pasture (paint.js PAL)
+      // ---------- sky: the diorama's dusk, a little heavier ----------
+      paint($("#i-sky").getContext("2d"), 0, 0, 1920, 640, 2, (x, y) => {
+        const t = y / 600;
+        let c = t < 0.6 ? mix(PL.top, PL.mid, ss(0, 0.6, t)) : mix(PL.mid, PL.hz, ss(0.6, 1, t));
+        const n = fbm(x / 720, y / 150, 5, 5), cl = ss(0.5, 0.8, n) * (0.3 + 0.7 * t);
+        c = mix(c, PL.cloud, cl * 0.6);
+        c = mix(c, PL.dark, ss(0.66, 0.9, fbm(x / 720 + 0.04, y / 150 + 0.09, 5, 5)) * 0.28);
+        const g = Math.exp(-(((x - 300) / 760) ** 2 + ((y - 590) / 210) ** 2));
+        return [c[0] + PL.sun[0] * g, c[1] + PL.sun[1] * g, c[2] + PL.sun[2] * g];
+      });
+      window.HFP.cumulus("#i-sky", [[1560, 210, 460], [1180, 120, 300], [420, 150, 340], [140, 260, 220]], { seed: 31, shade: "96,92,128", lit: "255,196,140", lx: -0.7, ly: -0.6 });
+      // ---------- hazy ridges, a few houses on the left (lights come on at step 5) ----------
+      { const hc = $("#i-hills").getContext("2d");
+        [[HZ - 8, 24, 260, 41, PL.r1], [HZ + 2, 11, 140, 42, PL.r2]].forEach(([b, amp, sc, s, col]) => {
+          hc.beginPath(); hc.moveTo(0, 640);
+          for (let x = 0; x <= 1920; x += 4) hc.lineTo(x, b - amp * fbm(x / sc, 0.5, s, 4));
+          hc.lineTo(1920, 640); hc.closePath(); hc.fillStyle = col; hc.fill();
+        });
+        const r = rng(5), wc = $("#i-win").getContext("2d"), houses = [[170, 34, 15], [214, 46, 18], [268, 30, 14], [318, 52, 19], [384, 36, 15], [430, 26, 12]];
+        houses.forEach(([x, w, h]) => {
+          const y = HZ + 3;
+          hc.fillStyle = "rgba(38,34,30,0.95)"; hc.beginPath(); hc.moveTo(x, y); hc.lineTo(x, y - h); hc.lineTo(x + w / 2, y - h - h * 0.55); hc.lineTo(x + w, y - h); hc.lineTo(x + w, y); hc.closePath(); hc.fill();
+          if (r() < 0.8) { const wx = x + w * (0.25 + r() * 0.4), wy = y - h * 0.62;
+            const g = wc.createRadialGradient(wx + 2, wy + 2, 0, wx + 2, wy + 2, 16); g.addColorStop(0, "rgba(255,196,120,0.45)"); g.addColorStop(1, "rgba(255,196,120,0)");
+            wc.fillStyle = g; wc.fillRect(wx - 16, wy - 16, 36, 36); wc.fillStyle = "rgba(255,214,150,0.95)"; wc.fillRect(wx, wy, 4, 4); }
+        });
+        window.HFP.treeLine(hc, [[0, 150, 46], [470, 600, 30], [1360, 1560, 40], [1700, 1920, 54]], HZ + 3, { seed: 33, dark: "30,58,40", lit: "236,170,96", haze: 0.25 });
+        // telegraph poles running to the village
+        hc.strokeStyle = "rgba(34,31,28,0.9)"; hc.lineWidth = 1.5;
+        for (let i = 0; i < 7; i++) { const x = 470 + i * 52, h = 22 - i * 1.5; hc.beginPath(); hc.moveTo(x, HZ + 2); hc.lineTo(x, HZ + 2 - h); hc.moveTo(x - 4, HZ + 4 - h); hc.lineTo(x + 4, HZ + 4 - h); hc.stroke(); }
+      }
+      // ---------- fallout cloud: an aged, sheared column streaming east with the wind ----------
+      { const ctx = $("#i-plume").getContext("2d"), r = rng(13), bl = [];
+        for (let i = 0; i < 240; i++) { const t = r(), x = 560 + t * 130 + (r() - 0.5) * (90 + t * 120), y = HZ - 10 - t * 330; bl.push([x, y, 30 + t * 34 + r() * 18, 0.42]); }
+        for (let i = 0; i < 520; i++) {
+          const t = Math.pow(r(), 0.8), x = 640 + t * 1200, y = 230 + t * 70 + (r() - 0.5) * (50 + 70 * t) - (1 - t) * 30;
+          bl.push([x, y, 22 + (1 - t) * 34 + r() * 18, 0.52 * (1 - 0.75 * t)]);
+        }
+        const pl = document.createElement("canvas"); pl.width = 1920; pl.height = 640; const plc = pl.getContext("2d");
+        bl.sort((p, q) => p[1] - q[1]).forEach(([x, y, rad, a]) => puff(plc, x, y, rad, "64,66,74", a, "240,204,156", a * 0.85, -0.7, -0.6));
+        overTex(plc, 1920, 640, 0.4);
+        ctx.filter = "blur(1.2px) contrast(1.2)"; ctx.drawImage(pl, 0, 0); ctx.filter = "none";
+        // fall streaks under the stream (the fallout reaching the ground)
+        const cc = $("#i-curtain").getContext("2d");
+        for (let i = 0; i < 90; i++) {
+          const x = 700 + r() * 1050, y0 = 270 + (x - 700) * 0.06, w = 10 + r() * 26, g = cc.createLinearGradient(0, y0, 0, HZ + 10);
+          g.addColorStop(0, "rgba(120,98,82,0)"); g.addColorStop(0.25, `rgba(120,98,82,${0.05 + r() * 0.06})`); g.addColorStop(1, "rgba(120,98,82,0)");
+          cc.fillStyle = g; cc.save(); cc.translate(x, 0); cc.transform(1, 0, 0.18, 1, 0, 0); cc.fillRect(-w / 2, y0, w, HZ + 10 - y0); cc.restore();
+        }
+        // long wind-torn haze, drifts faster than the cloud
+        paint($("#i-haze").getContext("2d"), 0, 150, 1920, 300, 2, (x, y) => {
+          const n = fbm(x / 520, y / 22, 77, 4), band = Math.exp(-(((y - 290 - (x - 700) * 0.05) / 90) ** 2));
+          return [150, 132, 112, Math.max(0, (n - 0.45) * 260 * band) * ss(400, 900, x)];
+        });
+      }
+      // ---------- pasture in perspective (same grass as the diorama) ----------
+      { const gc = $("#i-ground").getContext("2d");
+        paint(gc, 0, HZ, 1920, 1080 - HZ, 2, (x, y) => {
+          const d = y - HZ + 4, u = ((x - 960) / d) * 0.9, v = 170 / d;
+          const k = ss(0, 380, d), p = fbm(u * 2.2, v * 2.2, 3, 3), fine = fbm(u * 22, v * 22, 4, 2);
+          let c = mix(PL.far, PL.near, k);
+          c = mix(c, PL.patch, ss(0.5, 0.72, p) * 0.5);
+          const m = 0.8 + 0.4 * fine;
+          c = [c[0] * m, c[1] * m, c[2] * m];
+          return mix(c, PL.haze, Math.exp(-d / 32));
+        });
+        const r = rng(9);
+        for (let i = 0; i < 11000; i++) {
+          const y = HZ + 14 + Math.pow(r(), 0.6) * (1080 - HZ - 14), d = y - HZ, x = r() * 1920, len = d * 0.05 * (0.6 + r()), lean = (r() - 0.35) * len * 0.7;
+          gc.strokeStyle = r() < 0.55 ? `rgba(${PL.bd},${0.25 + 0.25 * r()})` : `rgba(${PL.bl},${0.2 + 0.25 * r()})`;
+          gc.lineWidth = Math.max(0.6, d / 320); gc.beginPath(); gc.moveTo(x, y); gc.lineTo(x + lean, y - len); gc.stroke();
+        }
+        window.HFP.blades(gc, 1920, 1080, HZ, { seed: 41, n: 9000, top: HZ + 8 });
+        window.HFP.flowers(gc, 1920, 1080, HZ, { seed: 43, n: 90, top: HZ + 160 });
+        window.HFP.blades("#i-sway", 1960, 300, HZ - 780, { seed: 45, n: 2600, top: 20 }); // same perspective as the ground (canvas starts at y 780)
+        const vg = gc.createLinearGradient(0, 760, 0, 1080); vg.addColorStop(0, "rgba(10,10,10,0)"); vg.addColorStop(1, `rgba(10,10,10,${PL.vig})`);
+        gc.fillStyle = vg; gc.fillRect(0, 760, 1920, 320);
+        // settled fallout: a faint rust mottling under the cloud's track (revealed left to right)
+        paint($("#i-dep").getContext("2d"), 0, HZ, 1920, 1080 - HZ, 2, (x, y) => {
+          const d = y - HZ + 4, u = ((x - 960) / d) * 0.9, v = 170 / d, n = fbm(u * 3, v * 3, 61, 4), sp = vn(u * 40, v * 40, 62);
+          const a = ss(0.42, 0.7, n) * 0.22 + (sp > 0.93 ? 0.35 : 0);
+          return [176, 84, 48, a * 255 * ss(0, 60, d) * ss(300, 700, x) * (1 - ss(1650, 1920, x))];
+        });
+      }
+      // ---------- cow: red-brown Kazakh whitehead, painted 2D (outline, coat strokes, rim light); head and tail on their own layers ----------
+      { const r = rng(17), OUT = "rgba(52,24,12,0.85)";
+        const P = (d) => new Path2D(d);
+        const body = P("M188 142 C204 116 236 102 270 108 C302 114 334 124 370 122 C412 120 448 108 480 116 C504 124 514 150 512 184 C510 216 500 244 486 264 C474 280 458 288 440 290 C414 300 376 304 334 302 C294 302 258 298 230 290 C208 284 190 270 180 250 C168 226 170 172 188 142 Z");
+        const neck = P("M214 122 C188 124 162 142 148 166 C136 186 132 206 134 224 L182 262 C188 236 196 214 214 196 Z"), neckTop = P("M214 122 C188 124 162 142 148 166 C140 180 136 192 134 204");
+        const brisket = P("M140 216 C146 246 160 270 186 282 C200 286 210 282 214 274 C196 262 184 246 176 228 Z");
+        const legFN = P("M190 252 C188 288 198 312 203 332 C206 348 204 368 206 392 L228 392 C228 370 228 350 231 334 C236 312 242 290 240 258 Z");
+        const legFF = P("M228 262 C230 292 238 314 240 332 C241 348 240 368 242 390 L260 390 C260 370 260 352 262 336 C266 314 272 294 270 266 Z");
+        const legHN = P("M420 250 C446 262 466 280 466 302 C466 320 456 334 450 346 C446 360 446 376 448 392 L468 392 C467 376 468 360 474 346 C488 322 494 290 486 254 Z");
+        const legHF = P("M396 268 C412 290 418 316 412 336 C408 350 408 370 410 390 L428 390 C426 372 428 354 434 338 C442 316 438 290 430 266 Z");
+        const hoof = (x, y, w) => { const g = cc.createLinearGradient(x, y - 10, x, y + 4); g.addColorStop(0, "#3a2a20"); g.addColorStop(1, "#140c08"); cc.fillStyle = g; cc.beginPath(); cc.moveTo(x - 2, y - 10); cc.lineTo(x + w + 2, y - 10); cc.lineTo(x + w + 4, y + 2); cc.lineTo(x - 3, y + 2); cc.closePath(); cc.fill(); };
+        const udder = P("M398 284 C402 302 418 310 432 304 C440 298 438 288 430 282 Z");
+        const coat = (c, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, "#b0582c"); g.addColorStop(0.45, "#8c3c1c"); g.addColorStop(1, "#4a1e0e"); return g; };
+        const white = (c, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, "#fbf3e4"); g.addColorStop(0.6, "#e4d6c0"); g.addColorStop(1, "#b9a690"); return g; };
+        const fur = (c, clip, n, x0, y0, w, h, col) => { c.save(); c.clip(clip); for (let i = 0; i < n; i++) { const x = x0 + r() * w, y = y0 + r() * h, a = -0.4 + r() * 0.3; c.strokeStyle = col(r()); c.lineWidth = 1 + r() * 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * (6 + r() * 8), y + Math.sin(a) * (6 + r() * 8) + 5); c.stroke(); } c.restore(); };
+        const shadeIn = (c, clip, cx, cy, rad, col) => { c.save(); c.clip(clip); const g = c.createRadialGradient(cx, cy, 0, cx, cy, rad); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(cx - rad, cy - rad, rad * 2, rad * 2); c.restore(); };
+        const line = (c, p, w = 2) => { c.strokeStyle = OUT; c.lineWidth = w; c.lineJoin = "round"; c.stroke(p); };
+        // body layer
+        const cc = $("#i-cow").getContext("2d");
+        let g = cc.createRadialGradient(330, 398, 0, 330, 398, 250); g.addColorStop(0, "rgba(10,24,6,0.55)"); g.addColorStop(1, "rgba(10,24,6,0)");
+        cc.save(); cc.translate(330, 398); cc.scale(1, 0.09); cc.translate(-330, -398); cc.fillStyle = g; cc.fillRect(60, 148, 560, 500); cc.restore(); // contact shadow on the grass
+        // far legs (in shade)
+        [legFF, legHF].forEach((p) => { g = cc.createLinearGradient(0, 270, 0, 390); g.addColorStop(0, "#5a2612"); g.addColorStop(0.55, "#3e1a0c"); g.addColorStop(0.62, "#cdbca4"); g.addColorStop(1, "#9c8a74"); cc.fillStyle = g; cc.fill(p); line(cc, p, 1.6); });
+        hoof(242, 390, 18); hoof(410, 390, 18);
+        // the barrel: red coat, white underline (breed mark)
+        cc.fillStyle = coat(cc, 300, 110, 330, 300); cc.fill(body);
+        cc.save(); cc.clip(body); cc.fillStyle = white(cc, 0, 262, 0, 300); cc.beginPath(); cc.moveTo(170, 300); cc.bezierCurveTo(240, 270, 320, 262, 400, 268); cc.bezierCurveTo(440, 270, 470, 262, 500, 250); cc.lineTo(500, 310); cc.lineTo(170, 310); cc.fill(); cc.restore();
+        fur(cc, body, 240, 180, 110, 330, 170, (k) => `rgba(${k < 0.5 ? "60,20,8" : "200,110,60"},${0.1 + 0.12 * k})`);
+        shadeIn(cc, body, 300, 150, 150, "rgba(255,170,100,0.35)"); // sunlit back
+        shadeIn(cc, body, 330, 300, 170, "rgba(30,10,4,0.45)");     // belly in shade
+        shadeIn(cc, body, 470, 170, 70, "rgba(255,150,90,0.25)");    // hip bone
+        line(cc, body);
+        // near legs: red above the knee, white socks below
+        [legFN, legHN].forEach((p) => { g = cc.createLinearGradient(0, 260, 0, 392); g.addColorStop(0, "#8a3a1a"); g.addColorStop(0.5, "#6a2c12"); g.addColorStop(0.58, "#efe4d2"); g.addColorStop(1, "#c4b29a"); cc.fillStyle = g; cc.fill(p); shadeIn(cc, p, 230, 300, 60, "rgba(255,170,110,0.25)"); line(cc, p, 1.8); });
+        hoof(206, 392, 22); hoof(448, 392, 20);
+        g = cc.createLinearGradient(398, 282, 432, 306); g.addColorStop(0, "#e6a294"); g.addColorStop(1, "#a8645a"); cc.fillStyle = g; cc.fill(udder); line(cc, udder, 1.4);
+        // neck and the white brisket
+        cc.fillStyle = coat(cc, 150, 140, 200, 250); cc.fill(neck); fur(cc, neck, 70, 132, 130, 80, 120, (k) => `rgba(${k < 0.5 ? "60,20,8" : "210,120,70"},${0.1 + 0.12 * k})`);
+        shadeIn(cc, neck, 170, 150, 70, "rgba(255,180,110,0.35)"); line(cc, neckTop);
+        cc.fillStyle = white(cc, 150, 220, 200, 290); cc.fill(brisket); line(cc, brisket, 1.6);
+        overTex(cc, 640, 420, 0.18);
+        window.HFP.rim(cc, 640, 420, [body, neck], "rgb(255,214,150)", 0.6, 3, 4);
+        // grass in front of the hooves
+        window.HFP.blades(cc, 640, 420, 300, { seed: 19, n: 220, top: 380, scale: 1, cols: ["24,70,20", "56,120,32", "186,214,90"] });
+
+        // head layer (pivot at the poll / neck joint 150,190): white face, red ears, short horns, dark eye, pink muzzle
+        const hc = $("#i-cowhead").getContext("2d");
+        const head = P("M156 176 C138 166 114 170 104 186 C94 204 88 236 82 266 C78 284 78 300 88 310 C100 320 120 316 128 302 C136 286 144 262 150 240 C156 218 166 194 156 176 Z");
+        const earN = P("M150 190 C170 180 194 182 204 194 C190 204 168 206 150 198 Z"), earF = P("M112 186 C98 174 82 174 72 182 C84 192 100 196 114 194 Z");
+        const horn = P("M140 174 C144 160 154 152 168 150 C162 158 156 166 152 178 Z");
+        [earF].forEach((p) => { hc.fillStyle = "#7a3216"; hc.fill(p); line(hc, p, 1.4); });
+        hc.fillStyle = white(hc, 150, 170, 90, 310); hc.fill(head);
+        shadeIn(hc, head, 100, 230, 60, "rgba(120,80,60,0.35)"); shadeIn(hc, head, 140, 200, 60, "rgba(255,220,170,0.4)");
+        hc.save(); hc.clip(head); hc.fillStyle = "rgba(150,70,40,0.55)"; hc.beginPath(); hc.ellipse(140, 186, 26, 16, 0.3, 0, 7); hc.fill(); hc.restore(); // red poll
+        g = hc.createRadialGradient(92, 302, 0, 92, 302, 22); g.addColorStop(0, "#d8a094"); g.addColorStop(1, "#8a5a50"); hc.fillStyle = g; hc.beginPath(); hc.ellipse(94, 302, 18, 12, 0.5, 0, 7); hc.fill();
+        hc.fillStyle = "#2a1610"; hc.beginPath(); hc.ellipse(88, 304, 3, 2, 0.5, 0, 7); hc.fill(); // nostril
+        hc.fillStyle = "#1a0e0a"; hc.beginPath(); hc.ellipse(120, 222, 6, 4.5, 0.9, 0, 7); hc.fill(); hc.fillStyle = "rgba(255,240,220,0.9)"; hc.beginPath(); hc.arc(118, 220, 1.4, 0, 7); hc.fill(); // eye + catchlight
+        line(hc, head);
+        hc.fillStyle = "#8c3c1c"; hc.fill(earN); shadeIn(hc, earN, 170, 190, 30, "rgba(240,150,120,0.5)"); line(hc, earN, 1.4);
+        g = hc.createLinearGradient(150, 176, 168, 150); g.addColorStop(0, "#d8ccb0"); g.addColorStop(1, "#6a5a44"); hc.fillStyle = g; hc.fill(horn); line(hc, horn, 1.2);
+        window.HFP.rim(hc, 640, 420, [head], "rgb(255,214,150)", 0.5, 3, 3);
+        // a few blades the cow is grazing, in front of the muzzle
+        window.HFP.blades(hc, 640, 420, 260, { seed: 23, n: 50, top: 316, cols: ["24,70,20", "56,120,32", "186,214,90"] });
+
+        // tail layer (pivot at the tail head 486,126)
+        const tc = $("#i-cowtail").getContext("2d");
+        tc.strokeStyle = "#5a2410"; tc.lineWidth = 7; tc.lineCap = "round"; tc.beginPath(); tc.moveTo(486, 126); tc.bezierCurveTo(504, 160, 508, 230, 500, 300); tc.stroke();
+        tc.strokeStyle = OUT; tc.lineWidth = 1.2; tc.stroke();
+        g = tc.createLinearGradient(0, 290, 0, 350); g.addColorStop(0, "#efe4d0"); g.addColorStop(1, "#b8a48a"); tc.fillStyle = g;
+        tc.beginPath(); tc.moveTo(496, 292); tc.bezierCurveTo(484, 310, 486, 338, 500, 350); tc.bezierCurveTo(512, 338, 514, 310, 504, 292); tc.closePath(); tc.fill(); line(tc, new Path2D("M496 292 C484 310 486 338 500 350 C512 338 514 310 504 292 Z"), 1.2); // white tuft
+      }
+      // ---------- milk can: a Soviet 40-litre aluminium can, lid off ----------
+      { const ctx = $("#i-can").getContext("2d"), r = rng(29);
+        const can = new Path2D("M75 420 L75 214 C75 178 116 168 122 140 L122 96 L218 96 L218 140 C224 168 265 178 265 214 L265 420 C265 434 75 434 75 420 Z");
+        ctx.fillStyle = "rgba(14,11,9,0.5)"; ctx.beginPath(); ctx.ellipse(215, 428, 140, 12, 0, 0, 7); ctx.fill();
+        let g = ctx.createLinearGradient(75, 0, 265, 0);
+        [[0, "#3e4246"], [0.1, "#8c9294"], [0.24, "#e8e6de"], [0.3, "#c4c2ba"], [0.5, "#8a8c88"], [0.72, "#55585a"], [0.9, "#34373a"], [1, "#222426"]].forEach(([o, c]) => g.addColorStop(o, c));
+        ctx.fillStyle = g; ctx.fill(can);
+        ctx.save(); ctx.clip(can);
+        g = ctx.createLinearGradient(0, 96, 0, 430); g.addColorStop(0, "rgba(150,176,206,0.16)"); g.addColorStop(0.5, "rgba(255,200,140,0.06)"); g.addColorStop(1, "rgba(70,74,30,0.3)"); ctx.fillStyle = g; ctx.fillRect(0, 90, 340, 350); // sky above, grass below
+        // rolled bands and dents
+        [236, 398].forEach((y) => { ctx.strokeStyle = "rgba(20,18,16,0.75)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(170, y, 95, 9, 0, 0, Math.PI); ctx.stroke(); ctx.strokeStyle = "rgba(230,220,200,0.45)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(170, y + 4, 95, 9, 0, 0, Math.PI); ctx.stroke(); });
+        for (let i = 0; i < 5; i++) { const x = 90 + r() * 160, y = 250 + r() * 140; g = ctx.createRadialGradient(x, y, 0, x, y, 14); g.addColorStop(0, `rgba(${r() < 0.5 ? "0,0,0" : "255,240,220"},0.16)`); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(x - 14, y - 14, 28, 28); }
+        for (let i = 0; i < 40; i++) { const x = 78 + r() * 184, y = 150 + r() * 260; ctx.strokeStyle = `rgba(30,26,22,${0.05 + r() * 0.1})`; ctx.lineWidth = 1 + r() * 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (r() - 0.5) * 2, y + 20 + r() * 60); ctx.stroke(); }
+        ctx.restore();
+        overTex(ctx, 340, 440, 0.25);
+        // handles
+        [[1, 92], [-1, 248]].forEach(([s, x]) => { ctx.strokeStyle = "#3b3833"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x, 198); ctx.bezierCurveTo(x - s * 34, 198, x - s * 34, 160, x + s * 12, 160); ctx.stroke(); ctx.strokeStyle = "rgba(220,210,190,0.45)"; ctx.lineWidth = 2; ctx.stroke(); });
+        // lip, dark mouth, milk
+        ctx.fillStyle = "#9a9384"; ctx.beginPath(); ctx.ellipse(170, 96, 54, 12, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "#16140f"; ctx.beginPath(); ctx.ellipse(170, 97, 45, 9, 0, 0, 7); ctx.fill();
+        g = ctx.createLinearGradient(130, 0, 210, 0); g.addColorStop(0, "#efe6d2"); g.addColorStop(1, "#b4aa96");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(170, 100, 40, 6.5, 0, 0, 7); ctx.fill();
+        // rim light on the sunward edge
+        const rim = document.createElement("canvas"); rim.width = 340; rim.height = 440; const rc = rim.getContext("2d");
+        rc.fillStyle = "rgb(255,214,166)"; rc.fill(can); rc.globalCompositeOperation = "destination-out"; rc.translate(4, 3); rc.fill(can);
+        ctx.globalAlpha = 0.55; ctx.drawImage(rim, 0, 0); ctx.globalAlpha = 1;
+      }
+      // ---------- foreground grass, soft (out of focus) ----------
+      { const ctx = $("#i-fg").getContext("2d"), r = rng(37);
+        const t = document.createElement("canvas"); t.width = 2200; t.height = 200;
+        window.HFP.blades(t, 2200, 200, -1300, { seed: 47, n: 700, top: 150, cols: ["16,52,14", "40,100,26", "190,220,96"], light: 0.7 });
+        window.HFP.flowers(t, 2200, 200, -260, { seed: 49, n: 10, top: 150 });
+        ctx.filter = "blur(1.5px)"; ctx.drawImage(t, 0, 0); ctx.filter = "none";
+      }
+
+      // ---------- per-frame layers: particles, the milk, the moving focus (pure functions of t) ----------
+      const pc = $("#i-pt").getContext("2d"), mc = $("#i-milk").getContext("2d"), focus = $("#i-focus");
+      const P = [], rp = rng(43);
+      for (let i = 0; i < 340; i++) {
+        const x0 = 640 + rp() * 1050, ts = 0.4 + rp() * 4.6, land = HZ + 30 + Math.pow(rp(), 1.4) * 330;
+        P.push({ x0, y0: 240 + (x0 - 640) * 0.06 + rp() * 70, ts, vx: 40 + rp() * 50, vy: 85 + rp() * 70, land, ph: rp() * 7, sz: 0.8 + ((land - HZ) / 360) * 2.2 });
+      }
+      const M = [], rm = rng(47); for (let i = 0; i < 14; i++) M.push({ ts: 5.9 + rm() * 1.2, x: 140 + rm() * 60, ph: rm() * 7 });
+      const MOTES = [], rd = rng(53); for (let i = 0; i < 70; i++) MOTES.push([rd() * 1920, 380 + rd() * 600, 0.6 + rd() * 1.6, rd() * 7]);
+      // focus keyframes: [t, x, y] — cloud → pasture → cow → milk → village
+      const FK = [[0, 760, 330, 1.0], [1.3, 760, 330, 1.02], [2.0, 820, 760, 1.1], [3.9, 820, 760, 1.12], [4.4, 1150, 650, 1.16], [5.0, 1150, 650, 1.17], [5.5, 1660, 690, 1.14], [5.9, 1660, 690, 1.15], [6.3, 380, 580, 1.03], [7.8, 380, 580, 1.0]]; // follows Artur's words // [t, x, y, zoom]
+      const cam = $("#i-cam");
+      function draw(t) {
+        pc.clearRect(0, 0, 1920, 1080);
+        for (const [x, y, s, ph] of MOTES) { pc.fillStyle = "rgba(232,214,180,0.22)"; pc.beginPath(); pc.arc(x + t * 22 + 10 * Math.sin(t * 0.9 + ph), y + 6 * Math.sin(t * 1.3 + ph), s, 0, 7); pc.fill(); }
+        for (const p of P) {
+          if (t < p.ts) continue;
+          const dt = t - p.ts, fy = p.y0 + p.vy * dt;
+          if (fy < p.land) {
+            const x = p.x0 + p.vx * dt + 6 * Math.sin(t * 1.7 + p.ph), a = Math.min(1, dt * 2) * 0.6;
+            pc.strokeStyle = `rgba(214,126,82,${a})`; pc.lineWidth = Math.max(1, p.sz * 0.8);
+            pc.beginPath(); pc.moveTo(x, fy); pc.lineTo(x - p.vx * 0.05, fy - p.vy * 0.05); pc.stroke();
+          } else {
+            const tl = (p.land - p.y0) / p.vy, x = p.x0 + p.vx * tl + 6 * Math.sin((p.ts + tl) * 1.7 + p.ph);
+            pc.fillStyle = `rgba(190,88,50,${0.55 - Math.min(0.2, (dt - tl) * 0.1)})`;
+            pc.beginPath(); pc.ellipse(x, p.land, p.sz, p.sz * 0.5, 0, 0, 7); pc.fill();
+          }
+        }
+        // milk: a few specks sink into the surface, the milk takes a faint warm cast
+        mc.clearRect(0, 0, 340, 440);
+        const warm = ss(5.9, 7.2, t);
+        if (warm > 0) { const g = mc.createRadialGradient(170, 100, 0, 170, 100, 40); g.addColorStop(0, `rgba(214,104,66,${0.5 * warm})`); g.addColorStop(1, "rgba(214,104,66,0)"); mc.save(); mc.beginPath(); mc.ellipse(170, 100, 40, 6.5, 0, 0, 7); mc.clip(); mc.fillStyle = g; mc.fillRect(120, 90, 100, 20); mc.restore(); }
+        for (const m of M) {
+          if (t < m.ts) continue;
+          const dt = t - m.ts, y = 10 + dt * 70;
+          if (y < 100) { mc.strokeStyle = `rgba(214,126,82,${Math.min(1, dt * 3) * 0.75})`; mc.lineWidth = 2; mc.beginPath(); mc.moveTo(m.x + 4 * Math.sin(t * 2 + m.ph), y); mc.lineTo(m.x + 4 * Math.sin(t * 2 + m.ph) - 2, y - 5); mc.stroke(); }
+          else { const a = Math.max(0, 0.6 - (y - 100) / 120); mc.fillStyle = `rgba(200,92,56,${a})`; mc.beginPath(); mc.ellipse(m.x * 0.6 + 68, 101, 2.4, 1.2, 0, 0, 7); mc.fill(); }
+        }
+        let k = 0; while (k < FK.length - 2 && t > FK[k + 1][0]) k++;
+        const [ta, xa, ya, za] = FK[k], [tb, xb, yb, zb] = FK[k + 1], u = ss(ta, tb, t), fx = xa + (xb - xa) * u, fy2 = ya + (yb - ya) * u, z = za + (zb - za) * u;
+        // camera: zoom about the focus and lean toward it, clamped so the frame edges never open
+        const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+        const dx = cl((960 - fx) * 0.35, 1920 - (fx + (1920 - fx) * z), -(fx - fx * z)), dy = cl((540 - fy2) * 0.25, 1080 - (fy2 + (1080 - fy2) * z), -(fy2 - fy2 * z));
+        cam.style.transform = `translate(${dx + fx - fx * z}px, ${dy + fy2 - fy2 * z}px) scale(${z})`;
+        focus.style.background = `radial-gradient(ellipse 760px 520px at ${fx + dx}px ${fy2 + dy}px, rgba(8,8,9,0) 0%, rgba(8,8,9,0.06) 55%, rgba(8,8,9,0.2) 100%)`;
+      }
+      draw(0);
+
+      // ---------- timeline (local seconds; film = 111.2 + t). Subtitle t022 110.47–118.71:
+      // «…радиоактивный йод: выпадения, трава, молоко, человек» ----------
+      const D = 7.8, tl = gsap.timeline({ paused: true });
+      const inTx = (sel, at, dy = 14) => tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => draw(clock.t) }, 0);
+      tl.fromTo("#i-all", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+      // camera: a slow drift east with the wind; nearer layers travel further (parallax)
+      tl.fromTo("#g-back", { x: 0, scale: 1.05, transformOrigin: "50% 55%" }, { x: -24, scale: 1.03, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#g-mid", { x: 14, scale: 1.07, transformOrigin: "50% 60%" }, { x: -56, scale: 1.08, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#g-front", { x: 30 }, { x: -110, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#i-sway", { skewX: -0.9, transformOrigin: "50% 100%" }, { skewX: 0.9, duration: 1.7, ease: "sine.inOut", repeat: 4, yoyo: true }, 0); // wind through the meadow
+      tl.fromTo("#i-fg", { skewX: -1.2, transformOrigin: "50% 100%" }, { skewX: 1.2, duration: 1.3, ease: "sine.inOut", repeat: 5, yoyo: true }, 0);
+      inTx("#i-title", 0.2); inTx("#i-rec", 0.7, 0);
+      // 1. the cloud and the wind
+      tl.fromTo("#i-plume", { x: -30 }, { x: 40, duration: D, ease: "none" }, 0);
+      tl.fromTo("#i-plume", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.out" }, 0);
+      tl.fromTo("#i-haze", { opacity: 0, x: -80 }, { opacity: 0.9, x: 120, duration: D, ease: "none" }, 0.1);
+      tl.fromTo("#i-curtain", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 0.7);
+      inTx("#k1", 0.5);
+      tl.to("#k1", { opacity: 0, duration: 0.5, ease: "power1.in" }, 2.2); // the camera dives toward the grass; the cloud label has done its job
+      // 2. «трава»: fallout settles over the pasture
+      tl.fromTo("#i-dep", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 3.2, ease: "power1.inOut" }, 1.5);
+      inTx("#k2", 1.6);
+      // 3. the cow grazing (a slow breath, nothing showy)
+      inTx("#k3", 4.7);
+      tl.fromTo("#i-cow", { scaleY: 1, transformOrigin: "50% 93%" }, { scaleY: 1.01, duration: 1.3, ease: "sine.inOut", repeat: 5, yoyo: true }, 0);
+      tl.fromTo("#i-cowhead", { rotation: 0, transformOrigin: "150px 190px" }, { rotation: 2.5, duration: 0.45, ease: "sine.inOut", repeat: 8, yoyo: true }, 0.2); // chewing at the grass
+      tl.to("#i-cowhead", { rotation: 30, duration: 0.8, ease: "power2.inOut" }, 4.6);   // «корова»: lifts the head
+      tl.to("#i-cowhead", { rotation: 0, duration: 0.9, ease: "power2.inOut" }, 6.3);     // back to grazing
+      tl.fromTo("#i-cowtail", { rotation: -4, transformOrigin: "486px 126px" }, { rotation: 7, duration: 0.9, ease: "sine.inOut", repeat: 7, yoyo: true }, 0);
+      // 4. «молоко»
+      inTx("#k4", 5.5);
+      // 5. «человек»: lights in the village
+      tl.fromTo("#i-win", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 6.1);
+      inTx("#k5", 6.1); // a beat ahead of «человек» (7.52) so the line can be read before the cut
+      tl.to("#i-all", { opacity: 0, duration: 0.35, ease: "power2.in" }, D - 0.35);
+      window.__timelines["iodine"] = tl;
+    })();
+  </script>
+</template>

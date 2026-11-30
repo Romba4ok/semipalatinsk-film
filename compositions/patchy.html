@@ -1,0 +1,88 @@
+<!-- 05:04–05:10 «Загрязнение неоднородно»: the test-field steppe seen from above; a uniform red wash (the oversimplification
+     the voice warns about) is struck out and breaks into uneven patches and traces. Patches are schematic, no values or places.
+     Mounted in index.html at 303.85 s for 6.4 s; times below are local (0 = 303.85 s of the film).
+     Replaces the look of #g-patch / #wl-patch in tools/world.template.html (they stay underneath).
+     To revert: delete the #patchy host line in index.html (backup: _dl/backup_before_scenes3). Plot: STORYBOARD.md. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #p-all { position: absolute; inset: 0; opacity: 0; background: #131315; overflow: hidden; }
+    #p-cam { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); }
+    .hd { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.05; border-left: 6px solid #d9482b; padding-left: 24px; }
+    .nt { font-size: 28px; color: rgba(239,233,220,0.85); padding-left: 30px; margin-top: 10px; }
+    #p-read { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,10,0.72) 0%, rgba(9,10,10,0.3) 26%, rgba(9,10,10,0) 38%); }
+    #p-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 78% at 50% 55%, rgba(8,8,9,0) 52%, rgba(8,8,9,0.6) 100%); }
+  </style>
+  <div id="root" data-composition-id="patchy" data-width="1920" data-height="1080">
+    <div id="p-all">
+      <div id="p-cam">
+        <canvas id="p-sky" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="p-cloud" class="lay" width="2400" height="380" style="left:-240px"></canvas>
+        <canvas id="p-gnd" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="p-wash" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="p-spots" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+      </div>
+      <div id="p-read"></div>
+      <div id="p-vig"></div>
+      <div id="p-claim" class="tx" style="left:0;width:1920px;top:560px;text-align:center">
+        <span id="p-claim-t" style="position:relative;display:inline-block;font-family:'Oswald',sans-serif;font-weight:700;font-size:60px">Весь регион одинаково опасен?
+          <svg style="position:absolute;left:-12px;top:46px;overflow:visible" width="10" height="10"><path id="p-strike" d="M0 14 L840 4" stroke="#d9482b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg>
+        </span>
+      </div>
+      <div id="p-head" class="tx" style="left:120px;top:96px"><div class="hd">Загрязнение неоднородно</div><div class="nt">Условная схема · реконструкция</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 6.4, HZ = 430, CX = 960;
+      // ---------- the steppe of the test field, high camera ----------
+      H.sky("#p-sky", 1920, 1080, { seed: 53, hz: HZ, sx: 1380, sy: HZ - 16, dark: 0.0, pal: "pasture" });
+      H.clouds("#p-cloud", 2400, 380, 57, "pasture");
+      H.cumulus("#p-sky", [[1500, 300, 460], [820, 250, 300], [260, 330, 340]], { seed: 59, shade: "168,170,188", lit: "255,238,212", lx: 0.6, ly: -0.7 });
+      { const g = $("#p-gnd"); H.ridges(g, 1920, HZ, 61, "pasture");
+        H.towers(g, [[300, 46, 18], [420, 38, 15], [610, 52, 20], [1240, 42, 16], [1420, 34, 14], [1700, 48, 18]], HZ + 2);
+        H.ground(g, 1920, 1080, HZ, { seed: 67, blades: 9000, cx: CX, stones: 90, pal: "pasture" });
+      }
+      // ground coordinates under a screen pixel: the same projection H.ground paints with (u across, v into depth)
+      const UV = (x, y) => { const d = y - HZ + 4; return [((x - CX) / d) * 0.9, 170 / d, d]; };
+      // the oversimplification: one even red over all the land
+      H.paint($("#p-wash").getContext("2d"), 0, HZ, 1920, 1080 - HZ, 2, (x, y) => { const d = y - HZ + 4; return [217, 72, 43, 120 * H.ss(2, 60, d)]; });
+      // the schematic reality: a few spots and a trace of uneven density, isolines, clean steppe between them
+      const BL = [[-1.6, 1.3, 0.55, 0.35, 1], [1.1, 0.75, 0.32, 0.18, 0.8], [2.6, 2.8, 0.9, 0.5, 0.6], [-4.5, 4.2, 1.2, 0.7, 0.55], [0.4, 1.9, 0.25, 0.2, 0.7]];
+      const dens = (u, v) => {
+        let s = 0;
+        for (const [bu, bv, ru, rv, a] of BL) s += a * Math.exp(-(((u - bu) / ru) ** 2 + ((v - bv) / rv) ** 2));
+        // a trace stretched downwind (from the far left toward the near right)
+        const ax = 3.6, ay = -2.2, L = Math.hypot(ax, ay), px = u + 2.4, py = v - 3.0, along = (px * ax + py * ay) / L, across = (px * ay - py * ax) / L;
+        if (along > 0) s += 0.65 * Math.exp(-((across / (0.25 + along * 0.08)) ** 2)) * Math.exp(-along / 3.2);
+        return s * (0.55 + 0.9 * H.fbm(u * 1.6 + 7, v * 1.6, 83, 4));
+      };
+      H.paint($("#p-spots").getContext("2d"), 0, HZ, 1920, 1080 - HZ, 2, (x, y) => {
+        const [u, v, d] = UV(x, y), s = dens(u, v), far = H.ss(6, 70, d);
+        const fill = H.ss(0.18, 0.75, s) * 150, iso = Math.abs(s - 0.3) < 0.012 || Math.abs(s - 0.75) < 0.012 ? 110 : 0;
+        return iso ? [255, 170, 130, iso * far] : [217, 72, 43, fill * far];
+      });
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#p-cam", { scale: 1.0, y: 0, transformOrigin: "50% 60%" }, { scale: 1.1, y: -20, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#p-cloud", { x: 0 }, { x: -120, duration: D, ease: "none" }, 0);
+      // «И загрязнение неоднородно…» (306.51 → 2.66): the even wash rolls from the horizon to the camera
+      tl.fromTo("#p-wash", { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.out" }, 2.6);
+      tl.fromTo("#p-claim", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.8);
+      // «…нельзя объявлять весь регион одинаково опасным»: struck out, the wash breaks into patches
+      tl.to("#p-strike", { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.in" }, 3.8);
+      tl.to("#p-wash", { opacity: 0, duration: 1.0, ease: "power1.inOut" }, 4.1);
+      tl.fromTo("#p-spots", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 4.0);
+      tl.to("#p-claim", { opacity: 0, y: -10, duration: 0.5, ease: "power2.in" }, 4.6);
+      tl.fromTo("#p-head", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.4);
+      tl.to("#p-all", { opacity: 0, duration: 0.3, ease: "power2.in" }, D - 0.3);
+      window.__timelines["patchy"] = tl;
+    })();
+  </script>
+</template>

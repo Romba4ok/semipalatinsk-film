@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/paint.js"></script>
+    <style>
+      @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #151a18; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="415.6" data-width="1920" data-height="1080">
+      <div id="world" data-composition-id="world" data-composition-src="compositions/world.html" data-start="0" data-duration="415.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 01:32 diorama «456 испытаний» (remove this line to drop it) -->
+      <!-- 00:16.6 the film's question on a detective board (remove this line to drop it) -->
+      <div id="board-intro" data-composition-id="board-intro" data-composition-src="compositions/board-intro.html" data-start="16.6" data-duration="6.3" data-track-index="14" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="diorama" data-composition-id="diorama" data-composition-src="compositions/diorama.html" data-start="92.3" data-duration="11.4" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 01:51 «Путь радиоактивного йода» (remove this line to drop it) -->
+      <div id="iodine" data-composition-id="iodine" data-composition-src="compositions/iodine.html" data-start="111.2" data-duration="7.8" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 02:49 underground test (remove this line to drop it) -->
+      <div id="underground" data-composition-id="underground" data-composition-src="compositions/underground.html" data-start="168.75" data-duration="9.1" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 04:28 chronicle 1989 → 1991 (remove this line to drop it) -->
+      <div id="history" data-composition-id="history" data-composition-src="compositions/history.html" data-start="268.25" data-duration="12" data-track-index="8" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 04:56 thyroid study (remove this line to drop it) -->
+      <div id="medical" data-composition-id="medical-archive" data-composition-src="compositions/medical-archive.html" data-start="295.75" data-duration="8.1" data-track-index="9" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 05:33 Kazakhstan 1991 → 2009 (remove this line to drop it) -->
+      <div id="kazakhstan" data-composition-id="kazakhstan" data-composition-src="compositions/kazakhstan.html" data-start="333.4" data-duration="8.4" data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 05:04 «загрязнение неоднородно» (STORYBOARD.md); remove this line to drop it -->
+      <div id="patchy" data-composition-id="patchy" data-composition-src="compositions/patchy.html" data-start="303.85" data-duration="6.4" data-track-index="12" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 05:58 «здоровье, право на информацию…» (STORYBOARD.md); remove this line to drop it -->
+      <div id="security" data-composition-id="security" data-composition-src="compositions/security.html" data-start="358.2" data-duration="8" data-track-index="13" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <!-- 06:23.7 the board returns for the last question (remove this line to drop it) -->
+      <div id="board-final" data-composition-id="board-final" data-composition-src="compositions/board-final.html" data-start="383.7" data-duration="7.9" data-track-index="15" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="archive" data-composition-id="archive" data-composition-src="compositions/archive.html" data-start="0" data-duration="415.6" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="presenters" data-composition-id="presenters" data-composition-src="compositions/presenters.html" data-start="0" data-duration="415.6" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <!-- film grain over everything but the subtitles (remove this line to drop it) -->
+      <div id="grain" data-composition-id="grain" data-composition-src="compositions/grain.html" data-start="0" data-duration="415.6" data-track-index="11" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <!-- sound design (tools/sound.json → python tools/sound.py). Each line is one stem: delete it to mute that layer, data-volume to rebalance -->
+      <audio id="snd-voice" src="assets/audio/voice/voice.m4a" data-start="0" data-duration="415.6" data-track-index="19" data-volume="1"></audio><!-- voice-over: Artur, 17 takes placed by tools/voice.py -->
+      <audio id="snd-music" src="assets/audio/music/score.m4a" data-start="0" data-duration="415.6" data-track-index="20" data-volume="1"></audio>
+      <audio id="snd-amb" src="assets/audio/ambience/ambience.m4a" data-start="0" data-duration="415.6" data-track-index="21" data-volume="1"></audio>
+      <audio id="snd-foley" src="assets/audio/foley/foley.m4a" data-start="0" data-duration="415.6" data-track-index="22" data-volume="1"></audio>
+      <audio id="snd-sfx" src="assets/audio/sfx/sfx.m4a" data-start="0" data-duration="415.6" data-track-index="23" data-volume="1"></audio>
+      <audio id="snd-ui" src="assets/audio/ui/ui.m4a" data-start="0" data-duration="415.6" data-track-index="25" data-volume="1"></audio><!-- typography: keys, counters, pencil, paper, map pulses, anticipation ticks -->
+      <audio id="snd-trans" src="assets/audio/transitions/transitions.m4a" data-start="0" data-duration="415.6" data-track-index="24" data-volume="1"></audio>
+      <!-- subtitles are off for the final cut (30.11.2026). To bring them back, restore this line:
+      <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html" data-start="0" data-duration="415.6" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:4"></div>
+      -->
+      <!-- film grain over everything (registry: grain-overlay) -->
+      <div
+        id="grain-overlay"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 10;
+        "
+      >
+        <div class="grain-texture"></div>
+      </div>
+      
+      <style>
+        @keyframes hf-grain-noise {
+          0%,
+          100% {
+            transform: translate(0, 0);
+          }
+          10% {
+            transform: translate(-5%, -5%);
+          }
+          20% {
+            transform: translate(-10%, 5%);
+          }
+          30% {
+            transform: translate(5%, -10%);
+          }
+          40% {
+            transform: translate(-5%, 15%);
+          }
+          50% {
+            transform: translate(-10%, 5%);
+          }
+          60% {
+            transform: translate(15%, 0);
+          }
+          70% {
+            transform: translate(0, 10%);
+          }
+          80% {
+            transform: translate(-15%, 0);
+          }
+          90% {
+            transform: translate(10%, 5%);
+          }
+        }
+      
+        #grain-overlay .grain-texture {
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+          opacity: 0.07;
+          animation: hf-grain-noise 0.5s steps(1) infinite;
+        }
+      </style>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

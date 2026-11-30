@@ -1,0 +1,13 @@
+{
+  "name": "film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.102 preview",
+    "check": "npx --yes hyperframes@0.9.102 check",
+    "render": "npx --yes hyperframes@0.9.102 render --workers 6 --gpu -o renders/semipalatinsk.mp4",
+    "publish": "npx --yes hyperframes@0.9.102 publish",
+    "render:draft": "npx --yes hyperframes@0.9.102 render --workers 6 --gpu --quality draft -o renders/semipalatinsk_draft.mp4",
+    "render:cpu": "npx --yes hyperframes@0.9.102 render --workers 6 -o renders/semipalatinsk.mp4"
+  }
+}

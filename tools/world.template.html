@@ -1,0 +1,426 @@
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-cyrillic-500.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 700; src: url("assets/fonts/pt-sans-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 700; src: url("assets/fonts/pt-sans-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0e; font-family: "PT Sans", sans-serif; color: #efe9dc; }
+    #w-paper { position: absolute; inset: 0; opacity: 0.06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+    #w-cam { position: absolute; left: 0; top: 0; width: __W__px; height: __H__px; transform-origin: 0 0; }
+    #w-map { position: absolute; left: 0; top: 0; }
+    .sat { position: absolute; display: block; }
+    #w-map path { vector-effect: non-scaling-stroke; }
+    .m-grid { fill: none; stroke: rgba(239, 233, 220, 0.06); stroke-width: 1; }
+    .m-land { fill: none; stroke: rgba(236, 228, 214, 0.20); stroke-width: 1; }
+    .m-ussr { fill: rgba(255, 85, 0, 0.09); stroke: rgba(255, 122, 51, 0.45); stroke-width: 1.2; opacity: 0; }
+    .m-hl { fill: rgba(255, 85, 0, 0.14); stroke: #ff7a33; stroke-width: 2.2; opacity: 0; filter: drop-shadow(0 0 3px rgba(255, 85, 0, 0.9)); }
+    .m-kaz { fill: rgba(255, 85, 0, 0.13); stroke: #ff7a33; stroke-width: 2.4; opacity: 0; filter: drop-shadow(0 0 3px rgba(255, 85, 0, 0.9)); }
+    .m-lake { fill: none; stroke: none; }
+    .m-river { fill: none; stroke: #6f8796; stroke-width: 1.4; opacity: 0.45; }
+    #w-geo { position: absolute; left: 0; top: 0; overflow: visible; }
+    #w-geo path, #w-geo line { vector-effect: non-scaling-stroke; }
+
+    /* world objects: placed by script from data-lon/lat, sized by 1/data-z */
+    .card, .pin, .wl { position: absolute; left: 0; top: 0; opacity: 0; }
+    .card { background: #e9e3d4; padding: 10px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+    .card .ph { position: relative; }
+    .card img, .card video { display: block; width: 100%; height: auto; }
+    .card .cr { position: absolute; left: 0; right: 0; top: 100%; background: #e9e3d4; padding: 6px 12px 10px !important; font-size: 19px; line-height: 1.25; color: #2a2a26; padding: 8px 2px 0; }
+    .card svg.pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .pen ellipse, .pen path { fill: none; stroke: #d9482b; stroke-width: 5; stroke-linecap: round; }
+    .doc { background: #ece5d3; color: #22211d; padding: 40px 48px; font-size: 26px; line-height: 1.45; }
+    .doc .hd { font-weight: 700; font-size: 24px; letter-spacing: 0.04em; text-align: center; margin-bottom: 18px; }
+    .doc .ln { position: relative; display: inline-block; font-weight: 700; }
+    .doc .note { font-size: 18px; color: #5a5548; margin-top: 18px; }
+    .pin .dot { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a86 0%, #e0322a 28%, #9c1410 70%, #5a0806 100%); box-shadow: 3px 6px 7px rgba(0, 0, 0, 0.6), 0 0 18px 4px rgba(255, 80, 40, 0.35); } /* a red pushpin: the map is pinned to the same board as 0:17 and 4:28 */
+    .pin .ring { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #e0322a; opacity: 0; }
+    .pin .lb { position: absolute; left: 18px; top: -19px; white-space: nowrap; font-weight: 700; font-size: 28px; text-shadow: 0 2px 6px #000, 0 0 2px #000; }
+    .pin.l .lb { left: auto; right: 18px; }
+    .wl { white-space: nowrap; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 64px; letter-spacing: 0.06em; color: rgba(239, 233, 220, 0.85); text-shadow: 0 3px 10px #000; }
+    /* ДОП-1: matte backing under city names; ≈170 km label sits in a gap of the distance line */
+    .pin.m .lb { background: rgba(12, 14, 13, 0.72); padding: 1px 12px 4px; border-radius: 3px; top: -22px; text-shadow: none; }
+    .wl.gap { background: rgba(14, 16, 15, 0.92); padding: 2px 14px 4px; border-radius: 3px; text-shadow: none; }
+    /* ДОП-2: leader from a map point to its photo card; per-half captions on the Japan photo */
+    .leader { position: absolute; left: 0; top: 0; opacity: 0; }
+    .leader svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    .leader line { stroke: #e9e3d4; stroke-width: 2.5; stroke-opacity: 0.85; }
+    .leader circle { fill: #e9e3d4; }
+    .half { position: absolute; top: 14px; padding: 3px 10px 5px; background: rgba(233, 227, 212, 0.92); color: #22211d; font-size: 24px; font-weight: 700; }
+    /* ДОП-4: small country line under a test-site name */
+    .pin .lb .sub { font-size: 21px; font-weight: 400; color: rgba(239, 233, 220, 0.85); }
+    /* ДОП-5: marker highlight under the key line of the decree */
+    .doc .ln .hl { position: absolute; left: -6px; right: -6px; top: 12%; bottom: -2px; background: rgba(201, 168, 106, 0.55); mix-blend-mode: multiply; transform-origin: 0 50%; pointer-events: none; }
+    .wl.s { font-family: "PT Sans", sans-serif; font-size: 28px; letter-spacing: 0; font-weight: 400; }
+
+    /* screen-space overlays */
+    #w-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%); }
+    .scrim { position: absolute; inset: 0; background: #101412; opacity: 0; }
+    .ov { position: absolute; opacity: 0; }
+    .tag { padding: 10px 40px 12px 26px; border-left: 6px solid #d9482b; background: linear-gradient(90deg, rgba(10, 12, 11, 0.72), rgba(10, 12, 11, 0.45) 70%, rgba(10, 12, 11, 0)); }
+    .tag .d { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 62px; line-height: 1.05; letter-spacing: 0.01em; text-shadow: 0 3px 14px rgba(0,0,0,.9); }
+    .tag .s { font-size: 32px; line-height: 1.3; margin-top: 8px; text-shadow: 0 2px 8px #000; max-width: 1100px; }
+    .acc { color: #f0775a; }
+    .src { font-size: 22px; color: rgba(239, 233, 220, 0.7); }
+    .big { font-family: "Oswald", sans-serif; font-weight: 700; line-height: 0.95; }
+    .scheme { left: 160px; top: 150px; width: 1600px; }
+    .scheme svg { width: 1600px; height: 560px; overflow: visible; }
+    .scheme text { font-family: "PT Sans", sans-serif; fill: #efe9dc; font-size: 34px; }
+    .scheme .lbl { font-size: 24px; fill: rgba(239, 233, 220, 0.75); }
+    .credits { left: 160px; top: 90px; width: 1600px; font-size: 29px; line-height: 1.45; }
+    .credits h3 { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 36px; margin: 0 0 10px; letter-spacing: 0.04em; color: #f0775a; }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="w-paper"></div>
+    <div id="w-cam">
+      <!-- satellite: Esri World Imagery, reprojected and graded by tools/basemap.py -->
+      <img class="sat" src="assets/img/dark_base.jpg" alt="" style="left:-848.5px;top:-280px;width:9475px;height:3880px" />
+      <img class="sat" src="assets/img/dark_kaz.jpg" alt="" style="left:4921.5px;top:720px;width:1357.6px;height:760px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)" />
+      <img class="sat" src="assets/img/dark_site.jpg" alt="" style="left:5832.2px;top:944px;width:147px;height:104px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%)" />
+      <!--MAP-->
+      <svg id="w-geo" width="__W__" height="__H__">
+        <!-- test-site outline: approximate (CC0 map, Bestalex 2007) -->
+        <path id="g-site" data-kind="draw" data-in="12" data-out="305.25" data-poly="77.25,50.75 78.35,50.72 79.2,50.45 79.35,49.9 78.9,49.5 77.85,49.55 77.25,50.05" stroke="#ff5500" stroke-width="3" fill="rgba(255,85,0,0.12)" stroke-dasharray="none" pathLength="100"></path>
+        <path id="g-arc" data-kind="draw" data-in="205.25" data-out="209.45" data-arc="-116.05,37.1 77.8,50.4" style="filter:drop-shadow(8px 14px 8px rgba(0,0,0,0.7))" stroke="#e23a2a" stroke-width="20" fill="none" pathLength="100"></path>
+        <path id="g-dist" data-kind="draw" data-in="79.7" data-out="91.3" data-line="77.81,50.44 80.23,50.41" style="filter:drop-shadow(2px 4px 2px rgba(0,0,0,0.6))" stroke="#c4261d" stroke-width="4" stroke-dasharray="none" fill="none" pathLength="100"></path>
+        <!-- uneven-contamination scheme: illustrative patches, no values -->
+        <g id="g-patch" data-kind="fill" data-in="304.05" data-out="310.25" data-op="1">
+          <ellipse data-c="78.0,50.2" data-r="0.55,0.25" fill="rgba(217,72,43,0.30)"></ellipse>
+          <ellipse data-c="78.6,50.55" data-r="0.3,0.12" fill="rgba(217,72,43,0.18)"></ellipse>
+          <ellipse data-c="78.3,49.8" data-r="0.22,0.1" fill="rgba(217,72,43,0.42)"></ellipse>
+          <ellipse data-c="79.1,50.0" data-r="0.18,0.08" fill="rgba(217,72,43,0.14)"></ellipse>
+        </g>
+      </svg>
+      <!-- ДОП-2: leaders (point -> photo card); placed and timed by script from data-from / data-to -->
+      <div class="leader" data-from="p-trin" data-to="c-trin"></div>
+      <div class="leader" data-from="p-hir" data-to="c-jap" data-tx="-190"></div>
+      <div class="leader" data-from="p-nag" data-to="c-jap" data-tx="190"></div>
+      <div class="leader" data-from="c-treaty" data-to="c-treaty"></div>
+      <div class="leader" data-from="p-ny" data-to="c-un"></div>
+      <div id="p-site" class="pin" data-kind="pin" data-in="22.9" data-out="29.8" data-lon="77.81" data-lat="50.44" data-z="6.5"><div class="ring"></div><div class="dot"></div><div class="lb">Семипалатинский полигон</div></div>
+
+      <!-- 00:25 race -->
+      <div id="p-trin" class="pin" data-kind="pin" data-in="39.55" data-out="42.0" data-lon="-106.48" data-lat="33.68" data-z="1.5"><div class="ring"></div><div class="dot"></div><div class="lb">«Тринити», Нью-Мексико</div></div>
+      <div id="c-trin" class="card" data-kind="card" data-in="39.85" data-out="42.0" data-lon="-106.48" data-lat="33.68" data-w="520" data-z="1.5" data-dx="-420" data-dy="-60" data-r="-2">
+        <div class="ph"><img src="assets/img/trinity.jpg" alt="" /></div>
+        <div class="cr">Испытание «Тринити», 16.07.1945 · общественное достояние (США)</div>
+      </div>
+      <div id="p-hir" class="pin l" data-kind="pin" data-in="44.0" data-out="48.6" data-lon="132.46" data-lat="34.39" data-z="1.6"><div class="ring"></div><div class="dot"></div><div class="lb">Хиросима</div></div>
+      <div id="p-nag" class="pin l" data-kind="pin" data-in="44.2" data-out="48.6" data-lon="129.88" data-lat="32.75" data-z="1.6"><div class="ring"></div><div class="dot"></div><div class="lb">Нагасаки</div></div>
+      <div id="c-jap" class="card" data-kind="card" data-in="44.4" data-out="48.6" data-lon="131" data-lat="33.5" data-w="760" data-z="1.6" data-dx="-560" data-dy="-80" data-r="1.5">
+        <div class="ph"><img src="assets/img/japan.jpg" alt="" /><div class="half" style="left:14px">Хиросима · 6 августа</div><div class="half" style="left:calc(50.3% + 14px)">Нагасаки · 9 августа</div><!-- ДОП-2 --></div>
+        <div class="cr">Хиросима (6.08.1945) и Нагасаки (9.08.1945) · фото: Дж. Кэрон, Ч. Леви, общественное достояние</div>
+      </div>
+      <div id="wl-ussr" class="wl" data-kind="wl" data-in="51.1" data-out="59.55" data-lon="90" data-lat="62" data-z="0.3" style="font-size:72px">СССР</div>
+      <div id="wl-usa" class="wl" data-kind="wl" data-in="51.4" data-out="59.55" data-lon="-92" data-lat="41" data-z="0.3" style="font-size:72px">США</div>
+
+      <!-- 01:05 why here -->
+      <div id="wl-kaz" class="wl" data-kind="wl" data-in="60.15" data-out="62.55"  data-lon="66" data-lat="47" data-z="1.05">КАЗАХСКАЯ ССР</div>
+      <div id="wl-kaz2" class="wl s" data-kind="wl" data-in="60.45" data-out="62.55" data-lon="66" data-lat="45.6" data-z="1.05">в составе СССР</div>
+      <div id="p-semey0" class="pin" data-kind="pin" data-in="9.6" data-out="16.6" data-lon="80.23" data-lat="50.41" data-z="1.6"><div class="ring"></div><div class="dot"></div><div class="lb">Семей</div></div>
+      <div id="p-semey" class="pin m" data-kind="pin" data-in="73.7" data-out="91.7" data-lon="80.23" data-lat="50.41" data-z="5"><div class="ring"></div><div class="dot"></div><div class="lb">Семей (Семипалатинск)</div></div>
+      <div id="p-kur" class="pin m" data-kind="pin" data-in="75.7" data-out="91.7" data-lon="78.54" data-lat="50.76" data-z="5"><div class="ring"></div><div class="dot"></div><div class="lb">Курчатов</div></div>
+      <div id="wl-dist" class="wl s gap" data-kind="wl" data-in="80.3" data-out="91.3" data-lon="79.02" data-lat="50.425" data-z="5"><!-- ДОП-1: was data-lon="78.4" data-lat="50.62", class="wl s" -->≈ 170 км до Семея</div>
+      <div id="wl-site" class="wl s" data-kind="wl" data-in="72.7" data-out="91.7" data-lon="77.2" data-lat="49.35" data-z="5">Семипалатинский полигон · около 18 000 км² · границы условны</div>
+      <div id="c-kur" class="card" data-kind="card" data-in="87.7" data-out="91.7" data-lon="78.54" data-lat="50.76" data-w="560" data-z="5" data-dx="470" data-dy="-250" data-r="2">
+        <div class="ph"><img src="assets/img/kurchatov1991.jpg" alt="" /></div>
+        <div class="cr">Курчатов, 1991 · фото: А. Лыскин / РИА Новости, CC BY-SA 3.0</div>
+      </div>
+
+      <!-- 01:45 tests -->
+
+      <!-- 02:35 1963 -->
+      <div id="p-mos" class="pin" data-kind="pin" data-in="160.1" data-out="168.45" data-lon="37.62" data-lat="55.76" data-z="0.3"><div class="ring"></div><div class="dot"></div><div class="lb">Москва: подписан 5.08.1963</div></div>
+      <div id="c-treaty" class="card" data-kind="card" data-in="160.0" data-out="168.45" data-lon="-77" data-lat="38.9" data-w="620" data-z="0.3" data-dx="400" data-dy="10" data-dop2-was-dx="40" data-was-dy="-50" data-r="-2">
+        <div class="ph"><img src="assets/img/treaty1963.jpg" alt="" /></div>
+        <div class="cr">Вашингтон, 7.10.1963: Дж. Кеннеди подписывает ратификацию договора · фото: Р. Кнудсен, NARA, общественное достояние</div>
+      </div>
+      <div id="c-bore" class="card" data-kind="card" data-in="177.95" data-out="182.65" data-lon="78.6" data-lat="49.9" data-w="980" data-z="6" data-dx="0" data-dy="-40" data-r="1">
+        <div class="ph"><video id="v-bore" class="clip" data-start="177.95" data-duration="4.7" data-track-index="2" src="assets/video/borehole.mp4" muted playsinline></video></div>
+        <div class="cr">Скважина подземного испытания № 1007 на полигоне, 2015 · видео: Carl Willis, CC BY 3.0</div>
+      </div>
+
+      <!-- 03:10 movement -->
+      <div id="p-nev" class="pin" data-kind="pin" data-in="204.75" data-out="209.45" data-lon="-116.05" data-lat="37.1" data-z="0.3"><div class="ring"></div><div class="dot"></div><div class="lb">Невадский полигон<div class="sub">США</div></div><!-- ДОП-4: was «Невада (США)» --></div>
+      <div id="p-sem2" class="pin l" data-kind="pin" data-in="204.95" data-out="209.45" data-lon="77.81" data-lat="50.44" data-z="0.3"><div class="ring"></div><div class="dot"></div><div class="lb">Семипалатинский полигон<div class="sub">Казахская ССР</div></div><!-- ДОП-4: was «Семипалатинск (Казахская ССР)» --></div>
+
+      <!-- 04:00 decree (typed text, not a facsimile) -->
+      <div id="c-dec" class="card doc" data-kind="card" data-in="260.2" data-out="267.85" data-lon="79.2" data-lat="50.0" data-w="900" data-z="4" data-dx="80" data-dy="-90" data-r="1">
+        <div class="hd">УКАЗ ПРЕЗИДЕНТА КАЗАХСКОЙ ССР<br />№ 409 от 29 августа 1991 года</div>
+        <div>О закрытии Семипалатинского испытательного ядерного полигона</div>
+        <div style="margin-top:16px">1. <span class="ln"><span id="hl-dec" class="hl"></span><!-- ДОП-5 -->Закрыть Семипалатинский испытательный ядерный полигон.<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible"><path id="pen-dec" data-kind="draw" data-in="264.45" data-out="267.85" d="M0 104 C30 100 70 108 100 102" pathLength="100"></path></svg></span></div>
+        <div class="note">Фрагмент текста указа (набор, не факсимиле) · источник: «Параграф», prg.kz</div>
+      </div>
+
+      <!-- 04:35 after closure -->
+      <div id="c-meter" class="card" data-kind="card" data-in="282.25" data-out="295.25" data-lon="77.81" data-lat="50.44" data-w="980" data-z="6" data-dx="0" data-dy="-40" data-r="-1">
+        <div class="ph"><video id="v-meter" class="clip" data-start="282.25" data-duration="13" data-track-index="2" src="assets/video/site_meter.mp4" muted playsinline data-media-start="1" data-playback-rate="0.6"></video></div>
+        <div class="cr">Дозиметр на месте первого испытания, 2015 · видео: Carl Willis, CC BY 3.0</div>
+      </div>
+      <div id="wl-patch" class="wl s" data-kind="wl" data-in="304.55" data-out="310.25" data-lon="77.1" data-lat="49.25" data-z="4">Условная схема: загрязнение неоднородно (без числовых значений)</div>
+
+      <!-- 05:20 meaning -->
+      <div id="p-ny" class="pin" data-kind="pin" data-in="342.8" data-out="358.2" data-lon="-73.97" data-lat="40.75" data-z="1.6"><div class="ring"></div><div class="dot"></div><div class="lb">ООН, Нью-Йорк</div></div>
+      <div id="c-un" class="card" data-kind="card" data-in="343.1" data-out="358.2" data-lon="-73.97" data-lat="40.75" data-w="820" data-z="1.6" data-dx="-520" data-dy="-150" data-r="-1.5">
+        <div class="ph"><img src="assets/img/un_hall.jpg" alt="" /></div>
+        <div class="cr">Зал Генеральной Ассамблеи ООН, 2011 · фото: Basil D Soufi, CC BY-SA 3.0</div>
+      </div>
+
+      <!-- 06:05 ending: the camera dives back into the steppe -->
+      <!-- ДОП-8: was c-end/v-end in 369.11, v-end 33.49 s @0.45 (source ran out), s-fin 388, o-final 388.6 -->
+      <div id="c-end" data-layout-allow-overflow class="card" data-kind="card" data-in="383.7" data-out="402.6" data-lon="79.6" data-lat="49.3" data-w="420" data-z="1.3" data-dy="-170" data-r="0">
+        <div class="ph"><video id="v-end" class="clip" data-start="383.7" data-duration="18.9" data-track-index="2" src="assets/video/site_open.mp4" muted playsinline data-playback-rate="0.6"></video></div>
+        <div class="cr">Место первого испытания, 2015 · видео: Carl Willis, CC BY 3.0</div>
+      </div>
+    </div>
+
+    <div id="w-vig"></div>
+    <div id="w-satcr" data-layout-ignore style="position:absolute;right:40px;bottom:22px;font-size:18px;color:rgba(239,233,220,0.6);background:rgba(10,12,11,0.5);padding:3px 10px">Спутниковые снимки: Esri, Maxar, Earthstar Geographics</div>
+    <div id="s-dim" class="scrim" data-kind="scrim" data-in="91.7" data-out="103.7" data-op="0.82"></div>
+    <div id="s-dim2" class="scrim" data-kind="scrim" data-in="111" data-out="119.3" data-op="0.95" data-dop7-was-op="0.88"></div>
+    <div id="s-dim3" class="scrim" data-kind="scrim" data-in="168.45" data-out="177.95" data-op="0.9"></div>
+    <div id="s-dim4" class="scrim" data-kind="scrim" data-in="295.25" data-out="303.85" data-op="0.88"></div>
+    <div id="s-dim5" class="scrim" data-kind="scrim" data-in="267.25" data-out="280.25" data-op="0.8"></div>
+    <div id="s-dim6" class="scrim" data-kind="scrim" data-in="333.2" data-out="341.8" data-op="0.7"></div>
+    <div id="s-fin" class="scrim" data-kind="scrim" data-in="391.3" data-out="400.3" data-op="0.55"></div>
+    <div id="s-dim7" class="scrim" data-kind="scrim" data-in="22.8" data-out="29.9" data-op="0.55"></div>
+
+    <!-- 00:00 intro facts -->
+    <div id="i-1" class="ov tag" data-kind="ov" data-anim="mask" data-in="0.8" data-out="5.6" style="left:120px;top:96px"><div class="d">Казахстан</div><div class="s">девятая по площади страна мира</div></div>
+    <div id="i-2" class="ov tag" data-kind="ov" data-anim="count" data-subat="1.0" data-in="6.4" data-out="11.2" style="left:120px;top:96px"><div class="d">≈ 18 000 км² степи</div><div class="s">Семипалатинский испытательный полигон, восток страны</div></div>
+    <div id="i-3" class="ov tag" data-kind="ov" data-anim="type" data-in="11.6" data-out="16.6" style="left:120px;top:96px"><div class="d">1949 – 1989</div><div class="s">сорок лет ядерных испытаний</div></div>
+    <div id="i-4" class="ov" data-kind="ov" data-anim="count" data-subat="1.0" data-in="13.4" data-out="16.6" style="left:120px;top:290px"><div class="big" style="font-size:150px">456</div><div style="font-size:36px">ядерных испытаний</div></div>
+
+    <!-- 00:18 title -->
+    <div id="o-title" class="ov" data-kind="ov" data-in="23" data-out="29.8" style="left:150px;top:300px">
+      <div id="o-title-name" class="big" style="font-size:132px;letter-spacing:0.04em">СЕМИПАЛАТИНСК</div>
+      <div style="font-size:50px;margin-top:14px">от ядерных испытаний к праву на жизнь</div>
+      <div style="font-family:Oswald,sans-serif;font-weight:500;font-size:34px;margin-top:22px;letter-spacing:0.05em"><span class="acc">Казахстан.</span> 1949–1991 и наследие полигона</div>
+    </div>
+
+    <div id="o-trin" class="ov tag" data-kind="ov" data-anim="type" data-subat="0.1" data-in="40.15" data-out="41.8" style="left:120px;top:96px"><div class="d">16 июля 1945</div><div class="s">«Тринити», США — первое ядерное испытание</div></div>
+    <div id="o-jap" class="ov tag" data-kind="ov" data-anim="type" data-in="42.3" data-out="48.4" style="left:120px;top:96px"><div class="d">Август 1945</div><div class="s">Хиросима и Нагасаки</div></div>
+    <div id="o-cold" class="ov tag" data-kind="ov" data-anim="words" data-in="51.4" data-out="58.75" style="left:120px;top:96px"><div class="d">Холодная война</div><div class="s">гонка вооружений · 1945 → 1949</div></div>
+
+    <div id="o-semey" class="ov tag" data-kind="ov" data-anim="words under" data-in="77.7" data-out="84.7" style="left:120px;top:96px"><div class="d">Семипалатинск = Семей</div><div class="s">нынешнее название города</div></div>
+    <div id="o-neq" class="ov tag" data-kind="ov" data-anim="words" data-in="85.2" data-out="91.5" style="left:120px;top:96px"><div class="d">Полигон <span class="acc">≠</span> город</div><div class="s">испытания — на площадках полигона, не в Семее</div></div>
+
+    <!-- 01:32–01:44 «456 испытаний»: now compositions/diorama.html (old dot grid: _dl/backup_before_diorama) -->
+
+    <!-- 01:51–01:59 «Путь радиоактивного йода»: now compositions/iodine.html (old icon chain: _dl/backup_before_iodine) -->
+    <!-- 02:35 1963 -->
+    <div id="o-1963" class="ov tag" data-kind="ov" data-anim="type" data-step="0.03" data-in="160.3" data-out="165.85" style="left:120px;top:96px"><div class="d">1963 — договор о частичном запрещении испытаний</div><div class="s">запрещены взрывы в атмосфере, в космосе и под водой</div></div>
+    <div id="o-cont" class="ov tag" data-kind="ov" data-anim="mask" data-in="166.05" data-out="168.45" style="left:120px;top:96px"><div class="d" style="font-size:46px"><span class="acc">Подземные испытания продолжались</span></div></div>
+    <!-- 02:49–02:58 underground test: now compositions/underground.html (old scheme: _dl/backup_before_scenes2) -->
+
+    <!-- 03:10 movement -->
+    <div id="o-nev" class="ov tag" data-kind="ov" data-anim="words" data-in="205.45" data-out="209.25" style="left:120px;top:96px"><div class="d">Невада — Семипалатинск, 1989</div><div class="s">солидарность по разные стороны холодной войны</div></div>
+
+    <!-- 04:28–04:40 two dates: now compositions/history.html (old line: _dl/backup_before_scenes2) -->
+
+    <!-- 04:35 -->
+    <div id="o-neq2" class="ov tag" data-kind="ov" data-anim="words under" data-in="284.25" data-out="294.25" style="left:120px;top:96px"><div class="d">Закрытие <span class="acc">≠</span> исчезновение последствий</div></div>
+    <!-- 04:56–05:04 study: now compositions/medical.html (old scheme: _dl/backup_before_scenes2) -->
+
+    <!-- 05:33–05:42 1991 → 2009: now compositions/kazakhstan.html (old line: _dl/backup_before_scenes2) -->
+    <div id="o-un" class="ov tag" data-kind="ov" data-anim="type" data-step="0.035" data-in="346.2" data-out="358.2" style="left:120px;top:96px"><div class="d"><span class="acc">29 августа</span> — Международный день</div><div class="s">действий против ядерных испытаний (резолюция ГА ООН 64/35, 2009)</div></div>
+
+    <!-- 06:25 final line, over the steppe -->
+    <div id="o-final" class="ov" data-kind="ov" data-in="391.6" data-out="400.2" style="left:150px;top:380px">
+      <div class="big" style="font-size:96px;letter-spacing:0.02em;text-shadow:0 4px 18px #000">Память. Ответственность.</div>
+      <div class="big" style="font-size:96px;letter-spacing:0.02em;text-shadow:0 4px 18px #000">Право на <span class="acc">безопасную жизнь</span>.</div>
+    </div>
+
+    <!-- 06:40 credits -->
+    <div id="s-end" class="scrim" data-kind="scrim" data-in="400.2" data-out="999" data-op="1"></div>
+    <div id="o-cred" class="ov credits" data-kind="ov" data-in="400.8" data-out="999">
+      <div class="big" style="font-size:64px;letter-spacing:0.04em">СЕМИПАЛАТИНСК</div>
+      <div style="font-size:32px;margin:6px 0 34px;color:rgba(239,233,220,0.8)">от ядерных испытаний к праву на жизнь · СРС № 4 · История Казахстана</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 80px">
+        <div><h3>Авторы</h3><div>Артур Якушенков — мировой контекст, движение, итог</div><div>Роман Левицкий — география, испытания, закрытие и последствия</div><div>Закадровый голос — Артур Якушенков</div></div>
+        <div><h3>Источники</h3><div>МАГАТЭ, STI/PUB/1063 (1998) · ООН, A/79/91 (2024), резолюция 64/35 (2009) · CTBTO · NCI (DCEG) · NARA: договор 1963 г. · Указ № 409 (prg.kz) · ЮНЕСКО «Память мира»</div></div>
+        <div><h3>Хроника и интервью</h3><div>Испытание РДС-1, 29.08.1949 (ТВ-архив) · ICRC in Almaty: собрание 28.02.1989, митинг в Карауле 6.08.1989, конгресс в Алма-Ате · К. Куюков: Служба новостей ООН</div></div>
+        <div><h3>Изображения</h3><div>Carl Willis (CC BY 3.0) · CTBTO (CC BY 2.0) · А. Лыскин / РИА Новости (CC BY-SA 3.0) · I. Bessedin (CC BY 2.0) · B. D. Soufi (CC BY-SA 3.0) · NARA, Лос-Аламос · карта ВВС США, 1949 (общественное достояние) · Natural Earth · спутник: Esri, Maxar, Earthstar Geographics</div></div>
+      </div>
+      <div class="src" style="margin-top:34px">Использованы архивные материалы и авторская графика; схемы и реконструкции помечены как условные.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const LON0 = -130, LAT0 = 75, KX = 40 * Math.cos(Math.PI / 4), KY = 40;
+      const P = (lon, lat) => [(lon - LON0) * KX, (LAT0 - lat) * KY];
+      const $ = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const GZ = [77.81, 50.44];
+
+      // ---- camera keyframes: [start, lon, lat, zoom, move seconds] ----
+      const zEnd = 1.04 * 1920 / (400 / 1.3);
+      const K = [
+        [0, 40, 36, 0.3, 0],
+        [2.6, 66, 46.5, 0.95, 6.4],          // Eurasia -> Kazakhstan            // pull back out of the footage onto Kazakhstan
+        [10.4, 79, 50.0, 2.6, 4.6],           // East Kazakhstan, the Irtysh
+        [15.6, GZ[0], GZ[1], 6.5, 5.2],         // down onto the steppe of the test site
+        [23.5, 70, 48.4, 1.15, 5.5],            // pull back for the title             // the 1949 document
+        [37.4, -106.48, 34.6, 1.5, 2.5],        // Trinity
+        [41.7, 131, 34.2, 1.6, 2.4],            // Hiroshima, Nagasaki
+        [48.5, 0, 37, 0.3, 2.6],            // the two superpowers
+        [58.95, 67, 48, 1.05, 3.4],              // back to the territory and its people
+        [67.42, 78.9, 50.25, 5, 2.5],              // Semey, Kurchatov, the site
+        [86.2, 79.2, 50.55, 5.2, 2.5],
+        [109.2, 78.3, 50.15, 6, 2.5],         // crater
+        [136.7, 79.3, 50.35, 4.2, 3],
+        [157.3, -20, 37, 0.3, 2.4],             // 1963: Moscow and Washington (lands behind Roman's take, which ends 159.7)
+        [167.95, 78.5, 49.95, 6, 2.5],           // back underground
+        [187.95, 72, 46.5, 1.1, 4],            // the movement
+        [201.95, -19, 36, 0.3, 2.5],          // Nevada — Semipalatinsk
+        [228.64, 74, 47.5, 1.2, 4],
+        [236.43, 78.7, 50.2, 4, 3],              // two dates
+        [281.25, GZ[0], GZ[1], 6, 2],            // measurements
+        [302.85, 78.3, 50.1, 4, 1.4],            // uneven contamination
+        [323.4, 67, 48, 1.05, 3],               // Kazakhstan
+        [339.7, -73.97, 41.6, 1.6, 3],          // UN, New York
+        [358.2, 60, 46, 0.6, 5],                // back across the world
+        [367.17, 79.6, 49.8, 1.3, 3],            // the steppe card on the map
+        [384.5, 79.6, 49.3 + 170 / 1.3 / 40, zEnd, 7],           // dive into the footage (ДОП-8: was 372.97, hidden behind the presenter)
+      ];
+      const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      function held(k, t) {
+        // after arriving: slow drift (≤6 % push) so the camera never stops
+        const s = Math.max(0, t - (k[0] + k[4]));
+        return { c: P(k[1], k[2]), z: k[3] * Math.min(1.06, 1 + 0.004 * s), dx: 1.6 * s };
+      }
+      function camAt(t) {
+        let i = 0;
+        while (i + 1 < K.length && K[i + 1][0] <= t) i++;
+        const k = K[i];
+        if (i === 0 || t >= k[0] + k[4]) return held(k, t);
+        const a = held(K[i - 1], k[0]), b = { c: P(k[1], k[2]), z: k[3], dx: 0 };
+        const u = ease((t - k[0]) / k[4]);
+        const lz0 = Math.log(a.z), lz1 = Math.log(b.z);
+        const dist = Math.hypot(b.c[0] - a.c[0], b.c[1] - a.c[1]) * Math.min(a.z, b.z);
+        const bump = dist > 1400 ? Math.log(dist / 1400) : 0;   // zoom out for long flights
+        return {
+          c: [a.c[0] + (b.c[0] - a.c[0]) * u, a.c[1] + (b.c[1] - a.c[1]) * u],
+          z: Math.exp(lz0 + (lz1 - lz0) * u - bump * Math.sin(Math.PI * u)),
+          dx: a.dx * (1 - u),
+        };
+      }
+      const cam = $("#w-cam");
+      function applyCam(t) {
+        const s = camAt(t);
+        const shake = [1.4 * Math.sin(t * 1.31) + 0.8 * Math.sin(t * 2.73), 1.1 * Math.sin(t * 1.07 + 1) + 0.6 * Math.sin(t * 3.1)];
+        gsap.set(cam, { x: 960 - s.c[0] * s.z + s.dx + shake[0], y: 540 - s.c[1] * s.z + shake[1], scale: s.z });
+      }
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: 415.6, duration: 415.6, ease: "none", onUpdate: () => applyCam(clock.t) }, 0);
+      applyCam(0);
+
+      // ---- place world objects ----
+      document.querySelectorAll("#w-cam [data-lon]").forEach((el) => {
+        const [x, y] = P(+el.dataset.lon, +el.dataset.lat), z = +el.dataset.z;
+        const isPin = el.classList.contains("pin");
+        if (el.dataset.w) el.style.width = el.dataset.w + "px";
+        gsap.set(el, {
+          left: x, top: y, x: (+el.dataset.dx || 0) / z, y: (+el.dataset.dy || 0) / z,
+          xPercent: isPin ? 0 : -50, yPercent: isPin ? 0 : -50,
+          transformOrigin: isPin ? "0 0" : "50% 50%", scale: 1 / z, rotation: +el.dataset.r || 0,
+        });
+      });
+      // geo shapes from lon/lat
+      const pts = (s) => s.split(" ").map((p) => P(...p.split(",").map(Number)));
+      const site = $("#g-site"); site.setAttribute("d", "M" + pts(site.dataset.poly).map((p) => p.join(" ")).join("L") + "Z");
+      const arc = $("#g-arc"), [A, B] = pts(arc.dataset.arc);
+      arc.setAttribute("d", `M${A[0]} ${A[1]} Q${(A[0] + B[0]) / 2} ${Math.min(A[1], B[1]) - 700} ${B[0]} ${B[1]}`);
+      document.querySelectorAll("#g-patch ellipse").forEach((e) => {
+        const [lon, lat] = e.dataset.c.split(",").map(Number), [rl, rb] = e.dataset.r.split(",").map(Number), [cx, cy] = P(lon, lat);
+        e.setAttribute("cx", cx); e.setAttribute("cy", cy); e.setAttribute("rx", rl * KX); e.setAttribute("ry", rb * KY);
+      });
+
+      const dl = $("#g-dist"), [D1, D2] = pts(dl.dataset.line); dl.setAttribute("d", `M${D1[0]} ${D1[1]}L${D2[0]} ${D2[1]}`);
+      const NS = "http://www.w3.org/2000/svg";
+
+      // title: letters land one by one (a name, per motion.md)
+      const nm = $("#o-title-name"); nm.innerHTML = [...nm.textContent].map((c) => `<span style="display:inline-block">${c}</span>`).join("");
+      tl.fromTo(nm.children, { opacity: 0.0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, stagger: 0.06, ease: "power3.out" }, 23.2);
+
+      // ---- map tints ----
+      const tint = (sel, op, tin, tout, d = 1.2) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: op, duration: d, ease: "power2.inOut" }, tin);
+        if (tout) tl.to(sel, { opacity: 0, duration: d, ease: "power2.inOut" }, tout);
+      };
+      tint("#w-kaz", 0.9, 4.2, 44.05);
+      tint("#w-usa", 1, 38.59, 42.2);
+      tint("#w-usa", 1, 49.5, 58.55);
+      tint("#w-usa", 1, 159.5, 168.45);
+      tint("#w-usa", 1, 204.25, 209.45);
+      tint("#w-usa", 1, 341.7, 358.2);
+      tint("#w-jpn", 1, 41.7, 58.55);
+      tint("#w-ussr", 1, 49.5, 60.55);
+      tint("#w-ussr", 1, 159.5, 168.45);
+      tl.to("#w-kaz", { opacity: 0.9, duration: 1.5, ease: "power2.inOut" }, 58.55);
+      // close-ups keep only the glowing outline; the fill returns on wide shots
+      [[12, 0.2], [23.5, 1], [67.42, 0.2], [183.45, 1], [236.43, 0.2], [323.4, 1]].forEach(([t, v]) => tl.to("#w-kaz", { fillOpacity: v, duration: 2, ease: "power2.inOut" }, t));
+
+      // ДОП-5: marker stroke appears with the pen underline
+      tl.fromTo("#hl-dec", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, +$("#pen-dec").dataset.in);
+      // ДОП-2: leaders from a point to the card centre (the card covers the far end); in after the card lands, out with it
+      document.querySelectorAll("#w-cam .leader").forEach((el) => {
+        const from = document.getElementById(el.dataset.from), card = document.getElementById(el.dataset.to), z = +card.dataset.z;
+        const [ax, ay] = P(+from.dataset.lon, +from.dataset.lat), [cx, cy] = P(+card.dataset.lon, +card.dataset.lat);
+        const tx = (cx - ax) * z + (+card.dataset.dx || 0) + (+el.dataset.tx || 0), ty = (cy - ay) * z + (+card.dataset.dy || 0);
+        el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${tx}" y2="${ty}"/><circle r="4"/></svg>`;
+        gsap.set(el, { left: ax, top: ay, scale: 1 / z, transformOrigin: "0 0" });
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, +card.dataset.in + 0.35);
+        tl.to(el, { opacity: 0, duration: 0.3, ease: "power2.in" }, +card.dataset.out - 0.3);
+      });
+
+      // ---- generic timing from data-in / data-out ----
+      document.querySelectorAll("[data-kind]").forEach((el) => {
+        const k = el.dataset.kind, tin = +el.dataset.in, tout = el.dataset.out ? +el.dataset.out : null;
+        if (k === "card") {
+          const z = +el.dataset.z, r = +el.dataset.r || 0;
+          if (tin > 0.01) tl.fromTo(el, { opacity: 0, scale: 1.12 / z, rotation: r + 4 }, { opacity: 1, scale: 1 / z, rotation: r, duration: 0.7, ease: "expo.out" }, tin);
+          else tl.set(el, { opacity: 1 }, 0);
+        } else if (k === "pin") {
+          tl.fromTo(el.querySelector(".dot"), { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, tin);
+          tl.fromTo(el.querySelector(".ring"), { scale: 1, opacity: 0.9 }, { scale: 4, opacity: 0, duration: 1.1, ease: "power2.out" }, tin + 0.1);
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3 }, tin);
+        } else if (k === "wl" || k === "fade") {
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, tin);
+        } else if (k === "ov" && el.dataset.anim) {
+          // kinetic typography: each heading has its own entrance (paint.js HFP.*In); tools/sound.py reads the same attributes for the sound
+          const H = window.HFP, head = el.querySelector(".d, .big") || el, sub = el.querySelector(".s") || el.querySelector(".big + div");
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12 }, tin);
+          for (const a of el.dataset.anim.split(" ")) {
+            if (a === "type") H.typeIn(tl, head, tin, +(el.dataset.step || 0.055));
+            else if (a === "words") H.wordsIn(tl, head, tin);
+            else if (a === "mask") H.maskIn(tl, head, tin);
+            else if (a === "count") { tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.2 }, tin); H.countUp(tl, head, tin, +(el.dataset.dur || 1.2)); }
+            else if (a === "under") H.underline(tl, head, tin + 0.6);
+          }
+          if (sub) tl.fromTo(sub, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, tin + +(el.dataset.subat || 0.5));
+        } else if (k === "ov") {
+          tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, tin);
+        } else if (k === "scrim" || k === "fill") {
+          tl.fromTo(el, { opacity: 0 }, { opacity: +el.dataset.op, duration: 0.6, ease: "power2.inOut" }, tin);
+        } else if (k === "draw") {
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.01 }, tin);
+          tl.fromTo(el, { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, tin);
+        } else if (k === "count") {
+          const o = { v: 0 }, to = +el.dataset.to;
+          tl.fromTo(o, { v: 0 }, { v: to, duration: 1.5, ease: "power3.out", onUpdate: () => (el.textContent = Math.round(o.v)) }, tin);
+        }
+        if (tout !== null && k !== "draw" && k !== "count") tl.to(el, { opacity: 0, duration: 0.3, ease: "power2.in" }, tout - 0.3);
+        if (tout !== null && k === "draw") tl.to(el, { opacity: 0, duration: 0.3 }, tout - 0.3);
+      });
+
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

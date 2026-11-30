@@ -1,0 +1,155 @@
+<!-- 04:56–05:04 the dose / thyroid-nodule study: low-key profile portrait with the neck anatomy revealed, the study's numbers, the lab behind.
+     Mounted in index.html at 295.75 s for 8.1 s; times below are local (0 = 295.75 s of the film).
+     The portrait is an artistic reconstruction (not a study participant). Replaces #o-obs of tools/world.template.html
+     (backup: _dl/backup_before_scenes2). To revert: delete the #medical host line in index.html. -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-cyrillic-500.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #efe9dc; pointer-events: none; }
+    #m-all { position: absolute; inset: 0; opacity: 0; background: #121214; overflow: hidden; }
+    .grp { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); }
+    .acc { color: #f0775a; }
+    #m-stat { left: 800px; top: 236px; padding-left: 30px; border-left: 6px solid #d9482b; }
+    .big { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 190px; line-height: 0.92; letter-spacing: 0.01em; }
+    .ex { font-size: 34px; line-height: 1.3; margin-top: 14px; color: rgba(239,233,220,0.94); }
+    .st { position: absolute; opacity: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: 0.06em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+    .st .n { color: #f0775a; margin-right: 10px; }
+    .note { font-size: 28px; color: rgba(239,233,220,0.82); }
+    #m-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 45% 45%, rgba(8,8,9,0) 45%, rgba(8,8,9,0.65) 100%); }
+  </style>
+  <div id="root" data-composition-id="medical" data-width="1920" data-height="1080">
+    <div id="m-all">
+      <div id="m-cam" class="grp">
+        <!-- back: the lab, out of focus -->
+        <div id="m-back" class="grp" style="filter:blur(3px)">
+          <canvas id="m-bg" class="lay" width="1920" height="1080"></canvas>
+          <canvas id="m-lab" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        </div>
+        <!-- portrait (artistic reconstruction) and the neck anatomy -->
+        <div id="m-person" class="grp">
+          <canvas id="m-face" class="lay" width="760" height="1080" style="left:20px"></canvas>
+          <canvas id="m-anat" class="lay" width="760" height="1080" style="left:20px;opacity:0"></canvas>
+          <canvas id="m-thy" class="lay" width="760" height="1080" style="left:20px;opacity:0"></canvas>
+          <canvas id="m-nod" class="lay" width="760" height="1080" style="left:20px;opacity:0"></canvas>
+        </div>
+      </div>
+      <div id="m-vig"></div>
+      <div id="m-stat" class="tx"><div class="big"><span id="m-n">0</span></div><div class="ex">человека, облучённых в молодом возрасте (1949–1962):<br />участники исследования NCI (США), Казахстана и России</div></div>
+      <div id="m-s1" class="st" style="left:836px;top:590px"><span class="n">1</span>ОБСЛЕДОВАНИЯ</div>
+      <div id="m-s2" class="st" style="left:1150px;top:590px"><span class="n">2</span>ОЦЕНКА ДОЗ</div>
+      <div id="m-s3" class="st" style="left:1424px;top:590px"><span class="n">3</span>НАБЛЮДЕНИЕ</div>
+      <div id="m-con" class="tx" style="left:836px;top:670px;width:960px"><div style="font-family:Oswald,sans-serif;font-weight:700;font-size:46px;line-height:1.15">Связь дозы с узлами щитовидной железы</div><div class="note" style="margin-top:8px">Узел ≠ рак. Причина болезни конкретного человека требует отдельного исследования.</div></div>
+      <div id="m-rec" class="tx note" style="left:120px;top:96px">Портрет и анатомия — художественная реконструкция</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 8.1;
+      // ---------- the room: graphite wall, warm lamp on the right ----------
+      H.paint($("#m-bg").getContext("2d"), 0, 0, 1920, 1080, 3, (x, y) => {
+        const n = H.fbm(x / 300, y / 300, 5, 4), lamp = Math.exp(-(((x - 1560) / 520) ** 2 + ((y - 300) / 380) ** 2)), back = Math.exp(-(((x - 520) / 520) ** 2 + ((y - 520) / 520) ** 2));
+        const v = 18 + 14 * n; // graphite wall, teal ambient behind the sitter, warm lamp on the right (DESIGN.md: medical)
+        return [v * 0.86 + 74 * lamp + 10 * back, v + 50 * lamp + 34 * back, v * 1.06 + 28 * lamp + 38 * back];
+      });
+      // microscope and papers, back-lit by the lamp
+      { const c = $("#m-lab").getContext("2d"), r = H.rng(5);
+        // papers on the desk: sheets with ruled lines (no legible text)
+        for (let i = 0; i < 5; i++) {
+          const x = 1260 + i * 60 + r() * 30, y = 760 + r() * 30, w = 300, h = 120, a = (r() - 0.5) * 0.2;
+          c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = `rgba(${196 + i * 6},${184 + i * 5},${160 + i * 4},0.9)`; c.fillRect(0, 0, w, h);
+          c.strokeStyle = "rgba(60,50,40,0.35)"; c.lineWidth = 2; for (let k = 18; k < h; k += 14) { c.beginPath(); c.moveTo(16, k); c.lineTo(16 + (w - 40) * (0.5 + r() * 0.5), k); c.stroke(); } c.restore();
+        }
+        c.fillStyle = "rgba(22,27,30,0.92)"; c.fillRect(0, 840, 1920, 240);
+        const g = c.createLinearGradient(0, 840, 0, 900); g.addColorStop(0, "rgba(120,92,62,0.6)"); g.addColorStop(1, "rgba(30,24,20,0)"); c.fillStyle = g; c.fillRect(1000, 840, 920, 60);
+        // the microscope
+        const m = new Path2D("M1620 840 L1820 840 L1826 816 L1612 816 Z M1700 816 C1690 760 1680 700 1702 640 C1716 600 1746 560 1772 520 L1790 532 C1768 570 1744 610 1734 650 C1722 700 1728 760 1736 816 Z M1640 650 L1790 650 L1790 668 L1640 668 Z M1690 610 L1712 610 L1712 650 L1690 650 Z M1660 600 L1732 440 L1760 452 L1690 612 Z M1724 452 L1752 386 L1782 398 L1756 466 Z");
+        c.fillStyle = "#1a1613"; c.fill(m);
+        H.rim(c, 1920, 1080, [m], "rgba(255,200,140,1)", 0.55, 3, 2);
+        const lg = c.createRadialGradient(1560, 300, 0, 1560, 300, 260); lg.addColorStop(0, "rgba(255,214,160,0.55)"); lg.addColorStop(1, "rgba(255,214,160,0)"); c.fillStyle = lg; c.fillRect(1300, 40, 520, 520);
+      }
+      // ---------- the portrait: a woman in a headscarf, in profile, lit from the front-right ----------
+      const NECK = new Path2D("M444 584 C442 610 446 660 456 716 L290 740 C298 700 302 640 296 600 Z");
+      { const c = $("#m-face").getContext("2d");
+        const body = new Path2D("M246 806 C272 762 292 720 298 680 C302 640 298 600 290 560 L436 250 C448 262 460 290 468 318 C474 336 480 346 480 356 C478 362 474 368 474 374 C484 392 500 418 512 438 C516 446 512 452 504 456 C498 460 492 460 488 462 C490 468 494 474 494 482 C490 486 486 487 486 489 C491 492 493 498 490 504 C486 508 482 510 480 516 C484 524 488 532 488 542 C488 552 480 562 468 566 C458 570 450 574 444 584 C442 610 446 660 456 716 C500 770 560 860 600 1080 L120 1080 C150 960 196 870 246 806 Z");
+        const scarf = new Path2D("M436 246 C410 210 340 196 290 222 C236 252 214 320 222 400 C226 450 246 500 262 540 C250 560 232 580 220 610 C240 612 262 600 282 584 C296 600 300 620 296 640 C318 600 320 560 312 520 C350 470 392 400 420 330 C432 300 440 272 436 246 Z");
+        let g = c.createLinearGradient(260, 0, 520, 0); g.addColorStop(0, "#16120f"); g.addColorStop(0.6, "#4a3024"); g.addColorStop(1, "#946446");
+        c.fillStyle = g; c.fill(body);
+        // modelling on the face and neck (warm skin in low light)
+        c.save(); c.clip(body);
+        g = c.createRadialGradient(470, 420, 0, 470, 420, 170); g.addColorStop(0, "rgba(214,156,118,0.3)"); g.addColorStop(1, "rgba(214,156,118,0)"); c.fillStyle = g; c.fillRect(280, 240, 300, 380);
+        g = c.createRadialGradient(440, 650, 0, 440, 650, 120); g.addColorStop(0, "rgba(186,128,96,0.26)"); g.addColorStop(1, "rgba(186,128,96,0)"); c.fillStyle = g; c.fillRect(300, 560, 260, 260);
+                        // dress: dark wool with a collar
+        g = c.createLinearGradient(0, 760, 0, 1080); g.addColorStop(0, "#2a2220"); g.addColorStop(1, "#141110"); c.fillStyle = g;
+        c.beginPath(); c.moveTo(120, 1080); c.bezierCurveTo(140, 940, 200, 800, 300, 744); c.lineTo(468, 730); c.bezierCurveTo(520, 780, 570, 880, 600, 1080); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(200,180,150,0.35)"; c.lineWidth = 3; c.beginPath(); c.moveTo(300, 746); c.quadraticCurveTo(390, 772, 466, 732); c.stroke();
+        c.restore();
+        H.overTex(c, 760, 1080, 0.22);
+        // headscarf: patterned wool, folds
+        g = c.createLinearGradient(220, 220, 440, 560); g.addColorStop(0, "#3a2420"); g.addColorStop(0.6, "#6e2c22"); g.addColorStop(1, "#24140f"); c.fillStyle = g; c.fill(scarf);
+        c.save(); c.clip(scarf); const r = H.rng(9);
+        for (let i = 0; i < 26; i++) { c.strokeStyle = `rgba(14,10,8,${0.25 + r() * 0.3})`; c.lineWidth = 2 + r() * 5; c.beginPath(); const x = 230 + r() * 200, y = 220 + r() * 360; c.moveTo(x, y); c.quadraticCurveTo(x + 30 + r() * 40, y + 40, x + 10, y + 90 + r() * 60); c.stroke(); }
+        for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(190,150,90,${0.05 + r() * 0.06})`; c.beginPath(); c.arc(230 + r() * 210, 220 + r() * 380, 2 + r() * 3, 0, 7); c.fill(); }
+        c.restore();
+        H.overTex(c, 760, 1080, 0.15);
+        // light along the profile and the scarf edge (key light from the right)
+        H.rim(c, 760, 1080, [body], "rgba(255,206,160,1)", 0.75, -4, 1);
+        H.rim(c, 760, 1080, [scarf], "rgba(255,190,140,1)", 0.45, -3, 2);
+        // cool teal back light on the far edge separates the silhouette from the wall
+        H.rim(c, 760, 1080, [body, scarf], "rgb(120,200,206)", 0.5, 5, -1);
+      }
+      // ---------- anatomy, clipped to the neck: larynx, trachea, thyroid lobe, nodules ----------
+      { const c = $("#m-anat").getContext("2d");
+        c.save(); c.clip(NECK);
+        // larynx (thyroid cartilage), seen from the side
+        const lar = new Path2D("M412 596 C430 594 444 602 446 616 C446 632 438 646 422 648 C408 650 400 638 400 624 C400 610 404 600 412 596 Z");
+        c.fillStyle = "rgba(226,196,156,0.1)"; c.fill(lar); c.strokeStyle = "rgba(240,214,170,0.7)"; c.lineWidth = 2; c.stroke(lar);
+        // trachea: rings descending behind the front of the neck
+        for (let k = 0; k < 6; k++) { const y = 656 + k * 11; c.strokeStyle = "rgba(240,214,170,0.55)"; c.lineWidth = 3; c.beginPath(); c.ellipse(418 + k * 1.6, y, 22, 5, -0.12, 0.15 * Math.PI, 1.85 * Math.PI, true); c.stroke(); }
+        c.strokeStyle = "rgba(240,214,170,0.3)"; c.lineWidth = 2; c.beginPath(); c.moveTo(400, 652); c.lineTo(406, 730); c.moveTo(442, 652); c.lineTo(452, 730); c.stroke();
+        c.restore();
+        const t = $("#m-thy").getContext("2d");
+        t.save(); t.clip(NECK);
+        const lobe = new Path2D("M404 652 C420 646 440 652 446 668 C450 686 444 704 430 710 C416 714 404 704 400 690 C396 676 398 660 404 652 Z");
+        let g = t.createRadialGradient(424, 676, 0, 424, 680, 44); g.addColorStop(0, "rgba(220,124,80,0.55)"); g.addColorStop(1, "rgba(170,80,48,0.25)");
+        t.fillStyle = g; t.fill(lobe); t.strokeStyle = "rgba(244,170,120,0.7)"; t.lineWidth = 1.5; t.stroke(lobe);
+        g = t.createRadialGradient(424, 680, 0, 424, 680, 90); g.addColorStop(0, "rgba(220,120,70,0.25)"); g.addColorStop(1, "rgba(220,120,70,0)"); t.fillStyle = g; t.fillRect(330, 590, 190, 190);
+        t.restore();
+        const n = $("#m-nod").getContext("2d");
+        [[418, 670, 6], [432, 692, 4.5]].forEach(([x, y, r]) => { g = n.createRadialGradient(x - 2, y - 2, 0, x, y, r); g.addColorStop(0, "rgba(255,226,190,0.95)"); g.addColorStop(1, "rgba(220,140,90,0.6)"); n.fillStyle = g; n.beginPath(); n.arc(x, y, r, 0, 7); n.fill(); n.strokeStyle = "rgba(255,236,210,0.8)"; n.lineWidth = 1.5; n.stroke(); });
+      }
+
+      // ---------- timeline (local; film = 295.75 + t). Subtitles: «Учёные…выявили» 295.55–299.01, «связь дозы…в детстве» 299.09–303.23 ----------
+      const tl = gsap.timeline({ paused: true });
+      const inTx = (sel, at, dy = 14) => tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, at);
+      tl.fromTo("#m-all", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 0);
+      // 1. the person out of the dark; the lab comes up behind; camera creeps in
+      tl.fromTo("#m-face", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1.4, ease: "power2.out" }, 0);
+      tl.fromTo("#m-lab", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 0.4);
+      tl.fromTo("#m-cam", { scale: 1.06, transformOrigin: "26% 62%" }, { scale: 1.14, duration: 5.4, ease: "sine.inOut" }, 0);
+      tl.to("#m-cam", { scale: 1, duration: 2.3, ease: "power2.inOut" }, 5.6);
+      tl.fromTo("#m-back", { x: 20 }, { x: -30, duration: D, ease: "none" }, 0);
+      tl.fromTo("#m-person", { y: 0 }, { y: -3, duration: 1.35, ease: "sine.inOut", repeat: 5, yoyo: true }, 0); // breathing
+      inTx("#m-rec", 0.6, 0);
+      // 2. the scale of the study
+      inTx("#m-stat", 0.6);
+      { const o = { v: 0 }, el = $("#m-n"); tl.fromTo(o, { v: 0 }, { v: 2994, duration: 1.4, ease: "power3.out", onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString("ru-RU").replace(/\s/g, " ")) }, 0.6); }
+      // 4. the study, step by step («Учёные … выявили»)
+      inTx("#m-s1", 1.7); inTx("#m-s2", 2.3); inTx("#m-s3", 2.9);
+      // 3. the anatomy, then the gland (subtitle «связь дозы … щитовидной железы» from 299.09)
+      tl.fromTo("#m-anat", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 3.0);
+      tl.fromTo("#m-thy", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" }, 3.7);
+      // 5. nodules marked; the finding
+      tl.fromTo("#m-nod", { opacity: 0, scale: 0.6, transformOrigin: "424px 680px" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 4.7);
+      inTx("#m-con", 5.1);
+      tl.to("#m-all", { opacity: 0, duration: 0.35, ease: "power2.in" }, D - 0.35);
+      window.__timelines["medical"] = tl;
+    })();
+  </script>
+</template>

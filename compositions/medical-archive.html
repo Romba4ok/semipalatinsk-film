@@ -1,0 +1,294 @@
+<!-- 04:56–05:04 «Последствия радиационного облучения»: a medical research archive comes alive. A desk under a warm lamp
+     (cards, dose sheets, ultrasound prints, an anatomical sketch, a microscope); a museum-style glass panel rises from the
+     sketch and the neck anatomy and the thyroid appear on it; conditional nodules are marked; the finding and its caveat.
+     Mounted in index.html at 295.75 s for 8.1 s; times below are local (0 = 295.75 s of the film).
+     Subtitles: «Учёные … выявили» 295.55–299.01 (local −0.2…3.26), «связь дозы … в детстве» 299.09–303.23 (local 3.34…7.48).
+     Room, papers and anatomy are an artistic reconstruction; no document is a copy of a real one. Replaces compositions/medical.html
+     (kept, unmounted). To revert: in index.html point the #medical host back to compositions/medical.html
+     (backup: _dl/backup_before_medarchive). -->
+<template>
+  <style>
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-cyrillic-700.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/oswald-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-cyrillic-500.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/oswald-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-cyrillic-400.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "PT Sans"; font-weight: 400; src: url("assets/fonts/pt-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2260; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "PT Sans", sans-serif; color: #F0E6D4; pointer-events: none; }
+    #a-all { position: absolute; inset: 0; opacity: 0; background: #0f2224; overflow: hidden; }
+    .grp { position: absolute; inset: 0; }
+    .lay { position: absolute; left: 0; top: 0; display: block; }
+    .tx { position: absolute; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.8); }
+    .glow { position: absolute; opacity: 0; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(221,160,90,0.55), rgba(221,160,90,0)); }
+    #a-pool, #a-cone { mix-blend-mode: screen; }
+    #a-read { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,22,0.82) 0%, rgba(8,20,22,0.55) 36%, rgba(8,20,22,0) 58%), linear-gradient(180deg, rgba(8,20,22,0.45) 0%, rgba(8,20,22,0) 30%); }
+    #a-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 82% 80% at 55% 48%, rgba(6,12,14,0) 50%, rgba(6,12,14,0.6) 100%); }
+    #a-title { left: 120px; top: 92px; padding-left: 24px; border-left: 6px solid #C65336; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; }
+    .big { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 168px; line-height: 0.95; letter-spacing: 0.01em; }
+    .per { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 64px; color: #DDA05A; line-height: 1; }
+    .st { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 34px; letter-spacing: 0.04em; }
+    .st .n { color: #e07a58; margin-right: 8px; }
+    .ar { color: rgba(240,230,212,0.55); margin: 0 18px; font-family: "PT Sans", sans-serif; }
+    /* the museum glass panel */
+    #a-stand { position: absolute; left: 1282px; top: 808px; width: 556px; height: 22px; opacity: 0; background: linear-gradient(180deg, #8a6a3c, #5a4224 60%, #2e2214); box-shadow: 0 14px 24px rgba(0,0,0,0.55); border-radius: 3px; }
+    #a-panel { position: absolute; left: 1300px; top: 104px; width: 520px; height: 704px; opacity: 0; overflow: hidden;
+      background: linear-gradient(118deg, rgba(226,238,232,0.13), rgba(226,238,232,0.04) 42%, rgba(226,238,232,0.09)), rgba(12,32,36,0.62); /* tinted museum glass: the lamp behind reads only as a glow */ border: 1.5px solid rgba(240,230,212,0.38);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.45), inset 0 0 50px rgba(23,60,64,0.45), inset 1px 0 0 rgba(255,236,200,0.25); }
+    #a-sweep { position: absolute; left: -400px; top: -200px; width: 220px; height: 1200px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,240,214,0), rgba(255,240,214,0.16), rgba(255,240,214,0)); }
+    #a-panel svg path, #a-panel svg circle { fill: none; }
+    .lbl { position: absolute; font-size: 28px; color: #F0E6D4; opacity: 0; white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
+  </style>
+  <div id="root" data-composition-id="medical-archive" data-width="1920" data-height="1080">
+    <div id="a-all">
+      <!-- back wall: teal, archive shelves out of focus -->
+      <div id="g-wall" class="grp"><canvas id="a-wall" class="lay" width="1920" height="1080"></canvas></div>
+      <!-- the desk, the microscope and the lamp; the lamp's light -->
+      <div id="g-desk" class="grp">
+        <canvas id="a-desk" class="lay" width="1920" height="1080"></canvas>
+        <canvas id="a-cone" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="a-pool" class="lay" width="1920" height="1080" style="opacity:0"></canvas>
+        <canvas id="a-back" class="lay" width="1920" height="1080"></canvas>
+      </div>
+      <!-- the glass panel standing on the desk -->
+      <div id="g-panel" class="grp">
+        <div id="a-stand"></div>
+        <div id="a-panel">
+          <svg id="a-lines" class="lay" width="520" height="704" viewBox="0 0 520 704">
+            <g stroke="rgba(240,230,212,0.55)" stroke-width="2" stroke-linecap="round">
+              <path class="cl" d="M70 40 Q260 150 450 40"/>
+              <path class="cl" d="M120 60 C128 200 122 380 112 470 C96 560 44 620 0 650"/>
+              <path class="cl" d="M400 60 C392 200 398 380 408 470 C424 560 476 620 520 650"/>
+              <path class="cl" d="M200 168 Q260 186 320 168"/>
+              <path class="cl" d="M30 640 Q150 600 240 612"/>
+              <path class="cl" d="M490 640 Q370 600 280 612"/>
+            </g>
+            <g stroke="rgba(240,230,212,0.22)" stroke-width="10" stroke-linecap="round">
+              <path class="cl" d="M112 92 C150 262 206 452 232 600"/>
+              <path class="cl" d="M408 92 C370 262 314 452 288 600"/>
+            </g>
+          </svg>
+          <canvas id="a-trach" class="lay" width="520" height="704" style="opacity:0"></canvas>
+          <canvas id="a-thy" class="lay" width="520" height="704" style="opacity:0"></canvas>
+          <canvas id="a-tex" class="lay" width="520" height="704" style="opacity:0"></canvas>
+          <canvas id="a-nod" class="lay" width="520" height="704" style="opacity:0"></canvas>
+          <svg class="lay" width="520" height="704" viewBox="0 0 520 704">
+            <g stroke="#C65336" stroke-width="3" stroke-dasharray="6 5">
+              <circle id="a-m1" cx="204" cy="420" r="24" opacity="0"/>
+              <circle id="a-m2" cx="318" cy="360" r="19" opacity="0"/>
+            </g>
+            <g stroke="rgba(240,230,212,0.7)" stroke-width="1.5">
+              <path id="a-ld1" d="M182 448 L120 520" opacity="0"/>
+              <path id="a-ld2" d="M334 378 L400 452" opacity="0"/>
+            </g>
+          </svg>
+          <div id="a-l1" class="lbl" style="left:24px;top:524px">щитовидная железа</div>
+          <div id="a-l2" class="lbl" style="left:300px;top:456px">узлы · условно</div>
+          <div id="a-sweep"></div>
+        </div>
+      </div>
+      <!-- front of the desk: cards, dose sheets, ultrasound prints (rack focus pulls away from them) -->
+      <div id="g-front" class="grp">
+        <canvas id="a-front" class="lay" width="1920" height="1080"></canvas>
+        <div id="a-g1" class="glow" style="left:150px;top:720px;width:480px;height:330px"></div>
+        <div id="a-g2" class="glow" style="left:500px;top:750px;width:440px;height:310px"></div>
+        <div id="a-g3" class="glow" style="left:860px;top:740px;width:480px;height:320px"></div>
+      </div>
+      <div id="a-read"></div>
+      <div id="a-vig"></div>
+      <!-- type -->
+      <div id="a-title" class="tx">Последствия радиационного облучения</div>
+      <div id="a-num" class="tx big" style="left:120px;top:170px">2 994</div>
+      <div id="a-per" class="tx" style="left:600px;top:196px"><div style="font-size:28px;color:rgba(240,230,212,0.88)">облучены в молодом возрасте</div><div class="per">1949–1962</div></div>
+      <div id="a-ex" class="tx" style="left:124px;top:348px;font-size:30px;max-width:1040px;color:rgba(240,230,212,0.94)">человека — участники исследования NCI (США), Казахстана и России</div>
+      <div id="a-steps" class="tx st" style="left:120px;top:438px;opacity:1;text-shadow:none">
+        <span id="a-s1" class="tx" style="position:relative"><span class="n">1</span>ОБСЛЕДОВАНИЯ</span><span id="a-a1" class="tx ar" style="position:relative">→</span><span id="a-s2" class="tx" style="position:relative"><span class="n">2</span>ОЦЕНКА ДОЗ</span><span id="a-a2" class="tx ar" style="position:relative">→</span><span id="a-s3" class="tx" style="position:relative"><span class="n">3</span>НАБЛЮДЕНИЕ</span>
+      </div>
+      <div id="a-con" class="tx" style="left:120px;top:518px;padding-left:24px;border-left:6px solid #C65336;width:760px"><div style="font-family:Oswald,sans-serif;font-weight:700;font-size:44px;line-height:1.1">Связь дозы облучения с&nbsp;узлами щитовидной железы</div></div>
+      <div id="a-cav" class="tx" style="left:150px;top:630px;font-size:30px;line-height:1.3;max-width:900px;color:rgba(240,230,212,0.92)">Узлы не равнозначны раку. Причины болезни конкретного человека требуют отдельного исследования.</div>
+      <div id="a-rec" class="tx" style="left:1300px;top:846px;width:520px;text-align:right;font-size:28px;color:rgba(240,230,212,0.8)">Художественная реконструкция</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const H = window.HFP, $ = (s) => document.querySelector(s), D = 8.1, DY = 560; // DY: back edge of the desk
+      const TEAL = [23, 60, 64], AMBER = [221, 160, 90];
+      // ---------- wall: deep teal, warm spill from the lamp, archive shelves out of focus ----------
+      { const c = $("#a-wall").getContext("2d");
+        H.paint(c, 0, 0, 1920, 1080, 3, (x, y) => {
+          const n = H.fbm(x / 260, y / 260, 3, 4), spill = Math.exp(-(((x - 1560) / 620) ** 2 + ((y - 300) / 360) ** 2)), top = H.ss(0, 600, y);
+          const k = (0.55 + 0.45 * top) * (0.85 + 0.3 * n);
+          return [TEAL[0] * k + 70 * spill, TEAL[1] * k + 44 * spill, TEAL[2] * k + 22 * spill];
+        });
+        const r = H.rng(11); c.filter = "blur(7px)";
+        for (let s = 0; s < 3; s++) { const y = 170 + s * 130; c.fillStyle = "rgba(8,20,22,0.7)"; c.fillRect(0, y + 96, 900, 10);
+          for (let x = 20; x < 860;) { const w = 26 + r() * 50, h = 70 + r() * 26, t = r(); c.fillStyle = t < 0.5 ? `rgba(${60 + r() * 30},${52 + r() * 20},${40 + r() * 16},0.55)` : `rgba(${24 + r() * 20},${48 + r() * 20},${52 + r() * 20},0.6)`; c.fillRect(x, y + 96 - h, w, h); x += w + 4 + r() * 10; } }
+        c.filter = "none";
+      }
+      // ---------- desk: walnut in perspective, lit by the lamp ----------
+      { const c = $("#a-desk").getContext("2d");
+        H.paint(c, 0, DY, 1920, 1080 - DY, 2, (x, y) => {
+          const d = y - DY + 6, u = ((x - 960) / d) * 0.9, v = 170 / d, gr = H.fbm(u * 7, v * 0.5, 21, 4), fine = H.vn(u * 60, v * 2, 23);
+          const l = Math.exp(-(((x - 1240) / 560) ** 2 + ((y - 760) / 240) ** 2)), m = (0.62 + 0.5 * gr + 0.08 * fine) * (0.55 + 0.45 * H.ss(-200, 1300, x));
+          return [86 * m + AMBER[0] * 0.42 * l, 52 * m + AMBER[1] * 0.38 * l, 32 * m + AMBER[2] * 0.3 * l];
+        });
+        const g = c.createLinearGradient(0, DY - 2, 0, DY + 8); g.addColorStop(0, "rgba(255,220,170,0.0)"); g.addColorStop(0.4, "rgba(255,220,170,0.35)"); g.addColorStop(1, "rgba(0,0,0,0.35)"); c.fillStyle = g; c.fillRect(0, DY - 2, 1920, 10);
+      }
+      // ---------- the lamp's light: a pool on the desk and a soft cone (screen-blended, so it can come up) ----------
+      { let c = $("#a-pool").getContext("2d"), g = c.createRadialGradient(1300, 770, 0, 1300, 770, 520);
+        g.addColorStop(0, "rgba(221,160,90,0.42)"); g.addColorStop(0.5, "rgba(221,160,90,0.14)"); g.addColorStop(1, "rgba(221,160,90,0)");
+        c.save(); c.translate(1300, 770); c.scale(1, 0.42); c.translate(-1300, -770); c.fillStyle = g; c.fillRect(700, 200, 1200, 1200); c.restore();
+        c = $("#a-cone").getContext("2d"); c.filter = "blur(18px)";
+        g = c.createLinearGradient(1610, 340, 1300, 780); g.addColorStop(0, "rgba(255,214,150,0.32)"); g.addColorStop(1, "rgba(255,214,150,0)");
+        c.fillStyle = g; c.beginPath(); c.moveTo(1560, 340); c.lineTo(1660, 330); c.lineTo(1640, 820); c.lineTo(980, 800); c.closePath(); c.fill(); c.filter = "none";
+      }
+      // ---------- microscope (black enamel, chrome, brass knob) and the lamp ----------
+      { const c = $("#a-back").getContext("2d");
+        const shadow = (x, y, rx, ry, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rx); g.addColorStop(0, `rgba(10,6,4,${a})`); g.addColorStop(1, "rgba(10,6,4,0)"); c.save(); c.translate(x, y); c.scale(1, ry / rx); c.translate(-x, -y); c.fillStyle = g; c.fillRect(x - rx, y - rx, rx * 2, rx * 2); c.restore(); };
+        shadow(1060, 644, 140, 22, 0.7);
+        const base = new Path2D("M1004 646 C1000 618 1030 602 1088 602 C1146 602 1172 618 1168 646 Z");
+        const arm = new Path2D("M1116 604 C1124 560 1130 520 1124 486 C1118 452 1098 432 1076 424 L1070 444 C1088 452 1100 468 1104 490 C1108 520 1102 560 1094 604 Z");
+        const tube = new Path2D("M1052 436 L1074 360 L1098 366 L1078 444 Z");
+        const stage = new Path2D("M1020 540 L1130 540 L1130 552 L1020 552 Z");
+        const enamel = (x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#0c0f10"); g.addColorStop(0.55, "#1d2224"); g.addColorStop(0.85, "#4a4640"); g.addColorStop(1, "#151819"); return g; };
+        c.fillStyle = enamel(1004, 1168); c.fill(base); c.fillStyle = enamel(1094, 1130); c.fill(arm); c.fillStyle = enamel(1050, 1100); c.fill(tube); c.fillStyle = enamel(1020, 1130); c.fill(stage);
+        const chrome = (x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#3a3d3e"); g.addColorStop(0.35, "#d8d6cc"); g.addColorStop(0.6, "#7c7e7c"); g.addColorStop(1, "#2a2c2d"); return g; };
+        c.fillStyle = chrome(1068, 1096); c.save(); c.translate(1084, 356); c.rotate(0.27); c.fillRect(-12, -26, 24, 28); c.restore(); // eyepiece
+        c.fillStyle = chrome(1050, 1066); c.fillRect(1050, 446, 16, 50); c.fillStyle = chrome(1052, 1064); c.fillRect(1052, 496, 12, 22); // objective
+        const kb = c.createRadialGradient(1114, 512, 2, 1118, 516, 16); kb.addColorStop(0, "#f0cf8a"); kb.addColorStop(0.6, "#9a7434"); kb.addColorStop(1, "#4a3418"); c.fillStyle = kb; c.beginPath(); c.arc(1120, 516, 15, 0, 7); c.fill(); // brass focus knob
+        c.fillStyle = "rgba(200,220,226,0.25)"; c.fillRect(1046, 536, 42, 4); // glass slide
+        H.rim(c, 1920, 1080, [base, arm, tube, stage], "rgb(255,206,150)", 0.6, -3, 1);
+        // the lamp: brass base and arms, a dark green shade, the bulb
+        shadow(1846, 612, 110, 16, 0.6);
+        const lb = c.createLinearGradient(1790, 0, 1900, 0); lb.addColorStop(0, "#3a2a14"); lb.addColorStop(0.5, "#b08a4a"); lb.addColorStop(1, "#4a3418");
+        c.fillStyle = lb; c.beginPath(); c.ellipse(1846, 604, 62, 13, 0, 0, 7); c.fill();
+        c.strokeStyle = "#8a6a36"; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(1846, 600); c.lineTo(1800, 420); c.lineTo(1640, 300); c.stroke();
+        c.strokeStyle = "rgba(255,224,170,0.5)"; c.lineWidth = 2; c.stroke();
+        c.fillStyle = "#c9a35a"; c.beginPath(); c.arc(1800, 420, 8, 0, 7); c.fill();
+        const shade = new Path2D("M1578 262 C1600 246 1648 240 1672 252 L1700 330 C1660 352 1580 360 1536 344 Z");
+        const sg = c.createLinearGradient(1540, 250, 1700, 340); sg.addColorStop(0, "#1c2c22"); sg.addColorStop(0.6, "#2e4634"); sg.addColorStop(1, "#101a14"); c.fillStyle = sg; c.fill(shade);
+        H.rim(c, 1920, 1080, [shade], "rgb(255,226,170)", 0.45, 2, 3);
+        const bulb = c.createRadialGradient(1618, 344, 0, 1618, 344, 70); bulb.addColorStop(0, "rgba(255,236,190,1)"); bulb.addColorStop(0.25, "rgba(255,200,120,0.7)"); bulb.addColorStop(1, "rgba(255,200,120,0)");
+        c.fillStyle = bulb; c.beginPath(); c.ellipse(1618, 344, 80, 24, -0.12, 0, 7); c.fill();
+      }
+      // ---------- front of the desk: medical cards, a dose sheet, ultrasound prints, an X-ray print, the anatomical sketch ----------
+      { const c = $("#a-front").getContext("2d"), r = H.rng(31);
+        const sheet = (x, y, w, h, rot, draw) => {
+          c.save(); c.translate(x, y); c.rotate(rot);
+          c.fillStyle = "rgba(0,0,0,0.45)"; c.filter = "blur(8px)"; c.fillRect(8, 12, w, h); c.filter = "none";
+          let g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#e6d6b4"); g.addColorStop(0.6, "#D8C5A2"); g.addColorStop(1, "#bfa982"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+          draw(w, h);
+          // paper fibre and foxing, lamp-side warmth
+          for (let i = 0; i < 40; i++) { const px = r() * w, py = r() * h, pr = 2 + r() * 10; g = c.createRadialGradient(px, py, 0, px, py, pr); g.addColorStop(0, `rgba(150,110,60,${0.08 + r() * 0.1})`); g.addColorStop(1, "rgba(150,110,60,0)"); c.fillStyle = g; c.fillRect(px - pr, py - pr, pr * 2, pr * 2); }
+          c.strokeStyle = "rgba(255,245,225,0.5)"; c.lineWidth = 1.5; c.strokeRect(0.5, 0.5, w - 1, h - 1);
+          c.restore();
+        };
+        const scrib = (x, y, w) => { c.strokeStyle = `rgba(40,44,70,${0.45 + r() * 0.25})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < w; k += 6) c.lineTo(x + k, y + Math.sin(k * 0.7 + r() * 3) * 2.5 - (k % 18 === 0 ? 3 : 0)); c.stroke(); }; // handwriting-like strokes, no letters
+        const rules = (w, h, y0, step) => { c.strokeStyle = "rgba(70,60,46,0.35)"; c.lineWidth = 1; for (let y = y0; y < h - 10; y += step) { c.beginPath(); c.moveTo(14, y); c.lineTo(w - 14, y); c.stroke(); } };
+        const ultra = (w, h) => { // dark print with an ultrasound sector of speckle (generic, no patient data)
+          c.fillStyle = "#0d0e0f"; c.fillRect(10, 10, w - 20, h - 34);
+          const cx = w / 2, cy = 18; c.save(); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, h - 52, Math.PI * 0.3, Math.PI * 0.7); c.closePath(); c.clip();
+          for (let i = 0; i < 1600; i++) { const a = Math.PI * (0.3 + r() * 0.4), rr = r() * (h - 52), v = 60 + r() * 150; c.fillStyle = `rgba(${v},${v},${v},${0.25 + r() * 0.35})`; c.fillRect(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 1.6, 1.2); }
+          c.fillStyle = "rgba(0,0,0,0.6)"; c.beginPath(); c.ellipse(cx, cy + (h - 52) * 0.58, w * 0.14, h * 0.1, 0, 0, 7); c.fill(); c.restore();
+        };
+        sheet(150, 786, 430, 270, -0.07, (w, h) => { c.fillStyle = "rgba(110,40,30,0.55)"; c.fillRect(16, 16, w - 32, 8); rules(w, h, 52, 22); for (let y = 60; y < h - 20; y += 22) scrib(30, y - 6, 120 + r() * 220); });
+        sheet(520, 820, 400, 250, 0.05, (w, h) => { c.strokeStyle = "rgba(70,60,46,0.4)"; c.lineWidth = 1; for (let x = 20; x < w - 10; x += 60) { c.beginPath(); c.moveTo(x, 40); c.lineTo(x, h - 14); c.stroke(); } rules(w, h, 40, 24); for (let y = 58; y < h - 20; y += 24) for (let x = 30; x < w - 60; x += 60) if (r() < 0.7) scrib(x, y - 6, 30 + r() * 18); });
+        sheet(890, 790, 230, 210, -0.09, ultra);
+        sheet(1060, 862, 220, 196, 0.11, ultra);
+        sheet(1300, 870, 430, 210, 0.03, (w, h) => { // pencil sketch of the gland — the panel rises from it
+          c.strokeStyle = "rgba(80,56,40,0.6)"; c.lineWidth = 1.6; const s = 0.42, ox = w / 2 - 260 * s, oy = -110;
+          c.save(); c.translate(ox, oy); c.scale(s, s);
+          c.stroke(new Path2D("M240 330 C236 312 222 298 206 302 C186 308 174 340 172 380 C170 420 176 456 192 470 C206 482 226 474 236 452 C242 432 244 412 240 395 Z M280 330 C284 312 298 298 314 302 C334 308 346 340 348 380 C350 420 344 456 328 470 C314 482 294 474 284 452 C278 432 276 412 280 395 Z M236 386 C250 380 270 380 284 386 L286 418 C270 426 250 426 234 418 Z M228 300 L228 640 M292 300 L292 640"));
+          c.restore(); scrib(30, h - 40, 160); scrib(w - 190, h - 40, 140);
+        });
+        // an X-ray print in a white border, half under the cards (generic, no patient)
+        c.save(); c.translate(-20, 930); c.rotate(-0.12); c.fillStyle = "rgba(0,0,0,0.45)"; c.filter = "blur(8px)"; c.fillRect(8, 12, 240, 170); c.filter = "none";
+        c.fillStyle = "#e8e2d2"; c.fillRect(0, 0, 240, 170); c.fillStyle = "#111416"; c.fillRect(12, 12, 216, 146);
+        const xg = c.createRadialGradient(120, 70, 4, 120, 80, 90); xg.addColorStop(0, "rgba(190,200,204,0.7)"); xg.addColorStop(1, "rgba(190,200,204,0)"); c.fillStyle = xg; c.fillRect(30, 14, 180, 140);
+        c.fillStyle = "rgba(220,226,228,0.45)"; for (let k = 0; k < 6; k++) c.fillRect(104, 26 + k * 20, 32, 12); c.restore();
+        H.overTex(c, 1920, 1080, 0.18);
+      }
+      // ---------- anatomy on the panel (front view of the neck; panel px) ----------
+      const LOBES = new Path2D("M240 330 C236 312 222 298 206 302 C186 308 174 340 172 380 C170 420 176 456 192 470 C206 482 226 474 236 452 C242 432 244 412 240 395 Z M280 330 C284 312 298 298 314 302 C334 308 346 340 348 380 C350 420 344 456 328 470 C314 482 294 474 284 452 C278 432 276 412 280 395 Z M236 386 C250 380 270 380 284 386 L286 418 C270 426 250 426 234 418 Z");
+      { const c = $("#a-trach").getContext("2d");
+        // larynx: thyroid cartilage shield and cricoid ring
+        const lar = new Path2D("M214 192 L250 196 L260 210 L270 196 L306 192 L302 250 Q260 296 218 250 Z");
+        c.fillStyle = "rgba(216,197,162,0.28)"; c.fill(lar); c.strokeStyle = "rgba(240,226,200,0.8)"; c.lineWidth = 2; c.stroke(lar);
+        c.fillStyle = "rgba(216,197,162,0.3)"; c.beginPath(); c.ellipse(260, 298, 36, 9, 0, 0, 7); c.fill(); c.stroke();
+        // trachea: a soft tube with C-shaped cartilage rings
+        let g = c.createLinearGradient(228, 0, 292, 0); g.addColorStop(0, "rgba(160,96,80,0.35)"); g.addColorStop(0.5, "rgba(210,150,128,0.2)"); g.addColorStop(1, "rgba(120,70,60,0.4)");
+        c.fillStyle = g; c.fillRect(228, 306, 64, 340);
+        for (let y = 312; y < 640; y += 21) { g = c.createLinearGradient(228, 0, 292, 0); g.addColorStop(0, "rgba(150,128,100,0.7)"); g.addColorStop(0.45, "rgba(236,222,196,0.85)"); g.addColorStop(1, "rgba(120,100,80,0.7)");
+          c.fillStyle = g; c.beginPath(); c.roundRect(226, y, 68, 11, 5); c.fill(); }
+      }
+      { const c = $("#a-thy").getContext("2d");
+        // vessels behind the gland
+        c.lineCap = "round";
+        [["rgba(150,48,40,0.85)", [[206, 304, 194, 276, 178, 252], [314, 304, 326, 276, 342, 252], [200, 470, 194, 494, 186, 520], [320, 470, 326, 494, 334, 520]]], ["rgba(92,112,150,0.75)", [[196, 340, 180, 338, 162, 332], [324, 340, 340, 338, 358, 332], [248, 424, 247, 452, 246, 480], [272, 424, 273, 452, 274, 480]]]].forEach(([col, list]) => {
+          c.strokeStyle = col; c.lineWidth = 2.2; list.forEach(([a, b, d, e, f, h]) => { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo(d, e, f, h); c.stroke(); }); });
+        // the gland: coral tissue, lit from the upper right, edges in shade
+        let g = c.createLinearGradient(170, 300, 350, 480); g.addColorStop(0, "#a85a46"); g.addColorStop(0.45, "#C47860"); g.addColorStop(1, "#7e3a2c");
+        c.fillStyle = g; c.fill(LOBES);
+        c.save(); c.clip(LOBES);
+        [[214, 360], [306, 360]].forEach(([x, y]) => { g = c.createRadialGradient(x + 12, y - 22, 0, x, y, 90); g.addColorStop(0, "rgba(246,190,160,0.75)"); g.addColorStop(0.5, "rgba(214,140,112,0.2)"); g.addColorStop(1, "rgba(214,140,112,0)"); c.fillStyle = g; c.fillRect(x - 100, y - 100, 200, 200); });
+        c.filter = "blur(7px)"; c.lineWidth = 22; c.strokeStyle = "rgba(80,26,18,0.55)"; c.stroke(LOBES); c.filter = "none";
+        c.restore();
+        c.strokeStyle = "rgba(250,206,180,0.7)"; c.lineWidth = 1.4; c.stroke(LOBES);
+      }
+      { const c = $("#a-tex").getContext("2d"); // lobules and capillaries inside the tissue
+        const t = document.createElement("canvas"); t.width = 520; t.height = 704;
+        H.paint(t.getContext("2d"), 160, 290, 200, 200, 1, (x, y) => { const n = H.fbm(x / 9, y / 9, 41, 3), e = Math.abs(n - 0.5);
+          return e < 0.035 ? [110, 40, 30, 120] : n > 0.66 ? [250, 200, 176, 60] : [0, 0, 0, 0]; });
+        c.save(); c.clip(LOBES); c.drawImage(t, 0, 0); c.restore();
+      }
+      { const c = $("#a-nod").getContext("2d"); // conditional nodules: paler rounded masses inside the lobes
+        [[204, 420, 13], [318, 360, 9]].forEach(([x, y, rr]) => { const g = c.createRadialGradient(x - 3, y - 4, 0, x, y, rr); g.addColorStop(0, "rgba(252,226,204,0.95)"); g.addColorStop(0.7, "rgba(226,170,140,0.85)"); g.addColorStop(1, "rgba(140,70,54,0.6)");
+          c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); c.strokeStyle = "rgba(90,30,20,0.5)"; c.lineWidth = 1.2; c.stroke(); });
+      }
+      document.querySelectorAll("#a-lines .cl").forEach((p) => { p.setAttribute("pathLength", "100"); p.setAttribute("stroke-dasharray", "100 120"); p.setAttribute("stroke-dashoffset", "110"); });
+
+      // ---------- timeline (local; film = 295.75 + t) ----------
+      const tl = gsap.timeline({ paused: true });
+      const inTx = (sel, at, dy = 14) => tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, at);
+      tl.fromTo("#a-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+      // 1. the camera glides down over the desk (parallax: wall < desk < panel < front), the lamp comes up
+      [["#g-wall", 0.4], ["#g-desk", 1], ["#g-panel", 1.1], ["#g-front", 1.4]].forEach(([q, k]) => {
+        tl.fromTo(q, { y: -70 * k, scale: 1 + 0.1 * k, transformOrigin: "40% 60%" }, { y: 0, scale: 1 + 0.03 * k, duration: 3.4, ease: "power2.out" }, 0);
+        tl.to(q, { scale: 1 + 0.06 * k, x: -14 * k, duration: 3.8, ease: "sine.inOut" }, 3.4);
+        tl.to(q, { scale: 1, x: 0, duration: 0.9, ease: "power2.inOut" }, 7.2); // 6. pull back to the whole archive
+      });
+      tl.fromTo(["#a-pool", "#a-cone"], { opacity: 0.25 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 0.2);
+      // 2. the scale of the study («Учёные Казахстана, России и NCI…»)
+      inTx("#a-title", 0.45);
+      inTx("#a-num", 0.8);
+      { const o = { v: 0 }, el = $("#a-num"); tl.fromTo(o, { v: 0 }, { v: 2994, duration: 1.2, ease: "power3.out", onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString("ru-RU").replace(/\s/g, " ")) }, 0.8); }
+      inTx("#a-ex", 1.1); inTx("#a-per", 1.4);
+      // 3. the research, step by step; each step lights its papers
+      [["#a-s1", "#a-g1", 1.9], ["#a-s2", "#a-g2", 2.4], ["#a-s3", "#a-g3", 2.9]].forEach(([s, g, t], i) => {
+        tl.fromTo(s, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+        if (i) tl.fromTo(i === 1 ? "#a-a1" : "#a-a2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t - 0.15);
+        tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, t);
+        tl.to(g, { opacity: 0.25, duration: 0.6, ease: "power1.inOut" }, t + 0.5);
+      });
+      // 4. the anatomy panel rises from the sketch; focus racks from the papers to the panel («связь дозы…» from 3.34)
+      tl.fromTo("#a-stand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.0);
+      tl.fromTo("#a-panel", { opacity: 0, y: 60, rotationY: 16, transformPerspective: 1600, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotationY: 9, duration: 0.9, ease: "power2.out" }, 3.1);
+      tl.to("#a-panel", { rotationY: 3, duration: 4.1, ease: "sine.inOut" }, 4.0);
+      tl.fromTo("#a-front", { filter: "blur(0px)" }, { filter: "blur(3px)", duration: 0.7, ease: "power1.inOut" }, 3.2);
+      tl.to("#a-lines .cl", { attr: { "stroke-dashoffset": 0 }, duration: 0.9, stagger: 0.08, ease: "power1.inOut" }, 3.4);
+      tl.fromTo("#a-trach", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 3.8);
+      tl.fromTo("#a-thy", { opacity: 0, clipPath: "inset(48% 0% 48% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power2.out" }, 4.1);
+      tl.fromTo("#a-tex", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 4.6);
+      tl.fromTo("#a-sweep", { x: 0 }, { x: 1000, duration: 2.0, ease: "power1.inOut" }, 4.3);
+      inTx("#a-l1", 4.7, 0);
+      inTx("#a-con", 3.35); inTx("#a-cav", 3.6);
+      // 5. conditional nodules marked on the gland
+      tl.fromTo("#a-nod", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.0);
+      tl.fromTo(["#a-m1", "#a-m2"], { opacity: 0, scale: 1.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: "power2.out" }, 5.1);
+      tl.fromTo(["#a-ld1", "#a-ld2"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.4);
+      inTx("#a-l2", 5.4, 0);
+      inTx("#a-rec", 1.0, 0);
+      tl.to("#a-all", { opacity: 0, duration: 0.3, ease: "power2.in" }, D - 0.3);
+      window.__timelines["medical-archive"] = tl;
+    })();
+  </script>
+</template>
